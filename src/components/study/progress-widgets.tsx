@@ -2,7 +2,6 @@
 
 import { motion, useReducedMotion } from "framer-motion";
 import { FireSimple } from "@phosphor-icons/react";
-import { levelProgress } from "@/lib/study/level";
 import { cn } from "@/lib/cn";
 
 /** Vòng tiến độ mục tiêu XP hôm nay. */
@@ -23,7 +22,7 @@ export function GoalRing({
   const circumference = 2 * Math.PI * r;
 
   return (
-    <div className="relative grid place-items-center" style={{ width: size, height: size }}>
+    <div className="relative grid shrink-0 place-items-center" style={{ width: size, height: size }}>
       <svg width={size} height={size} className="-rotate-90">
         <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="var(--surface-2)" strokeWidth={stroke} />
         <motion.circle
@@ -37,12 +36,14 @@ export function GoalRing({
           strokeDasharray={circumference}
           initial={reduce ? false : { strokeDashoffset: circumference }}
           animate={{ strokeDashoffset: circumference * (1 - ratio) }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
+          transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
         />
       </svg>
-      <div className="absolute text-center">
-        <p className={cn("text-lg font-bold leading-none", reached && "text-mint")}>{todayXp}</p>
-        <p className="text-[10px] font-medium text-muted">/{goal} XP</p>
+      <div className="absolute text-center tabular-nums">
+        <p className={cn("font-display text-lg font-bold leading-none", reached && "text-mint")}>
+          {todayXp}
+        </p>
+        <p className="mt-0.5 text-[10px] font-semibold text-muted">/{goal} XP</p>
       </div>
     </div>
   );
@@ -62,21 +63,25 @@ export function StreakFlame({
 }) {
   const reduce = useReducedMotion();
   return (
-    <div className="flex items-center gap-2">
+    <div className="flex items-center gap-2.5">
       <motion.span
-        animate={reduce || !activeToday ? {} : { scale: [1, 1.15, 1] }}
-        transition={{ duration: 1.2, repeat: Infinity }}
+        animate={reduce || !activeToday ? {} : { scale: [1, 1.12, 1] }}
+        transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
         className={cn(
-          "grid place-items-center rounded-full",
-          activeToday ? "bg-butter-soft text-butter" : "bg-surface-2 text-muted",
+          "grid shrink-0 place-items-center rounded-xl border",
+          activeToday
+            ? "border-butter/25 bg-butter-soft text-butter"
+            : "border-border bg-surface-2 text-muted",
           size === "lg" ? "size-14" : "size-10",
         )}
       >
-        <FireSimple weight="duotone" size={size === "lg" ? 30 : 22} />
+        <FireSimple weight={activeToday ? "fill" : "duotone"} size={size === "lg" ? 28 : 20} />
       </motion.span>
       <div>
-        <p className={cn("font-bold leading-none", size === "lg" && "text-2xl")}>{streak}</p>
-        <p className="text-xs text-muted">
+        <p className={cn("font-display font-bold leading-none tabular-nums", size === "lg" ? "text-2xl" : "text-lg")}>
+          {streak}
+        </p>
+        <p className="mt-0.5 text-xs text-muted">
           ngày liền{freezes > 0 ? ` · ${freezes} đóng băng` : ""}
         </p>
       </div>

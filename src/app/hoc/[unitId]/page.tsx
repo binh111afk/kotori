@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { Suspense } from "react";
 import { ArrowLeft } from "@phosphor-icons/react/dist/ssr";
-import { createClient } from "@/lib/supabase/server";
+import { createClient, getAuthUser } from "@/lib/supabase/server";
 import kanaData from "@/content/kana.json";
 import vocabN5Data from "@/content/vocab-n5.json";
 import vocabN4Data from "@/content/vocab-n4.json";
@@ -41,11 +41,9 @@ export async function generateMetadata({ params }: PageProps<"/hoc/[unitId]">): 
 }
 
 async function UnitContent({ unitId }: Params & { unitId: string }) {
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const user = await getAuthUser();
   if (!user) redirect("/dang-nhap");
+  const supabase = await createClient();
 
   let unit: UnitPayload | null = null;
   let grammarPoints: GrammarPointData[] = [];
@@ -139,19 +137,19 @@ export default async function UnitPage({ params }: PageProps<"/hoc/[unitId]">) {
   const back = unitId.startsWith("k") ? "Bảng kana" : unitId.startsWith("n4-u") ? "Ngữ pháp N4" : unitId.startsWith("n4-v") ? "Từ vựng N4" : "Từ vựng N5";
 
   return (
-    <div className="py-6">
-      <div className="mx-auto w-full max-w-3xl px-4 sm:px-6">
+    <div className="py-6 md:py-8">
+      <div className="mx-auto w-full max-w-4xl px-4 sm:px-6 lg:px-8">
         <Link
           href="/hoc"
-          className="inline-flex items-center gap-1.5 text-sm font-semibold text-muted hover:text-foreground"
+          className="inline-flex items-center gap-1.5 text-sm font-semibold text-muted transition-colors hover:text-primary-text"
         >
           <ArrowLeft size={16} weight="duotone" />
           {back}
         </Link>
-        <h1 className="mt-2 text-2xl font-bold tracking-tight">{title}</h1>
+        <h1 className="mt-2 font-display text-2xl font-bold tracking-tight sm:text-3xl">{title}</h1>
         {vocabUnit?.description && <p className="mt-1 text-sm text-muted">{vocabUnit.description}</p>}
       </div>
-      <Suspense fallback={<div aria-hidden className="mx-auto mt-6 h-72 w-full max-w-3xl animate-pulse rounded-3xl bg-surface-2" />}>
+      <Suspense fallback={<div aria-hidden className="mx-auto mt-6 h-72 w-full max-w-4xl animate-pulse rounded-2xl bg-surface-2 px-4 sm:px-6 lg:px-8" />}>
         <UnitContent unitId={unitId} />
       </Suspense>
     </div>

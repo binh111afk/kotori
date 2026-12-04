@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
 import type { Database } from "./database.types";
@@ -26,3 +27,23 @@ export async function createClient() {
     },
   );
 }
+
+export interface AuthUser {
+  id: string;
+  email?: string;
+}
+
+/**
+ * Đọc thông tin người dùng từ JWT đã ký bằng getClaims() (cache trong phạm vi request)
+ * để tránh gọi mạng HTTPS lặp lại mỗi lần render Server Component.
+ */
+export const getAuthUser = cache(async (): Promise<AuthUser | null> => {
+  const supabase = await createClient();
+  const { data } = await supabase.auth.getClaims();
+  const claims = data?.claims;
+  if (!claims?.sub) return null;
+  return {
+    id: claims.sub,
+    email: typeof claims.email === "string" ? claims.email : undefined,
+  };
+});

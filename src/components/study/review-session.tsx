@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { createClient } from "@/lib/supabase/client";
 import { dueAt, review, type Grade } from "@/lib/srs/sm2";
 import { recordStudyEvent, type StudyEventResult } from "@/app/actions/study";
@@ -237,27 +237,31 @@ export function ReviewSession({ userId }: { userId: string }) {
     card?.item_type === "kana" ? card.item_id : vocabItem?.kana ?? card?.item_id ?? "";
 
   return (
-    <div className="mx-auto w-full max-w-lg px-4 py-8">
-      <div className="mb-6 flex items-center justify-between">
-        <p className="text-sm font-semibold text-muted">Ôn tập</p>
-        <p className="text-sm text-muted">
-          {index + 1}/{total}
-        </p>
+    <div className="mx-auto w-full max-w-xl px-4 py-8 sm:px-6">
+      <div className="mb-3 flex items-center justify-between text-sm">
+        <span className="font-semibold text-muted">Ôn tập SRS</span>
+        <span className="font-semibold text-foreground tabular-nums">
+          {index + 1} / {total}
+        </span>
       </div>
       <div className="mb-6 h-2 overflow-hidden rounded-full bg-surface-2">
         <motion.div
           className="h-full rounded-full bg-primary"
           initial={false}
-          animate={{ width: `${(index / total) * 100}%` }}
+          animate={{ width: `${((index + 1) / total) * 100}%` }}
+          transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
         />
       </div>
 
-      <motion.div
-        key={card?.id}
-        initial={reduce ? false : { opacity: 0, y: 16 }}
-        animate={{ opacity: 1, y: 0 }}
-        className="rounded-3xl border border-border bg-surface p-8 text-center shadow-soft"
-      >
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={card?.id}
+          initial={reduce ? false : { opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={reduce ? undefined : { opacity: 0, y: -10 }}
+          transition={{ duration: 0.22 }}
+          className="washi-paper rounded-2xl p-8 text-center sm:p-10"
+        >
         {card?.item_type === "kana" ? (
           <p className="font-jp text-7xl font-bold">{card.item_id}</p>
         ) : (
@@ -312,25 +316,26 @@ export function ReviewSession({ userId }: { userId: string }) {
           </motion.div>
         )}
       </motion.div>
+      </AnimatePresence>
 
       {!revealed ? (
         <Button size="lg" className="mt-5 w-full" onClick={() => setRevealed(true)}>
           Lật đáp án <span className="text-xs opacity-70">(phím cách)</span>
         </Button>
       ) : (
-        <div className="mt-5 grid grid-cols-4 gap-2">
+        <div className="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
           {grades.map((g, i) => (
             <button
               key={g.key}
               type="button"
               onClick={() => void grade(g.key)}
               className={cn(
-                "flex flex-col items-center gap-0.5 rounded-2xl px-2 py-3 font-bold transition-transform hover:scale-[1.03] active:scale-95",
+                "flex flex-col items-center gap-0.5 rounded-xl border border-border/60 px-2 py-3 font-bold shadow-soft transition-all hover:-translate-y-0.5 active:scale-95",
                 g.classes,
               )}
             >
               <span>{g.label}</span>
-              <span className="text-[10px] font-medium opacity-70">
+              <span className="text-[11px] font-medium opacity-75">
                 {g.hint} · {i + 1}
               </span>
             </button>

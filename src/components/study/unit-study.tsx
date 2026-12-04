@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   BookOpen,
@@ -16,7 +16,11 @@ import { ExerciseRunner, type ExerciseData } from "@/components/study/exercise-r
 import { GrammarLessons, type GrammarPointData } from "@/components/study/grammar-lessons";
 import { SpeakButton } from "@/components/study/speak-button";
 import { StrokeSvg } from "@/components/study/stroke-svg";
+import { StrokeCanvas } from "@/components/study/stroke-canvas";
+import { ModalPortal } from "@/components/ui/modal-portal";
+import { AnimatedSegmentedControl } from "@/components/motion/primitives";
 import { recordWrongAnswers } from "@/lib/study/record-wrong";
+import { markUnitCompleted, markUnitVisited } from "@/lib/study/unit-progress";
 import { cn } from "@/lib/cn";
 
 export interface KanaUnitItem {
@@ -132,6 +136,11 @@ export function UnitStudy({
 }) {
   const hasGrammar = unit.kind === "vocab" && grammarPoints.length > 0;
   const [tab, setTab] = useState<"hoc" | "nguphap" | "luyen">("hoc");
+  const reduce = useReducedMotion();
+
+  useEffect(() => {
+    markUnitVisited(unit.id, unit.title);
+  }, [unit.id, unit.title]);
 
   const exercises = useMemo<ExerciseData[]>(() => {
     const gen =
@@ -141,116 +150,164 @@ export function UnitStudy({
     return shuffle([...grammarExercises, ...gen]);
   }, [unit, allKana, grammarExercises]);
 
+  const tabOptions = [
+    { value: "hoc" as const, label: "Học", icon: <BookOpen size={16} weight="duotone" /> },
+    ...(hasGrammar
+      ? [{ value: "nguphap" as const, label: "Ngữ pháp", icon: <Cards size={16} weight="duotone" /> }]
+      : []),
+    { value: "luyen" as const, label: "Luyện", icon: <PencilSimpleLine size={16} weight="duotone" /> },
+  ];
+
   return (
-    <div className="mx-auto w-full max-w-3xl px-4 pb-16 sm:px-6">
-      <div className="mt-2 mb-6 inline-flex flex-wrap rounded-full bg-surface-2 p-1">
-        {(
-          [
-            { key: "hoc" as const, label: "Học", icon: BookOpen },
-            ...(hasGrammar ? [{ key: "nguphap" as const, label: "Ngữ pháp", icon: Cards }] : []),
-            { key: "luyen" as const, label: "Luyện", icon: PencilSimpleLine },
-          ] as { key: "hoc" | "nguphap" | "luyen"; label: string; icon: typeof BookOpen }[]
-        ).map((t) => (
-          <button
-            key={t.key}
-            type="button"
-            onClick={() => setTab(t.key)}
-            className={cn(
-              "inline-flex items-center gap-1.5 rounded-full px-5 py-2 text-sm font-semibold transition-colors",
-              tab === t.key ? "bg-primary text-primary-foreground shadow-soft" : "text-muted hover:text-foreground",
-            )}
-          >
-            <t.icon size={16} weight="duotone" />
-            {t.label}
-          </button>
-        ))}
+    <div className="mx-auto w-full max-w-4xl px-4 pb-16 sm:px-6 lg:px-8">
+      <div className="mt-4 mb-6">
+        <AnimatedSegmentedControl
+          layoutId="unit-study-tab"
+          options={tabOptions}
+          value={tab}
+          onChange={setTab}
+        />
       </div>
 
-      {tab === "hoc" ? (
-        unit.kind === "kana" ? (
-          <KanaLearn items={unit.items} />
-        ) : (
-          <VocabLearn items={unit.items} />
-        )
-      ) : tab === "nguphap" ? (
-        <GrammarLessons points={grammarPoints} />
-      ) : exercises.length ? (
-        <ExerciseRunner
-          title={unit.title}
-          exercises={exercises}
-          kind="quiz"
-          itemType={unit.kind === "kana" ? "kana" : null}
-          onExit={() => setTab("hoc")}
-          onFinish={(wrong) => void recordWrongAnswers(userId, wrong)}
-        />
-      ) : (
-        <p className="rounded-3xl border border-border bg-surface p-8 text-center text-sm text-muted">
-          Chưa có dữ liệu cho bài luyện — nội dung sẽ được cập nhật ở Phase 7.
-        </p>
-      )}
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.div
+          key={tab}
+          initial={reduce ? false : { opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={reduce ? undefined : { opacity: 0, y: -8 }}
+          transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+        >
+          {tab === "hoc" ? (
+            unit.kind === "kana" ? (
+              <KanaLearn items={unit.items} />
+            ) : (
+              <VocabLearn items={unit.items} />
+            )
+          ) : tab === "nguphap" ? (
+            <GrammarLessons points={grammarPoints} />
+          ) : exercises.length ? (
+            <ExerciseRunner
+              title={unit.title}
+              exercises={exercises}
+              kind="quiz"
+              itemType={unit.kind === "kana" ? "kana" : null}
+              onExit={() => setTab("hoc")}
+              onFinish={(wrong) => {
+                markUnitCompleted(unit.id);
+                void recordWrongAnswers(userId, wrong);
+              }}
+            />
+          ) : (
+            <p className="washi-paper rounded-2xl p-8 text-center text-sm text-muted">
+              Chưa có dữ liệu cho bài luyện — nội dung sẽ được cập nhật ở Phase 7.
+            </p>
+          )}
+        </motion.div>
+      </AnimatePresence>
     </div>
   );
 }
 
 function KanaLearn({ items }: { items: KanaUnitItem[] }) {
   const [open, setOpen] = useState<KanaUnitItem | null>(null);
+  const [modalTab, setModalTab] = useState<"xem" | "viet">("xem");
 
   return (
     <>
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
         {items.map((it) => (
-          <button
+          <div
             key={it.char}
-            type="button"
+            role="button"
+            tabIndex={0}
             onClick={() => setOpen(it)}
-            className="group rounded-3xl border border-border bg-surface p-4 text-center shadow-soft transition-transform hover:-translate-y-0.5 hover:shadow-lift"
+            onKeyDown={(e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                setOpen(it);
+              }
+            }}
+            className="washi-paper card-interactive group cursor-pointer rounded-2xl p-4 text-center hover:border-primary/40"
           >
-            <p className="font-jp text-4xl font-bold">{it.char}</p>
+            <p className="font-jp text-4xl font-bold text-foreground">{it.char}</p>
             <p className="mt-1 text-sm font-semibold text-muted">{it.romaji}</p>
-            <SpeakButton text={it.char} size={16} className="mt-1 [&>button]:size-7" />
-          </button>
+            <span
+              className="mt-1.5 inline-block"
+              onClick={(e) => e.stopPropagation()}
+              onKeyDown={(e) => e.stopPropagation()}
+            >
+              <SpeakButton text={it.char} size={16} className="[&>button]:size-7" />
+            </span>
+          </div>
         ))}
       </div>
       <p className="mt-4 text-center text-xs text-muted">
         Bấm vào một chữ để xem thứ tự nét viết.
       </p>
 
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            className="fixed inset-0 z-50 grid place-items-center bg-foreground/40 p-4"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setOpen(null)}
-          >
+      <ModalPortal>
+        <AnimatePresence>
+          {open && (
             <motion.div
-              className="w-full max-w-xs rounded-3xl bg-surface p-6 text-center shadow-lift"
-              initial={{ scale: 0.9, y: 16 }}
-              animate={{ scale: 1, y: 0 }}
-              exit={{ scale: 0.95, opacity: 0 }}
-              onClick={(e) => e.stopPropagation()}
-              role="dialog"
-              aria-label={`Chi tiết chữ ${open.char}`}
+              className="fixed inset-0 z-[60] grid place-items-center bg-foreground/45 p-4 backdrop-blur-xs"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setOpen(null)}
             >
-              <div className="flex items-start justify-between">
-                <SpeakButton text={open.char} />
-                <button
-                  type="button"
-                  onClick={() => setOpen(null)}
-                  aria-label="Đóng"
-                  className="grid size-9 place-items-center rounded-full text-muted hover:bg-surface-2"
-                >
-                  <X size={18} weight="duotone" />
-                </button>
-              </div>
-              <StrokeSvg char={open.char} size={150} className="mt-2" />
-              <p className="mt-2 font-jp text-2xl font-bold">{open.char}</p>
-              <p className="text-sm font-semibold text-muted">{open.romaji}</p>
+              <motion.div
+                className="washi-paper w-full max-w-xs rounded-3xl p-6 text-center shadow-lift"
+                initial={{ scale: 0.92, y: 14 }}
+                animate={{ scale: 1, y: 0 }}
+                exit={{ scale: 0.95, opacity: 0 }}
+                transition={{ type: "spring", stiffness: 320, damping: 26 }}
+                onClick={(e) => e.stopPropagation()}
+                role="dialog"
+                aria-label={`Chi tiết chữ ${open.char}`}
+              >
+                <div className="mb-3 flex items-start justify-between">
+                  <SpeakButton text={open.char} />
+                  <button
+                    type="button"
+                    onClick={() => setOpen(null)}
+                    aria-label="Đóng"
+                    className="grid size-9 place-items-center rounded-full text-muted hover:bg-surface-2"
+                  >
+                    <X size={18} weight="duotone" />
+                  </button>
+                </div>
+                <div className="mb-4 inline-flex rounded-xl bg-surface-2 p-1 text-xs font-semibold">
+                  <button
+                    type="button"
+                    onClick={() => setModalTab("xem")}
+                    className={`rounded-lg px-3 py-1 transition-colors ${
+                      modalTab === "xem" ? "bg-surface text-foreground shadow-soft" : "text-muted"
+                    }`}
+                  >
+                    Xem nét
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setModalTab("viet")}
+                    className={`rounded-lg px-3 py-1 transition-colors ${
+                      modalTab === "viet" ? "bg-surface text-foreground shadow-soft" : "text-muted"
+                    }`}
+                  >
+                    Tập viết
+                  </button>
+                </div>
+                {modalTab === "xem" ? (
+                  <StrokeSvg char={open.char} size={150} className="mt-1" />
+                ) : (
+                  <StrokeCanvas char={open.char} size={170} />
+                )}
+                <p className="mt-2 font-jp text-2xl font-bold">{open.char}</p>
+                <p className="text-sm font-semibold text-muted">{open.romaji}</p>
+              </motion.div>
             </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+          )}
+        </AnimatePresence>
+      </ModalPortal>
     </>
   );
 }
@@ -258,47 +315,68 @@ function KanaLearn({ items }: { items: KanaUnitItem[] }) {
 function VocabLearn({ items }: { items: VocabUnitItem[] }) {
   const reduce = useReducedMotion();
   const [index, setIndex] = useState(0);
+  const [direction, setDirection] = useState(1);
   const w = items[index];
 
   if (!w) {
     return (
-      <p className="rounded-3xl border border-border bg-surface p-8 text-center text-sm text-muted">
+      <p className="washi-paper rounded-2xl p-8 text-center text-sm text-muted">
         Unit này chưa có từ vựng.
       </p>
     );
   }
 
+  function goTo(nextIndex: number) {
+    setDirection(nextIndex >= index ? 1 : -1);
+    setIndex(nextIndex);
+  }
+
   return (
     <div className="mx-auto max-w-xl">
-      <Flashcard
-        front={
-          <div className="flex h-full flex-col items-center justify-center rounded-3xl border border-border bg-surface p-6 text-center shadow-soft">
-            <p className="font-jp text-5xl font-bold">{w.kana}</p>
-            {w.kanji && <p className="mt-1 font-jp text-lg text-muted">{w.kanji}</p>}
-            <div className="mt-3 flex items-center gap-2">
-              <SpeakButton text={w.kana} slow />
-            </div>
-            <p className="mt-4 text-xs text-muted">Bấm để xem nghĩa</p>
-          </div>
-        }
-        back={
-          <div className="flex h-full flex-col items-center justify-center rounded-3xl border border-border bg-primary-soft p-5 text-center">
-            <p className="text-sm font-semibold text-primary-text">{w.romaji}</p>
-            <p className="mt-0.5 text-lg font-bold">{w.meaning_vi}</p>
-            {w.example_jp && (
-              <div className="mt-2 text-xs">
-                <p className="font-jp">{w.example_jp}</p>
-                {w.example_vi && <p className="mt-0.5 text-muted">{w.example_vi}</p>}
+      <AnimatePresence mode="wait" custom={direction}>
+        <motion.div
+          key={w.id}
+          custom={direction}
+          initial={reduce ? false : { opacity: 0, x: direction * 36 }}
+          animate={{ opacity: 1, x: 0 }}
+          exit={reduce ? undefined : { opacity: 0, x: direction * -36 }}
+          transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <Flashcard
+            front={
+              <div className="washi-paper flex h-full flex-col items-center justify-center rounded-2xl p-6 text-center">
+                <p className="font-jp text-5xl font-bold text-foreground">{w.kana}</p>
+                {w.kanji && <p className="mt-1.5 font-jp text-lg text-muted">{w.kanji}</p>}
+                <span
+                  className="mt-4 flex items-center gap-2"
+                  onClick={(e) => e.stopPropagation()}
+                  onKeyDown={(e) => e.stopPropagation()}
+                >
+                  <SpeakButton text={w.kana} slow />
+                </span>
+                <p className="mt-4 text-xs text-muted">Bấm hoặc nhấn phím cách để xem nghĩa</p>
               </div>
-            )}
-          </div>
-        }
-      />
+            }
+            back={
+              <div className="washi-paper flex h-full flex-col items-center justify-center rounded-2xl border-primary/25 bg-primary-soft/45 p-6 text-center">
+                <p className="text-sm font-semibold text-primary-text">{w.romaji}</p>
+                <p className="mt-1 font-display text-2xl font-bold text-foreground">{w.meaning_vi}</p>
+                {w.example_jp && (
+                  <div className="mt-3 rounded-xl border border-border/70 bg-surface/85 px-4 py-2.5 text-xs">
+                    <p className="font-jp font-medium">{w.example_jp}</p>
+                    {w.example_vi && <p className="mt-0.5 text-muted">{w.example_vi}</p>}
+                  </div>
+                )}
+              </div>
+            }
+          />
+        </motion.div>
+      </AnimatePresence>
 
       <div className="mt-5 flex items-center justify-between">
         <button
           type="button"
-          onClick={() => setIndex((i) => Math.max(0, i - 1))}
+          onClick={() => goTo(Math.max(0, index - 1))}
           disabled={index === 0}
           aria-label="Thẻ trước"
           className="grid size-11 place-items-center rounded-full border border-border bg-surface shadow-soft transition-transform hover:scale-105 active:scale-95 disabled:opacity-40"
@@ -307,15 +385,15 @@ function VocabLearn({ items }: { items: VocabUnitItem[] }) {
         </button>
         <motion.p
           key={index}
-          initial={reduce ? false : { opacity: 0 }}
-          animate={{ opacity: 1 }}
-          className="text-sm text-muted"
+          initial={reduce ? false : { opacity: 0, y: 4 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="text-sm font-semibold text-muted tabular-nums"
         >
           {index + 1} / {items.length}
         </motion.p>
         <button
           type="button"
-          onClick={() => setIndex((i) => Math.min(items.length - 1, i + 1))}
+          onClick={() => goTo(Math.min(items.length - 1, index + 1))}
           disabled={index === items.length - 1}
           aria-label="Thẻ sau"
           className="grid size-11 place-items-center rounded-full bg-primary text-primary-foreground shadow-soft transition-transform hover:scale-105 active:scale-95 disabled:opacity-40"
@@ -329,10 +407,10 @@ function VocabLearn({ items }: { items: VocabUnitItem[] }) {
           <button
             key={it.id}
             type="button"
-            onClick={() => setIndex(i)}
+            onClick={() => goTo(i)}
             aria-label={`Từ ${i + 1}`}
             className={cn(
-              "h-1.5 rounded-full transition-all",
+              "h-1.5 rounded-full transition-all duration-200",
               i === index ? "w-6 bg-primary" : "w-1.5 bg-surface-2 hover:bg-muted/40",
             )}
           />

@@ -1,20 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import { Suspense } from "react";
-import { Quicksand } from "next/font/google";
 import "./globals.css";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { PwaRegister } from "@/components/pwa-register";
-
-// Font Nhật (Zen Maru Gothic) tải qua CDN Google Fonts với unicode-range:
-// trình duyệt chỉ tải đúng các lát chữ dùng tới, nhẹ hơn nhiều so với tự host
-// toàn bộ subset japanese qua next/font.
-const quicksand = Quicksand({
-  subsets: ["latin", "vietnamese"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-quicksand",
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   title: {
@@ -28,8 +17,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#fff8f4" },
-    { media: "(prefers-color-scheme: dark)", color: "#201726" },
+    { media: "(prefers-color-scheme: light)", color: "#faf6f0" },
+    { media: "(prefers-color-scheme: dark)", color: "#17131a" },
   ],
 };
 
@@ -41,7 +30,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="vi"
       suppressHydrationWarning
-      className={`${quicksand.variable} h-full antialiased`}
+      className="h-full antialiased"
     >
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -53,19 +42,31 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           crossOrigin="anonymous"
         />
         <link
-          href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:wght@500;600;700&family=Zen+Maru+Gothic:wght@400;500;700&display=swap"
           rel="stylesheet"
         />
         <script dangerouslySetInnerHTML={{ __html: themeNoFlashScript }} />
       </head>
-      <body className="flex min-h-full flex-col bg-background text-foreground">
+      <body className="relative flex min-h-full flex-col bg-background text-foreground">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-xl focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-primary-foreground focus:shadow-lift"
+        >
+          Chuyển đến nội dung chính
+        </a>
+        <div
+          aria-hidden
+          className="washi-grain pointer-events-none fixed inset-0 z-50"
+        />
         {/* Header đọc session (cookies) — bọc Suspense để các trang tĩnh vẫn prerender được */}
         <Suspense
           fallback={<div aria-hidden className="h-16 border-b border-border bg-background" />}
         >
           <SiteHeader />
         </Suspense>
-        <main className="flex-1">{children}</main>
+        <main id="main-content" className="flex-1">
+          {children}
+        </main>
         <SiteFooter />
       </body>
     </html>

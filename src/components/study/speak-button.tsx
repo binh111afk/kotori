@@ -5,13 +5,22 @@ import { SpeakerHigh, SpeakerSlash } from "@phosphor-icons/react";
 import { speech, type SpeechInfo } from "@/lib/audio/speech";
 import { cn } from "@/lib/cn";
 
+const initialSpeechInfo: SpeechInfo = {
+  supported: false,
+  ready: false,
+  hasJapanese: false,
+  voiceName: null,
+};
+
 export function useSpeech() {
-  const [info, setInfo] = useState<SpeechInfo>(() => speech.info());
+  const [info, setInfo] = useState<SpeechInfo>(initialSpeechInfo);
+
   useEffect(() => {
     speech.start();
     setInfo(speech.info());
     return speech.subscribe(setInfo);
   }, []);
+
   return {
     ...info,
     speak: (text: string, rate?: number) => speech.speak(text, { rate }),

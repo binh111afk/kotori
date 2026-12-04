@@ -2,7 +2,9 @@
 
 import { motion, useReducedMotion } from "framer-motion";
 import Image from "next/image";
+import { ArrowRight, BookOpenText } from "@phosphor-icons/react";
 import { ButtonLink } from "@/components/ui/button";
+import { HeroFlashcard } from "@/components/landing/hero-flashcard";
 
 const easeOut = [0.22, 1, 0.36, 1] as const;
 
@@ -10,88 +12,118 @@ export function Hero() {
   const reduce = useReducedMotion();
 
   return (
-    <section className="relative overflow-hidden">
-      {/* Họa tiết nền: đốm màu pastel mềm, gợi hoa sakura — không gradient tím xanh */}
+    <section className="relative overflow-hidden border-b border-border/80">
+      {/* Nền chấm sổ tay Nhật tinh tế ở nửa phải */}
       <div
         aria-hidden
-        className="pointer-events-none absolute -right-24 -top-24 size-80 rounded-full bg-primary-soft blur-3xl"
+        className="washi-dots pointer-events-none absolute inset-y-0 right-0 w-full opacity-55 lg:w-[54%]"
       />
       <div
         aria-hidden
-        className="pointer-events-none absolute -left-32 top-40 size-72 rounded-full bg-secondary-soft blur-3xl"
-      />
-      <div
-        aria-hidden
-        className="pointer-events-none absolute right-1/3 top-64 size-40 rounded-full bg-butter-soft blur-2xl"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-background to-transparent"
       />
 
-      <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 pb-16 pt-12 sm:px-6 md:grid-cols-[1.15fr_0.85fr] md:pb-24 md:pt-20">
+      <div className="kotori-container relative grid items-center gap-12 py-12 sm:py-16 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14 lg:py-20 2xl:py-24">
         <motion.div
-          initial={reduce ? false : { opacity: 0, y: 20 }}
+          initial={reduce ? false : { opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55, ease: easeOut }}
+          transition={{ duration: 0.5, ease: easeOut }}
         >
-          <p className="mb-3 inline-flex items-center gap-2 rounded-full bg-surface-2 px-4 py-1.5 text-sm font-semibold text-secondary-text">
-            こんにちは! Bắt đầu từ con số 0
-          </p>
-          <h1 className="text-4xl font-bold leading-[1.15] tracking-tight sm:text-5xl">
+          <div className="mb-5 inline-flex items-center gap-2.5 rounded-xl border border-border-strong/70 bg-surface px-3.5 py-1.5 shadow-soft">
+            <span className="hanko-seal px-1.5 py-0.5 text-xs">小鳥</span>
+            <span className="text-xs font-semibold tracking-wide text-muted sm:text-sm">
+              Lộ trình JLPT N5 &amp; N4 cho người Việt
+            </span>
+          </div>
+
+          <h1 className="font-display text-4xl font-bold leading-[1.08] tracking-tight text-foreground sm:text-5xl lg:text-[3.5rem] 3xl:text-[4rem]">
             Học tiếng Nhật{" "}
-            <span className="text-primary-text">10 phút mỗi ngày</span>, nhớ lâu
-            hơn học dồn 1 giờ.
+            <span className="whitespace-nowrap">
+              <span className="relative inline-block text-primary-text">
+                10 phút mỗi ngày
+                <span
+                  aria-hidden
+                  className="absolute inset-x-0 bottom-1 -z-10 h-3 rounded-full bg-primary-soft/90"
+                />
+              </span>
+              ,
+            </span>{" "}
+            nhớ lâu hơn học dồn 1 giờ.
           </h1>
-          <p className="mt-4 max-w-lg text-base leading-relaxed text-muted">
-            Kana, từ vựng, ngữ pháp, luyện nghe — giải thích tiếng Việt dễ hiểu,
-            ôn tập ngắt quãng đúng khoa học, kana sai sẽ tự quay lại cho đến khi
-            bạn nhớ.
+
+          <p className="mt-5 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
+            Từ bảng chữ cái Kana đến 103 Kanji, từ vựng, ngữ pháp và luyện nghe —
+            giải thích tiếng Việt mạch lạc, ôn tập ngắt quãng (SRS) nhắc đúng lúc
+            trước khi bạn quên.
           </p>
-          <div className="mt-7 flex flex-wrap items-center gap-3">
+
+          <div className="mt-8 flex flex-wrap items-center gap-3.5">
             <ButtonLink href="/dang-ky" size="lg">
               Học miễn phí ngay
+              <ArrowRight size={18} weight="bold" />
             </ButtonLink>
-            <ButtonLink href="#cach-hoc" variant="soft" size="lg">
+            <ButtonLink href="#cach-hoc" variant="outline" size="lg">
+              <BookOpenText size={18} weight="duotone" />
               Kotori dạy thế nào?
             </ButtonLink>
           </div>
-          <p className="mt-4 text-xs text-muted">
-            Không cần cài đặt · Đủ lộ trình JLPT N5 · Dữ liệu từ nguồn mở có kiểm chứng
-          </p>
+
+          <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium text-muted sm:text-sm">
+            <span className="inline-flex items-center gap-1.5">
+              <span className="size-1.5 rounded-full bg-mint" />
+              Chạy mượt trên web &amp; điện thoại
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <span className="size-1.5 rounded-full bg-secondary" />
+              Dữ liệu mở JMdict · KanjiVG · Tatoeba
+            </span>
+          </div>
         </motion.div>
 
+        {/* Sân khấu sổ tay tương tác: Mascot + Flashcard thật */}
         <motion.div
-          className="relative mx-auto w-full max-w-sm"
-          initial={reduce ? false : { opacity: 0, scale: 0.92 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.6, delay: 0.15, ease: easeOut }}
+          className="relative flex flex-col items-center gap-5 lg:items-end"
+          initial={reduce ? false : { opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.55, delay: 0.12, ease: easeOut }}
         >
-          <motion.div>
-            <Image
-              src="/brand/kotori-mascot-animated.svg"
-              alt="Kotori — chú chim nhỏ đồng hành cùng bạn học tiếng Nhật"
-              width={460}
-              height={460}
-              priority
-              className="mx-auto"
-            />
-          </motion.div>
-          <motion.p
+          {/* Chữ dọc trang trí bên lề màn hình lớn */}
+          <p
             aria-hidden
-            className="absolute -left-2 top-8 rounded-2xl rounded-bl-sm bg-surface px-3.5 py-2 text-sm font-semibold text-secondary-text shadow-soft"
-            initial={reduce ? false : { opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: 0.7, duration: 0.4 }}
+            className="pointer-events-none absolute -right-4 top-6 hidden select-none font-jp text-xs font-bold tracking-[0.35em] text-muted/45 [writing-mode:vertical-rl] xl:block"
           >
-            ひらがな
-            <span className="ml-1 text-xs font-medium text-muted">hi-ra-ga-na</span>
-          </motion.p>
-          <motion.p
-            aria-hidden
-            className="absolute -right-1 bottom-10 rounded-2xl rounded-br-sm bg-surface px-3.5 py-2 text-sm font-semibold text-primary-text shadow-soft"
-            initial={reduce ? false : { opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: 1, duration: 0.4 }}
-          >
-            +10 XP mỗi ngày
-          </motion.p>
+            毎日すこしずつ
+          </p>
+
+          <div className="relative flex w-full max-w-md flex-col items-center rounded-3xl border border-border bg-surface/75 p-5 shadow-card backdrop-blur-sm sm:p-7">
+            <div className="flex w-full items-center justify-between gap-3 border-b border-border/70 pb-3">
+              <div className="flex items-center gap-2.5">
+                <Image
+                  src="/brand/kotori-mascot-animated.svg"
+                  alt="Kotori — chú chim nhỏ đồng hành cùng bạn học tiếng Nhật"
+                  width={68}
+                  height={68}
+                  priority
+                  className="animate-float-soft shrink-0"
+                />
+                <div>
+                  <p className="text-xs font-bold uppercase tracking-wider text-primary-text">
+                    Sổ tay hôm nay
+                  </p>
+                  <p className="text-sm font-semibold text-foreground">
+                    Mỗi ngày một chút tiến bộ
+                  </p>
+                </div>
+              </div>
+              <span className="hidden rounded-xl bg-butter-soft px-2.5 py-1 text-xs font-bold text-butter tabular-nums sm:inline-block">
+                +10 XP
+              </span>
+            </div>
+
+            <div className="mt-5 flex w-full justify-center">
+              <HeroFlashcard />
+            </div>
+          </div>
         </motion.div>
       </div>
     </section>

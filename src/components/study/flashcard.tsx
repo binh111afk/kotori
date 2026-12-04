@@ -28,12 +28,14 @@ export function Flashcard({
         }
       }}
       aria-label="Bấm để lật thẻ"
-      className={cn("block w-full [perspective:1200px]", className)}
+      className={cn("block w-full cursor-pointer [perspective:1200px]", className)}
     >
       <motion.div
         className="relative w-full [transform-style:preserve-3d]"
         animate={{ rotateY: flipped ? 180 : 0 }}
-        transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 260, damping: 24 }}
+        transition={
+          reduce ? { duration: 0 } : { type: "spring", stiffness: 260, damping: 24 }
+        }
         style={{ aspectRatio: "16 / 10" }}
       >
         <div className="absolute inset-0 [backface-visibility:hidden]">{front}</div>

@@ -25,8 +25,8 @@ export async function proxy(request: NextRequest) {
     },
   });
 
-  // Đừng xoá: getUser() là bước bắt buộc để làm mới token hết hạn.
-  await supabase.auth.getUser();
+  // Xác thực JWT cục bộ bằng getClaims() để không gọi mạng HTTPS mỗi lần chuyển trang.
+  await supabase.auth.getClaims();
 
   return response;
 }

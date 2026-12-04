@@ -4,77 +4,82 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --background: #fff8f4;
-  --surface: #ffffff;
-  --surface-2: #fdf1f3;
-  --foreground: #40303c;
-  --muted: #7a6270;
-  --border: #f0dfe2;
-  --ring: #c43f68;
+  --background: #faf6f0;
+  --surface: #fffdf9;
+  --surface-2: #f3ece2;
+  --foreground: #261f24;
+  --muted: #6e6068;
+  --border: #e6dcd1;
+  --border-strong: #d5c7b8;
+  --ring: #b83b5e;
 
-  --primary: #c43f68;
-  --primary-hover: #a93457;
-  --primary-foreground: #ffffff;
-  --primary-text: #c43f68;
-  --primary-soft: #fce1ea;
+  --primary: #b83b5e;
+  --primary-hover: #9e2f4f;
+  --primary-foreground: #fffdf9;
+  --primary-text: #a93254;
+  --primary-soft: #f9e6ec;
 
-  --secondary: #2b74a6;
-  --secondary-hover: #235f89;
-  --secondary-foreground: #ffffff;
-  --secondary-text: #2b74a6;
-  --secondary-soft: #e1f1fa;
+  --secondary: #2c5f7c;
+  --secondary-hover: #224c64;
+  --secondary-foreground: #fffdf9;
+  --secondary-text: #255470;
+  --secondary-soft: #e4eff5;
 
-  --mint: #1f7a5c;
-  --mint-soft: #ddf3e7;
-  --mint-vivid: #6fcba4;
+  --mint: #2b6e57;
+  --mint-soft: #e2f1ea;
+  --mint-vivid: #5cb892;
 
-  --butter: #8a6a00;
-  --butter-soft: #fff1cc;
-  --butter-vivid: #f6c85f;
+  --butter: #8f6414;
+  --butter-soft: #f9efd8;
+  --butter-vivid: #e2b552;
 
-  --danger: #c63d3d;
-  --danger-soft: #fbe3e3;
-  --danger-text: #c63d3d;
+  --danger: #b93838;
+  --danger-soft: #fae5e5;
+  --danger-text: #b93838;
 }
 
 .dark {
-  --background: #201726;
-  --surface: #2a1e31;
-  --surface-2: #352743;
-  --foreground: #f7eff4;
-  --muted: #c9b6c4;
-  --border: #3e2e48;
-  --ring: #f49dbb;
+  --background: #17131a;
+  --surface: #211b25;
+  --surface-2: #2b2330;
+  --foreground: #f4eee8;
+  --muted: #b5a6b0;
+  --border: #382e3e;
+  --border-strong: #4b3e52;
+  --ring: #f3a1b9;
 
-  --primary: #d95e85;
-  --primary-hover: #e0708f;
-  --primary-foreground: #201726;
-  --primary-text: #f49dbb;
-  --primary-soft: #3d2534;
+  --primary: #e06d8e;
+  --primary-hover: #ea809f;
+  --primary-foreground: #17131a;
+  --primary-text: #f3a1b9;
+  --primary-soft: #3a222d;
 
-  --secondary: #4e9ccb;
-  --secondary-hover: #5fa9d5;
-  --secondary-foreground: #201726;
-  --secondary-text: #9ccfea;
-  --secondary-soft: #22333f;
+  --secondary: #68a4c4;
+  --secondary-hover: #7bb4d2;
+  --secondary-foreground: #17131a;
+  --secondary-text: #9bcbe4;
+  --secondary-soft: #1f303c;
 
-  --mint: #93d9b9;
-  --mint-soft: #22382e;
-  --mint-vivid: #93d9b9;
+  --mint: #7ecaa7;
+  --mint-soft: #1e332a;
+  --mint-vivid: #7ecaa7;
 
-  --butter: #f6d996;
-  --butter-soft: #3a3123;
-  --butter-vivid: #f6d996;
+  --butter: #e7c275;
+  --butter-soft: #352b1d;
+  --butter-vivid: #e7c275;
 
-  --danger: #f08c8c;
-  --danger-soft: #3d2429;
-  --danger-text: #f08c8c;
+  --danger: #ec8282;
+  --danger-soft: #3a2226;
+  --danger-text: #ec8282;
 }
 
 @theme inline {
-  --font-sans: var(--font-quicksand), "Zen Maru Gothic", ui-sans-serif, system-ui,
+  --font-sans: "Be Vietnam Pro", "Zen Maru Gothic", ui-sans-serif, system-ui,
     sans-serif;
-  --font-jp: "Zen Maru Gothic", var(--font-quicksand), ui-sans-serif, sans-serif;
+  --font-display: "Lora", "Be Vietnam Pro", Georgia, serif;
+  --font-jp: "Zen Maru Gothic", "Be Vietnam Pro", ui-sans-serif, sans-serif;
+
+  --breakpoint-3xl: 120rem;
 
   --color-background: var(--background);
   --color-surface: var(--surface);
@@ -82,6 +87,7 @@
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
   --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
   --color-ring: var(--ring);
 
   --color-primary: var(--primary);
@@ -108,8 +114,19 @@
   --color-danger-soft: var(--danger-soft);
   --color-danger-text: var(--danger-text);
 
-  --shadow-soft: 0 8px 24px -12px rgb(64 48 60 / 0.16);
-  --shadow-lift: 0 16px 40px -16px rgb(64 48 60 / 0.24);
+  --shadow-soft: 0 4px 18px -6px rgb(38 31 36 / 0.08), 0 1px 3px 0 rgb(38 31 36 / 0.04);
+  --shadow-card: 0 1px 2px 0 rgb(38 31 36 / 0.04), 0 8px 24px -10px rgb(38 31 36 / 0.09);
+  --shadow-lift: 0 14px 36px -12px rgb(38 31 36 / 0.16), 0 4px 12px -4px rgb(38 31 36 / 0.06);
+}
+
+.dark {
+  --shadow-soft: 0 6px 20px -6px rgb(0 0 0 / 0.35), 0 1px 3px 0 rgb(0 0 0 / 0.2);
+  --shadow-card: 0 1px 2px 0 rgb(0 0 0 / 0.25), 0 10px 28px -10px rgb(0 0 0 / 0.45);
+  --shadow-lift: 0 16px 40px -12px rgb(0 0 0 / 0.55), 0 4px 12px -4px rgb(0 0 0 / 0.3);
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
@@ -118,8 +135,19 @@ body {
   font-family: var(--font-sans);
 }
 
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
 ::selection {
   background: var(--primary-soft);
+  color: var(--foreground);
 }
 
 :focus-visible {
@@ -127,8 +155,129 @@ body {
   outline-offset: 2px;
 }
 
-html {
-  scroll-behavior: smooth;
+/* Container chuẩn cho Mobile, Tablet, Laptop 15" và Màn hình 30" */
+.kotori-container {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 1400px;
+  padding-inline: 1rem;
+}
+
+@media (min-width: 640px) {
+  .kotori-container {
+    padding-inline: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .kotori-container {
+    padding-inline: 2rem;
+  }
+}
+
+@media (min-width: 1536px) {
+  .kotori-container {
+    padding-inline: 2.5rem;
+  }
+}
+
+@media (min-width: 1920px) {
+  .kotori-container {
+    max-width: 1640px;
+  }
+}
+
+/* Bề mặt giấy washi có viền sắc nét và độ nổi nhẹ */
+.washi-paper {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-card), inset 0 1px 0 0 rgb(255 255 255 / 0.55);
+}
+
+.dark .washi-paper {
+  box-shadow: var(--shadow-card), inset 0 1px 0 0 rgb(255 255 255 / 0.04);
+}
+
+/* Lưới chấm kiểu sổ tay Nhật */
+.washi-dots {
+  background-image: radial-gradient(var(--border-strong) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* Hạt giấy tinh tế phủ toàn trang */
+.washi-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.025;
+}
+
+.dark .washi-grain {
+  opacity: 0.04;
+}
+
+/* Con dấu hanko Nhật Bản */
+.hanko-seal {
+  display: inline-grid;
+  place-items: center;
+  border: 1.5px solid color-mix(in srgb, var(--primary-text) 55%, transparent);
+  background-color: color-mix(in srgb, var(--primary-soft) 75%, transparent);
+  color: var(--primary-text);
+  font-family: var(--font-jp);
+  font-weight: 700;
+  border-radius: 0.5rem;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes washiShimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.washi-shimmer {
+  background: linear-gradient(
+    110deg,
+    var(--surface-2) 18%,
+    color-mix(in srgb, var(--surface) 88%, var(--primary-soft)) 45%,
+    var(--surface-2) 72%
+  );
+  background-size: 200% 100%;
+  animation: washiShimmer 1.55s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.card-interactive {
+  transition:
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 200ms ease;
+}
+
+.card-interactive:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lift);
+}
+
+.card-interactive:active {
+  transform: translateY(-1px) scale(0.985);
+}
+
+@keyframes floatSoft {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.animate-float-soft {
+  animation: floatSoft 3.4s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {

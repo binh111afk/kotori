@@ -1,16 +1,13 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { redirect } from "next/navigation";
-import { createClient } from "@/lib/supabase/server";
+import { getAuthUser } from "@/lib/supabase/server";
 import { ReviewSession } from "@/components/study/review-session";
 
 export const metadata: Metadata = { title: "Ôn tập hôm nay" };
 
 async function ReviewContent() {
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const user = await getAuthUser();
   if (!user) redirect("/dang-nhap");
   return <ReviewSession userId={user.id} />;
 }

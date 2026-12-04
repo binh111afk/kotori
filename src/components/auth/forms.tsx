@@ -61,7 +61,7 @@ function Field({
         placeholder={placeholder}
         defaultValue={defaultValue}
         required={required}
-        className="w-full rounded-2xl border border-border bg-surface px-4 py-3 text-sm outline-none transition-shadow placeholder:text-muted/70 focus:border-primary focus:shadow-soft"
+        className="w-full rounded-xl border border-border-strong/70 bg-background px-4 py-3 text-sm outline-none transition-all placeholder:text-muted/60 focus:border-primary focus:bg-surface focus:ring-2 focus:ring-primary/15"
       />
     </label>
   );

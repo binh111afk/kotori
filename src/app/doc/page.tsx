@@ -2,45 +2,49 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
-import { BookOpen } from "@phosphor-icons/react/dist/ssr";
-import { createClient } from "@/lib/supabase/server";
-import { FadeIn } from "@/components/motion/fade-in";
+import { ArrowLeft, BookOpen, CaretRight } from "@phosphor-icons/react/dist/ssr";
+import { getAuthUser } from "@/lib/supabase/server";
+import { getCachedReadingLessons } from "@/lib/study/cached-content";
 
 export const metadata: Metadata = { title: "Đọc hiểu" };
 
 async function LessonList() {
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const user = await getAuthUser();
   if (!user) redirect("/dang-nhap");
 
-  const { data: lessons } = await supabase
-    .from("reading_lessons")
-    .select("id,title,topic")
-    .order("order_index") as unknown as { data: { id: string; title: string; topic: string }[] };
+  const lessons = await getCachedReadingLessons();
 
   return (
-    <div className="mt-6 space-y-3">
+    <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
       {(lessons ?? []).map((l, i) => (
         <Link
           key={l.id}
           href={`/doc/${l.id}`}
-          className={`flex items-center gap-4 rounded-3xl border border-border p-5 shadow-soft transition-transform hover:-translate-y-0.5 ${
-            ["bg-primary-soft", "bg-secondary-soft", "bg-mint-soft", "bg-butter-soft"][i % 4]
-          }`}
+          className="washi-paper card-interactive group flex items-center gap-3.5 rounded-2xl p-4 hover:border-primary/40"
         >
-          <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-surface text-primary-text">
-            <BookOpen size={22} weight="duotone" />
+          <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-primary-soft text-primary-text transition-transform duration-200 group-hover:scale-110">
+            <BookOpen size={19} weight="duotone" />
           </span>
-          <div>
-            <p className="font-jp font-bold">{l.title}</p>
-            <p className="text-sm text-muted">{l.topic}</p>
+          <div className="min-w-0 flex-1">
+            <div className="flex items-center gap-2">
+              <span className="tabular-nums text-[11px] font-bold text-muted">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <p className="truncate font-jp text-sm font-bold text-foreground group-hover:text-primary-text">
+                {l.title}
+              </p>
+            </div>
+            <p className="mt-0.5 truncate text-xs text-muted">{l.topic}</p>
           </div>
+          <CaretRight
+            size={15}
+            weight="bold"
+            className="shrink-0 text-muted/60 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-primary-text"
+          />
         </Link>
       ))}
       {(lessons ?? []).length === 0 && (
-        <p className="rounded-3xl border border-border bg-surface p-8 text-center text-sm text-muted">
+        <p className="washi-paper col-span-full rounded-2xl p-8 text-center text-sm text-muted">
           Bài đọc đang được biên soạn — quay lại sau nhé.
         </p>
       )}
@@ -50,18 +54,28 @@ async function LessonList() {
 
 export default function ReadingLobbyPage() {
   return (
-    <div className="mx-auto w-full max-w-2xl px-4 py-10 sm:px-6">
-      <FadeIn>
-        <h1 className="flex items-center gap-2 text-2xl font-bold tracking-tight">
-          <BookOpen size={24} weight="duotone" className="text-primary-text" />
+    <div className="kotori-container py-8 md:py-10">
+      <div className="border-b border-border pb-5">
+        <Link
+          href="/hoc"
+          className="inline-flex items-center gap-1.5 text-sm font-semibold text-muted transition-colors hover:text-primary-text"
+        >
+          <ArrowLeft size={16} weight="duotone" />
+          Trang học
+        </Link>
+        <h1 className="mt-2 font-display text-2xl font-bold tracking-tight sm:text-3xl">
           Đọc hiểu
         </h1>
-        <p className="mt-1 text-sm text-muted">
+        <p className="mt-1 max-w-2xl text-sm text-muted">
           Đoạn văn ngắn theo đúng bài đã học — furigana từng chữ, từ mới chú thích
           và bài kiểm tra hiểu bài.
         </p>
-      </FadeIn>
-      <Suspense fallback={<div aria-hidden className="mt-6 h-64 animate-pulse rounded-3xl bg-surface-2" />}>
+      </div>
+      <Suspense
+        fallback={
+          <div aria-hidden className="washi-shimmer mt-6 h-64 rounded-2xl" />
+        }
+      >
         <LessonList />
       </Suspense>
     </div>

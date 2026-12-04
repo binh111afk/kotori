@@ -42,43 +42,49 @@ const sources = [
 
 export default function SourcesPage() {
   return (
-    <div className="mx-auto w-full max-w-3xl px-4 py-14 sm:px-6">
-      <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
-        Nguồn dữ liệu &amp; giấy phép
-      </h1>
-      <p className="mt-3 text-sm leading-relaxed text-muted">
-        Nội dung tiếng Nhật của Kotori xây trên dữ liệu mở, hợp pháp và có ghi nguồn.
-        Mỗi mục nội dung trong app đều mang tham chiếu nguồn và trạng thái kiểm chứng
-        riêng. Dữ liệu phái sinh từ các nguồn ShareAlike được phân phối theo đúng giấy
-        phép gốc tương ứng.
-      </p>
+    <div className="kotori-container py-10 md:py-14">
+      <div className="mx-auto max-w-4xl">
+        <div className="border-b border-border pb-5">
+          <h1 className="font-display text-2xl font-bold tracking-tight sm:text-3xl">
+            Nguồn dữ liệu &amp; giấy phép
+          </h1>
+          <p className="mt-3 text-sm leading-relaxed text-muted">
+            Nội dung tiếng Nhật của Kotori xây trên dữ liệu mở, hợp pháp và có ghi
+            nguồn. Mỗi mục nội dung trong app đều mang tham chiếu nguồn và trạng
+            thái kiểm chứng riêng. Dữ liệu phái sinh từ các nguồn ShareAlike được
+            phân phối theo đúng giấy phép gốc tương ứng.
+          </p>
+        </div>
 
-      <div className="mt-8 space-y-4">
-        {sources.map((s) => (
-          <section
-            key={s.name}
-            className="rounded-3xl border border-border bg-surface p-6 shadow-soft"
-          >
-            <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <h2 className="font-bold">{s.name}</h2>
-              <span className="rounded-full bg-primary-soft px-3 py-1 text-xs font-semibold text-primary-text">
-                {s.license}
-              </span>
-            </div>
-            <p className="mt-2 text-sm leading-relaxed text-muted">{s.what}</p>
-            <p className="mt-2 text-sm">
-              © {s.holder} ·{" "}
-              <a
-                href={s.link}
-                target="_blank"
-                rel="noreferrer noopener"
-                className="font-semibold text-primary-text underline decoration-dotted underline-offset-4"
-              >
-                Xem giấy phép
-              </a>
-            </p>
-          </section>
-        ))}
+        <div className="mt-8 grid gap-4 md:grid-cols-2">
+          {sources.map((s) => (
+            <section
+              key={s.name}
+              className="washi-paper flex flex-col justify-between rounded-2xl p-6"
+            >
+              <div>
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <h2 className="font-bold text-foreground">{s.name}</h2>
+                  <span className="rounded-lg bg-primary-soft px-2.5 py-1 text-xs font-semibold text-primary-text">
+                    {s.license}
+                  </span>
+                </div>
+                <p className="mt-2.5 text-sm leading-relaxed text-muted">{s.what}</p>
+              </div>
+              <p className="mt-4 border-t border-border/60 pt-3 text-xs text-muted">
+                © {s.holder} ·{" "}
+                <a
+                  href={s.link}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  className="font-semibold text-primary-text underline decoration-dotted underline-offset-4"
+                >
+                  Xem giấy phép
+                </a>
+              </p>
+            </section>
+          ))}
+        </div>
       </div>
     </div>
   );

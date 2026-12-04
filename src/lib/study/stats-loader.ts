@@ -1,5 +1,5 @@
 // Nạp thống kê cho dashboard + trang thống kê (chạy phía server).
-import { createClient } from "@/lib/supabase/server";
+import { createClient, getAuthUser } from "@/lib/supabase/server";
 import { vnDateOffset, vnToday } from "@/lib/study/streak";
 import type { StudyStats } from "@/lib/study/badges";
 
@@ -23,6 +23,7 @@ export interface LoadedStats {
   todayXp: number;
   masteredCards: number;
   totalCards: number;
+  dueCards: number;
 }
 
 const weekdayLabel = (date: string) =>
@@ -31,11 +32,9 @@ const weekdayLabel = (date: string) =>
   );
 
 export async function loadStats(): Promise<LoadedStats | null> {
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const user = await getAuthUser();
   if (!user) return null;
+  const supabase = await createClient();
 
   const [profileRes, eventsRes, cardsRes, bigEventsRes] = await Promise.all([
     supabase
@@ -48,7 +47,7 @@ export async function loadStats(): Promise<LoadedStats | null> {
       .select("kind,correct_count,total_count,xp,study_date")
       .eq("user_id", user.id)
       .gte("study_date", vnDateOffset(6)),
-    supabase.from("srs_cards").select("interval_days").eq("user_id", user.id),
+    supabase.from("srs_cards").select("interval_days,due_at").eq("user_id", user.id),
     // buổi ≥10 câu (mọi thời gian) để xét huy hiệu "Học chắc"
     supabase
       .from("study_events")
@@ -91,6 +90,8 @@ export async function loadStats(): Promise<LoadedStats | null> {
 
   const cards = cardsRes.data ?? [];
   const masteredCards = cards.filter((c) => (c.interval_days ?? 0) >= 1).length;
+  const nowIso = new Date().toISOString();
+  const dueCards = cards.filter((c) => c.due_at && c.due_at <= nowIso).length;
 
   const todayXp = byDate.get(today)?.xp ?? 0;
   const dailyGoal = profile.daily_goal_xp ?? 30;
@@ -119,5 +120,6 @@ export async function loadStats(): Promise<LoadedStats | null> {
     todayXp,
     masteredCards,
     totalCards: cards.length,
+    dueCards,
   };
 }
