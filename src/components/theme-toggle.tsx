@@ -1,16 +1,18 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Moon, Sun } from "@phosphor-icons/react";
 
-export function ThemeToggle() {
-  const [isDark, setIsDark] = useState<boolean | null>(null);
-  const reduce = useReducedMotion();
+function subscribeTheme(notify: () => void) {
+  const observer = new MutationObserver(notify);
+  observer.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+  return () => observer.disconnect();
+}
 
-  useEffect(() => {
-    setIsDark(document.documentElement.classList.contains("dark"));
-  }, []);
+export function ThemeToggle() {
+  const isDark = useSyncExternalStore(subscribeTheme, () => document.documentElement.classList.contains("dark"), () => null);
+  const reduce = useReducedMotion();
 
   function toggle() {
     const next = !document.documentElement.classList.contains("dark");
@@ -18,7 +20,6 @@ export function ThemeToggle() {
     try {
       localStorage.setItem("kotori-theme", next ? "dark" : "light");
     } catch {}
-    setIsDark(next);
   }
 
   return (

@@ -1,56 +1,32 @@
 "use client";
 
 import { createClient } from "@/lib/supabase/client";
-import { newCardState } from "@/lib/srs/sm2";
 
 export interface WrongItem {
   itemType: "kana" | "vocab" | "kanji";
   itemId: string;
 }
 
-/**
- * Trả lời sai ở bài luyện/game → thẻ vào hàng ôn tập:
- * thẻ chưa có thì tạo mới (due ngay), thẻ có sẵn thì dời lên sau 10 phút.
- */
+/** One lapse per item per practice session. Preserve SRS scheduling fields. */
 export async function recordWrongAnswers(userId: string, items: WrongItem[]) {
-  if (!items.length) return;
   const sb = createClient();
-  const { data: existing } = await sb
-    .from("srs_cards")
-    .select("item_type,item_id")
-    .eq("user_id", userId)
-    .in(
-      "item_id",
-      items.map((i) => i.itemId),
-    );
-  const known = new Set((existing ?? []).map((r) => `${r.item_type}:${r.item_id}`));
-
-  const missing = items.filter((i) => !known.has(`${i.itemType}:${i.itemId}`));
-  if (missing.length) {
-    await sb.from("srs_cards").insert(
-      missing.map((i) => {
-        const s = newCardState();
-        return {
-          user_id: userId,
-          item_type: i.itemType,
-          item_id: i.itemId,
-          ease: s.ease,
-          interval_days: s.intervalDays,
-          repetitions: s.repetitions,
-          lapses: s.lapses,
-        };
-      }),
-    );
-  }
-
-  const revisit = items.filter((i) => known.has(`${i.itemType}:${i.itemId}`));
-  const dueSoon = new Date(Date.now() + 10 * 60_000).toISOString();
-  for (const i of revisit) {
-    await sb
-      .from("srs_cards")
-      .update({ due_at: dueSoon })
-      .eq("user_id", userId)
-      .eq("item_type", i.itemType)
-      .eq("item_id", i.itemId);
-  }
+  const unique = [...new Map(items.map((item) => [`${item.itemType}:${item.itemId}`, item])).values()];
+  await Promise.all(unique.map(async (item) => {
+    const { error: insertError } = await sb.from("srs_cards").upsert({
+      user_id: userId, item_type: item.itemType, item_id: item.itemId,
+    }, { onConflict: "user_id,item_type,item_id", ignoreDuplicates: true });
+    if (insertError) { console.warn("Không lưu được từ vừa sai."); return; }
+    for (let attempt = 0; attempt < 3; attempt++) {
+      const { data: card, error } = await sb.from("srs_cards").select("id,lapses,due_at")
+        .eq("user_id", userId).eq("item_type", item.itemType).eq("item_id", item.itemId).single();
+      if (error || !card) break;
+      const dueSoon = new Date(Date.now() + 10 * 60_000).toISOString();
+      const { data, error: updateError } = await sb.from("srs_cards")
+        .update({ lapses: card.lapses + 1, due_at: card.due_at < dueSoon ? card.due_at : dueSoon })
+        .eq("id", card.id).eq("user_id", userId).eq("lapses", card.lapses).select("id");
+      if (!updateError && data?.length) return;
+      if (updateError) break;
+    }
+    console.warn("Chưa cập nhật được số lần sai. Thử lại sau nhé.");
+  }));
 }

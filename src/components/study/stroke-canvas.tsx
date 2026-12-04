@@ -11,6 +11,13 @@ interface StrokePoint {
 export function StrokeCanvas({
   char,
   size = 180,
+}: { char: string; size?: number }) {
+  return <CharacterCanvas key={char} char={char} size={size} />;
+}
+
+function CharacterCanvas({
+  char,
+  size = 180,
 }: {
   char: string;
   size?: number;
@@ -20,10 +27,6 @@ export function StrokeCanvas({
   const currentStrokeRef = useRef<StrokePoint[]>([]);
   const [strokes, setStrokes] = useState<StrokePoint[][]>([]);
   const [showGuide, setShowGuide] = useState(true);
-
-  useEffect(() => {
-    setStrokes([]);
-  }, [char]);
 
   useEffect(() => {
     const canvas = canvasRef.current;

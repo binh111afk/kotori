@@ -39,6 +39,8 @@ export function MatchGame({
   const [xpResult, setXpResult] = useState<StudyEventResult | null>(null);
   const [wrongItems, setWrongItems] = useState<GameItem[]>([]);
 
+  // A replay deliberately generates a new set even when the item pool is unchanged.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   const pairs = useMemo(() => sample(items, PAIRS), [round, items]);
   const left = useMemo(() => shuffle(pairs), [pairs]);
   const right = useMemo(() => shuffle(pairs), [pairs]);

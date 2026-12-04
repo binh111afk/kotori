@@ -29,7 +29,8 @@ function clampInterval(days: number) {
 }
 
 export function review(state: SrsState, grade: Grade): SrsResult {
-  let { ease, intervalDays, repetitions, lapses } = state;
+  let { ease, intervalDays, repetitions } = state;
+  const { lapses } = state;
 
   if (grade === "again") {
     return {

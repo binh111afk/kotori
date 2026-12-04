@@ -16,9 +16,9 @@ export function useSpeech() {
   const [info, setInfo] = useState<SpeechInfo>(initialSpeechInfo);
 
   useEffect(() => {
+    const unsubscribe = speech.subscribe(setInfo);
     speech.start();
-    setInfo(speech.info());
-    return speech.subscribe(setInfo);
+    return unsubscribe;
   }, []);
 
   return {
@@ -30,6 +30,7 @@ export function useSpeech() {
 
 export function SpeechNotice({ className }: { className?: string }) {
   const { supported, ready, hasJapanese } = useSpeech();
+  if (!ready) return null;
   if (!supported) {
     return (
       <p className={cn("rounded-2xl bg-butter-soft px-4 py-3 text-sm text-butter", className)}>
@@ -41,9 +42,7 @@ export function SpeechNotice({ className }: { className?: string }) {
   if (!ready || hasJapanese) return null;
   return (
     <p className={cn("rounded-2xl bg-butter-soft px-4 py-3 text-sm text-butter", className)}>
-      Máy của bạn chưa cài giọng tiếng Nhật nên chưa nghe được. Cài thêm rồi tải lại
-      trang nhé: Windows (Cài đặt → Thời gian &amp; ngôn ngữ → Giọng nói → Thêm giọng →
-      日本語), Android (Cài đặt Google Text-to-Speech), iOS/macOS có sẵn tiếng Nhật.
+      Chưa tải được âm thanh tiếng Nhật. Kiểm tra kết nối rồi bấm nghe lại nhé.
     </p>
   );
 }
@@ -60,21 +59,23 @@ export function SpeakButton({
   size?: number;
   className?: string;
 }) {
-  const { supported, ready, hasJapanese, speak } = useSpeech();
+  const { supported, speak } = useSpeech();
   const [pending, startTransition] = useTransition();
-  const disabled = !supported || (ready && !hasJapanese) || pending;
+  const [error, setError] = useState<string | null>(null);
+  const disabled = !supported || pending;
 
   const play = (rate?: number) =>
     startTransition(async () => {
       try {
+        setError(null);
         await speak(text, rate);
-      } catch {
-        // im lặng: nút bấm không được phá trải nghiệm
+      } catch (error) {
+        setError(error instanceof Error ? error.message : "Chưa phát được âm thanh. Thử lại nhé.");
       }
     });
 
   return (
-    <span className={cn("inline-flex items-center gap-1", className)}>
+    <span className={cn("inline-flex max-w-full flex-wrap items-center gap-1", className)}>
       <button
         type="button"
         onClick={() => play(1)}
@@ -98,6 +99,7 @@ export function SpeakButton({
           Chậm
         </button>
       )}
+      {error && <span role="status" className="max-w-64 text-xs text-danger-text">{error}</span>}
     </span>
   );
 }

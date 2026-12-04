@@ -15,6 +15,7 @@ interface Bubble {
   id: string;
   x: number;
   y: number;
+  duration: number;
 }
 
 const BUBBLES = 8;
@@ -34,7 +35,7 @@ export function BubbleGame({ title, items, userId }: {
   const [prompt, setPrompt] = useState<{ jp: string; vi: string; id: string } | null>(null);
   const [wrong, setWrong] = useState<string[]>([]);
   const pool = useRef(shuffle(items));
-  const firstTry = useRef(0);
+  const [firstTry, setFirstTry] = useState(0);
   const wrongThis = useRef(false);
 
   const newRound = useCallback(() => {
@@ -46,6 +47,7 @@ export function BubbleGame({ title, items, userId }: {
       jp: it.jp, vi: it.vi, id: it.id,
       x: 8 + (i % 4) * 22 + Math.random() * 10,
       y: 10 + Math.floor(i / 4) * 40 + Math.random() * 15,
+      duration: 2 + Math.random(),
     })));
     setPrompt(target);
     wrongThis.current = false;
@@ -56,14 +58,16 @@ export function BubbleGame({ title, items, userId }: {
   function tap(b: Bubble) {
     if (!prompt) return;
     if (b.jp === prompt.jp) {
-      if (!wrongThis.current) firstTry.current += 1;
+      const correct = firstTry + (wrongThis.current ? 0 : 1);
+      setFirstTry(correct);
       setScore((s) => s + 10);
       setBubbles((cur) => cur.filter((x) => x.uid !== b.uid));
-      if (bubbles.length <= 1) {
+      {
+        setPrompt(null);
         setBubbles([]);
         if (round + 1 >= ROUNDS) {
           setDone(true);
-          void recordStudyEvent({ kind: "game", itemType: "vocab", correct: firstTry.current, total: ROUNDS })
+          void recordStudyEvent({ kind: "game", itemType: "vocab", correct, total: ROUNDS })
             .then(setXpResult).catch(() => {});
           void recordWrongAnswers(userId, wrong.map((id) => ({ itemType: "vocab" as const, itemId: id })));
         } else {
@@ -79,14 +83,13 @@ export function BubbleGame({ title, items, userId }: {
 
   function restart() {
     pool.current = shuffle(items);
-    firstTry.current = 0;
+    setFirstTry(0);
     setScore(0); setDone(false); setXpResult(null); setWrong([]); setRound(0);
-    firstTry.current = 0;
     setTimeout(newRound, 100);
   }
 
   if (done) {
-    return <GameFinish gameName={title} outcome={{ score, correct: firstTry.current, total: ROUNDS }} xpResult={xpResult} onReplay={restart} />;
+    return <GameFinish gameName={title} outcome={{ score, correct: firstTry, total: ROUNDS }} xpResult={xpResult} onReplay={restart} />;
   }
 
   return (
@@ -109,7 +112,7 @@ export function BubbleGame({ title, items, userId }: {
             className={cn("absolute rounded-full border-2 border-border bg-surface px-3 py-2 font-jp text-sm font-bold shadow-soft transition-transform hover:scale-105 active:scale-95", wrong.includes(b.id) && "opacity-30")}
             style={{ left: `${b.x}%`, top: `${b.y}%` }}
             animate={reduce ? {} : { y: [0, -6, 0] }}
-            transition={{ duration: 2 + Math.random(), repeat: Infinity, ease: "easeInOut" }}
+            transition={{ duration: b.duration, repeat: Infinity, ease: "easeInOut" }}
           >
             {b.jp}
           </motion.button>

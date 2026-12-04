@@ -97,7 +97,6 @@ export function SpeedQuiz({
   const wrongRef = useRef<{ id: string; itemType: "kana" | "vocab" }[]>([]);
 
   const q = questions[index];
-  const answered = chosen !== null;
 
   const finish = useCallback(() => {
     if (doneRef.current) return;

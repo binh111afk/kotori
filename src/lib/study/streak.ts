@@ -24,7 +24,7 @@ function diffDays(a: string, b: string): number {
 
 export function nextStreak(input: StreakInput): StreakResult {
   const { lastStudyDate, today, freezes } = input;
-  let { streakCount } = input;
+  const { streakCount } = input;
 
   // Hôm nay đã học rồi — không đổi.
   if (lastStudyDate === today) {

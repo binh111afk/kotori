@@ -2,7 +2,7 @@
 
 import { useMemo, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { FuriganaText, segmentsToPlain, type FuriganaSegment } from "@/components/study/furigana";
+import { type FuriganaSegment } from "@/components/study/furigana";
 import type { DictEntry } from "@/lib/study/reading-dict";
 import { cn } from "@/lib/cn";
 

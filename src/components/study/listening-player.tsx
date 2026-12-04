@@ -1,12 +1,13 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { Eye, EyeSlash, Gauge, PauseCircle, PlayCircle, Repeat } from "@phosphor-icons/react";
 import { speech } from "@/lib/audio/speech";
 import { FuriganaText, segmentsToPlain, type FuriganaSegment } from "@/components/study/furigana";
 import { SpeechNotice } from "@/components/study/speak-button";
 import { cn } from "@/lib/cn";
+import { ShadowingPractice } from "@/components/study/shadowing-practice";
 
 export interface DialogueLine {
   speaker: string;
@@ -26,24 +27,32 @@ export function ListeningPlayer({ lines, title }: { lines: DialogueLine[]; title
   const [showScript, setShowScript] = useState(false);
   const stopFlag = useRef(false);
   const [isPlaying, setIsPlaying] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const playback = useRef(0);
+
+  useEffect(() => () => { playback.current++; stopFlag.current = true; speech.stop(); }, []);
 
   async function playAll() {
+    const run = ++playback.current;
+    setError(null);
     stopFlag.current = false;
     setIsPlaying(true);
     try {
       for (let i = 0; i < lines.length; i++) {
-        if (stopFlag.current) break;
+        if (stopFlag.current || run !== playback.current) break;
         setPlayingIdx(i);
         await speech.speak(segmentsToPlain(lines[i].segments), { rate });
       }
     } catch {
-      // giọng không có / lỗi TTS — dừng nhẹ nhàng
+      if (run === playback.current) setError("Chưa phát được bài nghe. Kiểm tra kết nối rồi thử lại nhé.");
     }
+    if (run !== playback.current) return;
     setPlayingIdx(null);
     setIsPlaying(false);
   }
 
   function stop() {
+    playback.current++;
     stopFlag.current = true;
     speech.stop();
     setPlayingIdx(null);
@@ -51,10 +60,14 @@ export function ListeningPlayer({ lines, title }: { lines: DialogueLine[]; title
   }
 
   async function replayLine(i: number) {
-    stopFlag.current = true;
+    stop();
+    const run = ++playback.current;
+    setError(null);
+    setPlayingIdx(i);
     try {
       await speech.speak(segmentsToPlain(lines[i].segments), { rate });
-    } catch {}
+    } catch { if (run === playback.current) setError("Chưa phát được câu này. Thử lại nhé."); }
+    if (run === playback.current) setPlayingIdx(null);
   }
 
   return (
@@ -111,6 +124,7 @@ export function ListeningPlayer({ lines, title }: { lines: DialogueLine[]; title
           {showScript ? "Ẩn transcript" : "Xem transcript"}
         </button>
       </div>
+      {error && <p role="alert" className="mt-3 text-sm text-danger-text">{error}</p>}
 
       <div className="mt-4 space-y-2">
         {lines.map((line, i) => {
@@ -158,6 +172,7 @@ export function ListeningPlayer({ lines, title }: { lines: DialogueLine[]; title
         </p>
       )}
       <p className="sr-only">Bài nghe: {title}</p>
+      <ShadowingPractice sentences={lines.map((line) => segmentsToPlain(line.segments))} onInteract={stop} />
     </div>
   );
 }

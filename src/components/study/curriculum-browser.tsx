@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, CaretRight, CheckCircle } from "@phosphor-icons/react";
+import { ArrowRight, CaretRight, CheckCircle, Notebook } from "@phosphor-icons/react";
 import { AnimatedSegmentedControl } from "@/components/motion/primitives";
-import { readUnitProgress, type UnitProgressState } from "@/lib/study/unit-progress";
+import { useLearningState } from "@/lib/study/learning-store";
+import { LearningLevel } from "./learning-level";
 
 export interface UnitCardItem {
   id: string;
@@ -100,12 +101,8 @@ export function CurriculumBrowser({
   n4VocabUnits: UnitCardItem[];
 }) {
   const [tab, setTab] = useState<TabKey>("all");
-  const [progress, setProgress] = useState<UnitProgressState>({ lastUnit: null, completedUnits: [] });
+  const progress = useLearningState();
   const reduce = useReducedMotion();
-
-  useEffect(() => {
-    setProgress(readUnitProgress());
-  }, []);
 
   const completedSet = new Set(progress.completedUnits);
 
@@ -134,7 +131,7 @@ export function CurriculumBrowser({
 
   return (
     <div className="flex flex-col gap-10">
-      <div className="flex flex-col justify-between gap-4 border-b border-border pb-6 xl:flex-row xl:items-end">
+      <div className="space-y-5 border-b border-border pb-6">
         <div>
           <h1 className="font-display text-2xl font-bold tracking-tight sm:text-3xl">
             Lộ trình học
@@ -143,12 +140,16 @@ export function CurriculumBrowser({
             Chọn bài học theo cấp độ — mỗi bài gồm flashcard, ngữ pháp và luyện tập.
           </p>
         </div>
+        <LearningLevel />
+        <div className="flex flex-wrap items-center justify-between gap-3">
         <AnimatedSegmentedControl
           layoutId="hoc-curriculum-filter"
           options={options}
           value={tab}
           onChange={setTab}
         />
+        <Link href="/tu-hay-sai" className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-full border border-primary/20 bg-primary-soft px-4 py-2.5 text-sm font-semibold text-primary-text transition-colors hover:border-primary/35 hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring dark:hover:brightness-110"><Notebook size={18} weight="duotone" />Sổ từ hay sai<ArrowRight size={14} weight="bold" /></Link>
+        </div>
       </div>
 
       {progress.lastUnit && (

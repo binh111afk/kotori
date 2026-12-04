@@ -44,6 +44,8 @@ export function MemoryGame({
       deck.push({ key: `${pairIndex}-vi`, pairIndex, side: "vi", text: it.vi });
     });
     return shuffle(deck);
+  // A replay deliberately generates a fresh deck from the same items.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [round, items]);
 
   const [flipped, setFlipped] = useState<Card[]>([]);

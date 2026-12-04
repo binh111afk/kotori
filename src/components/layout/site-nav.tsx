@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState, useTransition } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   BookOpen,
@@ -28,16 +28,14 @@ function isRouteActive(pathname: string, matches: string[]) {
 const snappySpring = { type: "spring", stiffness: 520, damping: 36, mass: 0.65 } as const;
 
 export function DesktopNav() {
+  const router = useRouter();
   const pathname = usePathname();
   const [pendingHref, setPendingHref] = useState<string | null>(null);
+  const [isPending, startTransition] = useTransition();
   const reduce = useReducedMotion();
 
-  useEffect(() => {
-    setPendingHref(null);
-  }, [pathname]);
-
-  const effectivePath = pendingHref ?? pathname;
-  const isNavigating = Boolean(pendingHref && pendingHref !== pathname);
+  const effectivePath = isPending ? pendingHref ?? pathname : pathname;
+  const isNavigating = isPending && pendingHref !== pathname;
 
   return (
     <>
@@ -68,9 +66,10 @@ export function DesktopNav() {
               key={item.href}
               href={item.href}
               prefetch={true}
-              onClick={() => {
-                if (!isRouteActive(pathname, item.match)) {
-                  setPendingHref(item.href);
+              onNavigate={(event) => {
+                event.preventDefault();
+                if (pathname !== item.href) {
+                  startTransition(() => { setPendingHref(item.href); router.push(item.href); });
                 }
               }}
               aria-current={isRouteActive(pathname, item.match) ? "page" : undefined}
@@ -104,15 +103,13 @@ export function DesktopNav() {
 }
 
 export function MobileBottomNav() {
+  const router = useRouter();
   const pathname = usePathname();
   const [pendingHref, setPendingHref] = useState<string | null>(null);
+  const [isPending, startTransition] = useTransition();
   const reduce = useReducedMotion();
 
-  useEffect(() => {
-    setPendingHref(null);
-  }, [pathname]);
-
-  const effectivePath = pendingHref ?? pathname;
+  const effectivePath = isPending ? pendingHref ?? pathname : pathname;
 
   return (
     <nav
@@ -128,9 +125,10 @@ export function MobileBottomNav() {
               key={item.href}
               href={item.href}
               prefetch={true}
-              onClick={() => {
-                if (!isRouteActive(pathname, item.match)) {
-                  setPendingHref(item.href);
+              onNavigate={(event) => {
+                event.preventDefault();
+                if (pathname !== item.href) {
+                  startTransition(() => { setPendingHref(item.href); router.push(item.href); });
                 }
               }}
               aria-current={isRouteActive(pathname, item.match) ? "page" : undefined}

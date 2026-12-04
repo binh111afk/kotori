@@ -4,7 +4,6 @@ import { useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   BookOpen,
-  CaretDown,
   CaretLeft,
   CaretRight,
   Cards,
@@ -66,6 +65,7 @@ function buildKanaExercises(items: KanaUnitItem[], pool: KanaUnitItem[]): Exerci
       const options = shuffle([it.romaji, ...romajiOthers.map((o) => o.romaji)]);
       out.push({
         id: `gen-kana-${it.char}`,
+        item_ref: it.char,
         type: "choice",
         payload: {
           question: it.char,
@@ -79,6 +79,7 @@ function buildKanaExercises(items: KanaUnitItem[], pool: KanaUnitItem[]): Exerci
       const options = shuffle([it.char, ...charOthers.map((o) => o.char)]);
       out.push({
         id: `gen-kana-${it.romaji}-${it.char}`,
+        item_ref: it.char,
         type: "choice",
         payload: {
           question: it.romaji,

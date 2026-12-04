@@ -11,7 +11,7 @@ const SEQ_LENGTH_START = 3;
 const SEQ_LENGTH_MAX = 7;
 const SHOW_MS = 800;
 
-export function SequenceGame({ title, kanaChars, userId }: {
+export function SequenceGame({ title, kanaChars }: {
   title: string;
   kanaChars: { char: string; romaji: string; id: string }[];
   userId: string;
@@ -80,7 +80,7 @@ export function SequenceGame({ title, kanaChars, userId }: {
   }
 
   if (done) {
-    return <GameFinish gameName={title} outcome={{ score, correct: score / 5, total: seqRef.current.length }} xpResult={xpResult} onReplay={restart} />;
+    return <GameFinish gameName={title} outcome={{ score, correct: score / 5, total: seq.length }} xpResult={xpResult} onReplay={restart} />;
   }
 
   return (

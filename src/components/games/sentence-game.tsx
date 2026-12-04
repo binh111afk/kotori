@@ -1,7 +1,6 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
 import { recordStudyEvent, type StudyEventResult } from "@/app/actions/study";
 import { recordWrongAnswers } from "@/lib/study/record-wrong";
 import { shuffle } from "@/lib/games/random";
@@ -15,7 +14,6 @@ export function SentenceGame({ title, sentences, userId }: {
   sentences: SentenceData[];
   userId: string;
 }) {
-  const reduce = useReducedMotion();
   const rounds = useMemo(() => shuffle(sentences).slice(0, 10), [sentences]);
   const [idx, setIdx] = useState(0);
   const [picked, setPicked] = useState<number[]>([]);

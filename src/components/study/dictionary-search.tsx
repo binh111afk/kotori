@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
+import { toggleBookmark, useLearningState } from "@/lib/study/learning-store";
 import Link from "next/link";
 import { ArrowRight, BookmarkSimple, MagnifyingGlass, X } from "@phosphor-icons/react";
 import vocabN5 from "@/content/vocab-n5.json";
@@ -114,34 +115,12 @@ const ALL_ITEMS: DictItem[] = (() => {
   return list;
 })();
 
-const BOOKMARK_KEY = "kotori-bookmarks";
-
 export function DictionarySearch() {
   const [query, setQuery] = useState("");
   const [tab, setTab] = useState<FilterTab>("all");
   const [onlySaved, setOnlySaved] = useState(false);
-  const [bookmarks, setBookmarks] = useState<string[]>([]);
-
-  useEffect(() => {
-    try {
-      const raw = localStorage.getItem(BOOKMARK_KEY);
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        if (Array.isArray(parsed)) setBookmarks(parsed);
-      }
-    } catch {}
-  }, []);
-
-  function toggleBookmark(id: string) {
-    setBookmarks((prev) => {
-      const next = prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id];
-      try {
-        localStorage.setItem(BOOKMARK_KEY, JSON.stringify(next));
-      } catch {}
-      return next;
-    });
-  }
-
+  const learning = useLearningState();
+  const bookmarks = useMemo(() => Object.keys(learning.bookmarks).filter((id) => learning.bookmarks[id].saved), [learning.bookmarks]);
   const bookmarkSet = useMemo(() => new Set(bookmarks), [bookmarks]);
 
   const filtered = useMemo(() => {
@@ -260,7 +239,7 @@ export function DictionarySearch() {
                     <div className="flex items-center gap-1">
                       {item.kind !== "grammar" && (
                         <SpeakButton
-                          text={item.sub || item.primary}
+                          text={item.kind === "kanji" ? item.primary : item.sub || item.primary}
                           size={15}
                           className="[&>button]:size-8"
                         />

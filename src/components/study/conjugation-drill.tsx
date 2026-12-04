@@ -59,7 +59,6 @@ export function ConjugationDrill() {
 
   const questions = useMemo(
     () => buildQuestions(selectedForms, round === 0),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
     [selectedForms, round],
   );
 

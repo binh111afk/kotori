@@ -6,6 +6,7 @@ import { ButtonLink } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { SignOutButton } from "@/components/layout/sign-out-button";
 import { DesktopNav, MobileBottomNav } from "@/components/layout/site-nav";
+import { LearningSync } from "@/components/study/learning-sync";
 
 export async function SiteHeader() {
   const user = await getAuthUser();
@@ -23,6 +24,7 @@ export async function SiteHeader() {
 
   return (
     <>
+      <LearningSync userId={user?.id ?? null} />
       <header className="sticky top-0 z-40 border-b border-border/80 bg-background/85 backdrop-blur-md">
         <div className="kotori-container flex h-16 items-center justify-between gap-2 sm:gap-4">
           <Link

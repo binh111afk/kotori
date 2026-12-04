@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { PencilSimpleLine, X } from "@phosphor-icons/react";
 import { StrokeSvg } from "@/components/study/stroke-svg";
@@ -11,7 +11,6 @@ import { ExerciseRunner, type ExerciseData } from "@/components/study/exercise-r
 import { AnimatedSegmentedControl } from "@/components/motion/primitives";
 import { recordWrongAnswers } from "@/lib/study/record-wrong";
 import { sample, shuffle } from "@/lib/games/random";
-import { cn } from "@/lib/cn";
 
 export interface KanjiItem {
   id: string;
@@ -29,7 +28,8 @@ export function KanjiLibrary({ items, userId }: { items: KanjiItem[]; userId: st
   const [modalTab, setModalTab] = useState<"xem" | "viet">("xem");
   const reduce = useReducedMotion();
 
-  const exercises = useMemo<ExerciseData[]>(() => {
+  const [exercises, setExercises] = useState<ExerciseData[]>([]);
+  function startPractice() {
     const out: ExerciseData[] = [];
     for (const k of sample(items, 12)) {
       const meaningOthers = sample(items.filter((o) => o.id !== k.id), 3);
@@ -55,8 +55,9 @@ export function KanjiLibrary({ items, userId }: { items: KanjiItem[]; userId: st
         });
       }
     }
-    return out;
-  }, [items]);
+    setExercises(out);
+    setMode("luyen");
+  }
 
   return (
     <div>
@@ -64,7 +65,7 @@ export function KanjiLibrary({ items, userId }: { items: KanjiItem[]; userId: st
         <AnimatedSegmentedControl
           layoutId="kanji-mode-tab"
           value={mode}
-          onChange={setMode}
+          onChange={(value) => value === "luyen" ? startPractice() : setMode(value)}
           options={[
             { value: "hoc", label: "Thư viện" },
             {

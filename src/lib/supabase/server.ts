@@ -1,9 +1,13 @@
 import { cache } from "react";
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
+import { io } from "next/cache";
 import type { Database } from "./database.types";
 
 export async function createClient() {
+  // Partial prefetch can resolve cookies before a real request. Supabase auth
+  // reads the clock during initialization, so initialize only at request time.
+  await io();
   const cookieStore = await cookies();
 
   return createServerClient<Database>(

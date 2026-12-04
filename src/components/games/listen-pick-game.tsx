@@ -1,15 +1,13 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
 import { recordStudyEvent, type StudyEventResult } from "@/app/actions/study";
 import { recordWrongAnswers } from "@/lib/study/record-wrong";
-import { shuffle, sample } from "@/lib/games/random";
+import { shuffle } from "@/lib/games/random";
 import { GameFinish, GameStat } from "@/components/games/game-finish";
 import { SpeakButton } from "@/components/study/speak-button";
 import { cn } from "@/lib/cn";
 
-interface Item { jp: string; romaji: string; id: string }
 interface Round { answer: string; romaji: string; options: string[]; speak: string; id: string }
 
 export function ListenPickGame({ title, items, userId }: {
@@ -17,7 +15,6 @@ export function ListenPickGame({ title, items, userId }: {
   items: { jp: string; romaji: string; id: string }[];
   userId: string;
 }) {
-  const reduce = useReducedMotion();
   const rounds = useMemo<Round[]>(() => {
     return shuffle(items).slice(0, 12).map((it) => {
       const others = shuffle(items.filter((o) => o.jp !== it.jp)).slice(0, 3).map((o) => o.jp);

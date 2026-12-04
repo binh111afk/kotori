@@ -36,8 +36,9 @@ Web học tiếng Nhật cho người Việt: kana, từ vựng, kanji, ngữ ph
 5. **Test**
 
    ```bash
-   npm test              # 28 unit tests
-   npx playwright test   # 7 e2e (tự start server ở port 3100)
+   npm test              # Unit tests
+   npm run build
+   npx playwright test   # E2E, tự start bản build ở port 3100
    ```
 
 6. **Deploy Vercel** — `npx vercel` (đã login), thêm env `NEXT_PUBLIC_SUPABASE_URL` + `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` cho Production/Preview.
@@ -57,6 +58,18 @@ scripts/         # apply-migrations · seed-content · validate-content · gen-k
 docs/            # ROADMAP_RESEARCH (lộ trình nội dung) + PROGRESS (context)
 public/brand/    # logo, mascot (SVG animated), app icon
 ```
+
+## Dữ liệu học và âm thanh
+
+Tiến độ bài, trình độ và từ đã lưu được giữ cục bộ theo tài khoản, rồi đồng bộ vào `profiles.settings.learning`. Dữ liệu cũ được nhập một lần. Thao tác bỏ lưu cũng được đồng bộ; khi mất mạng, ứng dụng thử lại lúc có mạng hoặc quay lại cửa sổ. Các cài đặt khác trong `settings` được giữ nguyên.
+
+Điểm bắt đầu được gợi ý sau bài kiểm tra 12 câu (Kana, N5, N4), không chọn trình độ bằng tay. Kết quả được lưu cùng tiến độ và có thể làm lại; điều kiện nền tảng Kana/N5 tránh bỏ qua các bài cơ bản vì đoán đúng câu khó. Đây là gợi ý chọn bài học, không phải chứng nhận trình độ JLPT.
+
+`src/components/ui/dropdown.tsx` là dropdown dùng chung, hỗ trợ bàn phím, click ra ngoài, menu portal tự chọn hướng mở và bám theo ô chọn khi cuộn. Phần luyện nói dùng component này để chọn câu.
+
+Audio ưu tiên giọng Nhật của thiết bị, dự phòng bằng các file MP3 có sẵn trong `public/audio/`. Chỉ tải đoạn đang nghe. Khi sửa nội dung học, chạy `python scripts/generate-audio.py` (cần Python, Node và `edge-tts`) để bổ sung audio; script tái sử dụng file đã tạo. Chỉ nội dung bài học công khai được gửi để tạo giọng đọc, ứng dụng không cần dịch vụ TTS khi chạy.
+
+Trang nghe có luyện nói theo câu mẫu: cấp quyền micro, thu tối đa 60 giây, nghe lại và tự đối chiếu. Bản thu không được tải lên máy chủ và mất khi rời trang. Sổ `/tu-hay-sai` hiển thị các mục sai từ hai lần, tối đa 100 mục có số lần sai cao nhất.
 
 ## Bảo mật
 

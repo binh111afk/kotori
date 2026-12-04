@@ -59,7 +59,7 @@ export function TypingGame({
   const comboRef = useRef(0);
   const scoreRef = useRef(0);
   const missedItemsRef = useRef<TypingItem[]>([]);
-  const startedAt = useRef(Date.now());
+  const startedAt = useRef(0);
   const inputRef = useRef<HTMLInputElement>(null);
   const doneRef = useRef(false);
 

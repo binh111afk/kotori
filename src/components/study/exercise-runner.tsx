@@ -8,6 +8,7 @@ import { recordStudyEvent, type StudyEventResult } from "@/app/actions/study";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { SpeakButton } from "@/components/study/speak-button";
 import { cn } from "@/lib/cn";
+import type { WrongItem } from "@/lib/study/record-wrong";
 
 export type ExerciseData =
   | {
@@ -69,14 +70,14 @@ export function ExerciseRunner({
   exercises: ExerciseData[];
   kind?: "quiz" | "review" | "game";
   itemType?: "kana" | "vocab" | "grammar" | "kanji" | null;
-  onFinish?: (wrong: { itemType: "vocab"; itemId: string }[]) => void;
+  onFinish?: (wrong: WrongItem[]) => void;
   onExit: () => void;
   reviewHref?: string;
 }) {
   const reduce = useReducedMotion();
   const [index, setIndex] = useState(0);
   const [correct, setCorrect] = useState(0);
-  const [wrong, setWrong] = useState<{ itemType: "vocab"; itemId: string }[]>([]);
+  const [wrong, setWrong] = useState<WrongItem[]>([]);
   const [answered, setAnswered] = useState<{ correct: boolean } | null>(null);
   const [done, setDone] = useState(false);
   const [xpResult, setXpResult] = useState<StudyEventResult | null>(null);
@@ -90,7 +91,8 @@ export function ExerciseRunner({
       setCorrect((c) => c + 1);
     } else {
       const refs = itemRefs.length ? itemRefs : ex?.item_ref ? [ex.item_ref] : [];
-      setWrong((w) => [...w, ...refs.map((itemId) => ({ itemType: "vocab" as const, itemId }))]);
+      const cardType: WrongItem["itemType"] = itemType === "kanji" || itemType === "kana" ? itemType : "vocab";
+      setWrong((w) => [...w, ...refs.map((itemId) => ({ itemType: cardType, itemId }))]);
     }
   }
 
@@ -330,13 +332,13 @@ function ReorderExercise({
   onResult: (ok: boolean) => void;
   answered: boolean;
 }) {
-  const pool = useMemo(() => shuffle(ex.payload.tokens), [ex.id]);
+  const pool = useMemo(() => shuffle(ex.payload.tokens), [ex.payload.tokens]);
   const [picked, setPicked] = useState<number[]>([]);
   const [ok, setOk] = useState(false);
   const p = ex.payload;
 
   function check() {
-    const result = picked.length === p.tokens.length && picked.every((pi, i) => p.tokens[pi] === p.tokens[i]);
+    const result = picked.length === p.tokens.length && picked.every((pi, i) => pool[pi] === p.tokens[i]);
     setOk(result);
     onResult(result);
   }
@@ -344,7 +346,6 @@ function ReorderExercise({
     setPicked([]);
   }
 
-  const built = picked.map((pi) => p.tokens[pi]).join("");
   const correctText = p.tokens.join("");
 
   return (
@@ -362,7 +363,7 @@ function ReorderExercise({
             onClick={() => setPicked((ps) => ps.filter((_, j) => j !== i))}
             className="rounded-xl bg-primary-soft px-3 py-1.5 font-jp text-lg"
           >
-            {p.tokens[pi]}
+            {pool[pi]}
           </button>
         ))}
       </div>
@@ -464,8 +465,8 @@ function MatchExercise({
   onResult: (ok: boolean, itemRefs: string[]) => void;
 }) {
   const p = ex.payload;
-  const left = useMemo(() => shuffle(p.pairs.map((_, i) => i)), [ex.id]);
-  const right = useMemo(() => shuffle(p.pairs.map((_, i) => i)), [ex.id]);
+  const left = useMemo(() => shuffle(p.pairs.map((_, i) => i)), [p.pairs]);
+  const right = useMemo(() => shuffle(p.pairs.map((_, i) => i)), [p.pairs]);
   const [selectedLeft, setSelectedLeft] = useState<number | null>(null);
   const [matched, setMatched] = useState<number[]>([]);
   const [mistakes, setMistakes] = useState(0);

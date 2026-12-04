@@ -1,12 +1,12 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { createClient } from "@/lib/supabase/client";
 import { dueAt, review, type Grade } from "@/lib/srs/sm2";
 import { recordStudyEvent, type StudyEventResult } from "@/app/actions/study";
 import { SpeakButton } from "@/components/study/speak-button";
-import { Button } from "@/components/ui/button";
+import { Button, ButtonLink } from "@/components/ui/button";
 import kanaData from "@/content/kana.json";
 import { cn } from "@/lib/cn";
 
@@ -220,9 +220,9 @@ export function ReviewSession({ userId }: { userId: string }) {
             : "Kotori sẽ nhắc bạn ôn tiếp đúng lúc trí nhớ bắt đầu mờ đi."}
         </p>
         {when && <p className="mt-1 text-sm text-muted">Lần ôn kế tiếp: {when}</p>}
-        <Button variant="soft" size="lg" className="mt-8" onClick={() => window.location.assign("/hoc")}>
+        <ButtonLink variant="soft" size="lg" className="mt-8" href="/hoc">
           Về trang học
-        </Button>
+        </ButtonLink>
       </div>
     );
   }

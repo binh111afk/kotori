@@ -12,7 +12,6 @@ export const metadata: Metadata = {
   },
   description:
     "Học tiếng Nhật từ số 0 đến JLPT N5: kana, từ vựng, ngữ pháp, luyện nghe — nhớ lâu nhờ ôn tập ngắt quãng, giải thích tiếng Việt dễ hiểu.",
-  icons: { icon: "/brand/kotori-icon.png" },
 };
 
 export const viewport: Viewport = {
@@ -41,6 +40,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           href="https://fonts.gstatic.com"
           crossOrigin="anonymous"
         />
+        {/* App Router root layout includes these fonts on every page. */}
+        {/* eslint-disable-next-line @next/next/no-page-custom-font */}
         <link
           href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:wght@500;600;700&family=Zen+Maru+Gothic:wght@400;500;700&display=swap"
           rel="stylesheet"

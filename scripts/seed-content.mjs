@@ -30,7 +30,6 @@ let grammarCount = 0;
 let exerciseCount = 0;
 let listeningCount = 0;
 let kanjiCount = 0;
-let readingCount = 0;
 
 for (const file of files) {
   const data = JSON.parse(readFileSync(join(contentDir, file), "utf8"));
@@ -83,7 +82,6 @@ for (const file of files) {
          on conflict (id) do update set unit_id=excluded.unit_id, level=excluded.level, title=excluded.title, topic=excluded.topic, vocabulary=excluded.vocabulary, passages=excluded.passages, source=excluded.source, verified=excluded.verified, order_index=excluded.order_index`,
         [l.id, l.unit_id, "n5", l.title, l.topic, JSON.stringify(l.vocabulary), JSON.stringify(l.passages), l.source, l.verified, l.order_index]
       );
-      readingCount++;
     }
     for (const x of data.exercises) {
       await client.query(

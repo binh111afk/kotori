@@ -5,7 +5,6 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const contentDir = join(dirname(fileURLToPath(import.meta.url)), "..", "src", "content");
-const SRC = "JMdict; nghĩa chuẩn lớp học";
 
 // [kana, kanji|null, romaji, nghĩa, từ loại, ví dụ, cách đọc ví dụ, nghĩa ví dụ]
 const vocab = {
