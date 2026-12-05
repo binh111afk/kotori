@@ -187,6 +187,32 @@ p {
   }
 }
 
+.kotori-game-container {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 1024px;
+  padding-inline: 1rem;
+}
+
+@media (width < 640px) {
+  .achievement-grid[data-collapsed="true"] > :nth-child(n + 3) { display: none; }
+}
+@media (640px <= width < 1024px) {
+  .achievement-grid[data-collapsed="true"] > :nth-child(n + 5) { display: none; }
+}
+@media (1024px <= width < 1280px) {
+  .achievement-grid[data-collapsed="true"] > :nth-child(n + 7) { display: none; }
+}
+@media (width >= 1280px) {
+  .achievement-grid[data-collapsed="true"] > :nth-child(n + 9) { display: none; }
+}
+
+@media (min-width: 640px) {
+  .kotori-game-container {
+    padding-inline: 2rem;
+  }
+}
+
 /* Bề mặt giấy washi có viền sắc nét và độ nổi nhẹ */
 .washi-paper {
   background-color: var(--surface);

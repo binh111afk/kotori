@@ -3,10 +3,29 @@ export type Json = string | number | boolean | null | { [key: string]: Json | un
 export type Database = {
   public: {
     Tables: {
+      reading_words: {
+        Row: { id: string; user_id: string; jp: string; reading: string; meaning: string; context: string; lesson_id: string; lesson_title: string; created_at: string };
+        Insert: { id?: string; user_id: string; jp: string; reading?: string; meaning: string; context: string; lesson_id: string; lesson_title: string };
+        Update: Record<string, never>;
+        Relationships: [];
+      };
+      mock_exam_attempts: {
+        Row: { id: string; user_id: string; completed_at: string; elapsed_seconds: number; correct_count: number; total_count: number; sections: Json; questions: Json };
+        Insert: Record<string, never>;
+        Update: Record<string, never>;
+        Relationships: [];
+      };
+      user_achievements: {
+        Row: { user_id: string; badge_id: string; earned_at: string };
+        Insert: { user_id: string; badge_id: string; earned_at?: string };
+        Update: Record<string, never>;
+        Relationships: [];
+      };
       profiles: {
         Row: {
           id: string;
           display_name: string;
+          avatar_path: string | null;
           settings: Json;
           xp: number;
           streak_count: number;
@@ -19,6 +38,7 @@ export type Database = {
         Insert: {
           id: string;
           display_name?: string;
+          avatar_path?: string | null;
           settings?: Json;
           xp?: number;
           streak_count?: number;
@@ -28,6 +48,7 @@ export type Database = {
         };
         Update: {
           display_name?: string;
+          avatar_path?: string | null;
           settings?: Json;
           daily_goal_xp?: number;
         };
@@ -70,6 +91,8 @@ export type Database = {
           lapses: number;
           due_at: string;
           last_reviewed_at: string | null;
+          last_practiced_at: string | null;
+          last_practice_correct: boolean | null;
           created_at: string;
           updated_at: string;
         };
@@ -84,6 +107,8 @@ export type Database = {
           lapses?: number;
           due_at?: string;
           last_reviewed_at?: string | null;
+          last_practiced_at?: string | null;
+          last_practice_correct?: boolean | null;
         };
         Update: {
           ease?: number;
@@ -92,6 +117,8 @@ export type Database = {
           lapses?: number;
           due_at?: string;
           last_reviewed_at?: string | null;
+          last_practiced_at?: string | null;
+          last_practice_correct?: boolean | null;
         };
         Relationships: [];
       };
@@ -230,6 +257,14 @@ export type Database = {
     };
     Views: Record<string, never>;
     Functions: {
+      save_reading_word: { Args: { p_jp: string; p_reading: string; p_meaning: string; p_context: string; p_lesson_id: string; p_lesson_title: string }; Returns: string };
+      remove_reading_word: { Args: { p_id: string }; Returns: boolean };
+      submit_mock_exam: { Args: { p_id: string; p_answers: Json; p_elapsed: number }; Returns: Json };
+      sync_achievements: { Args: Record<string, never>; Returns: Json };
+      record_study_with_achievements: {
+        Args: { p_kind: string; p_item_type: string | null; p_correct: number; p_total: number };
+        Returns: Json;
+      };
       record_study_event: {
         Args: {
           p_kind: string;

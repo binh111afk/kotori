@@ -71,6 +71,10 @@ export function useLearningState() {
   return useSyncExternalStore(subscribeLearningState, getLearningState, () => emptyLearningState);
 }
 
+export function useLearningAccount() {
+  return useSyncExternalStore(subscribeLearningState, () => userId, () => null);
+}
+
 export function toggleBookmark(id: string) {
   const current = getLearningState();
   const old = current.bookmarks[id];

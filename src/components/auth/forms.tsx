@@ -111,12 +111,14 @@ export function SignUpForm() {
 }
 
 export function DisplayNameForm({ current }: { current: string }) {
-  const [state, action] = useActionState(updateDisplayNameAction, initial);
+  const [state, action, pending] = useActionState(updateDisplayNameAction, initial);
   return (
     <form action={action} className="flex flex-col gap-3">
       <Feedback state={state} />
-      <Field label="Tên hiển thị" name="displayName" defaultValue={current} />
-      <SubmitButton label="Lưu tên" pendingLabel="Đang lưu…" />
+      <div className="grid gap-3 sm:grid-cols-[1fr_auto] sm:items-end">
+        <Field label="Tên hiển thị" name="displayName" autoComplete="nickname" defaultValue={current} />
+        <Button type="submit" disabled={pending} className="min-h-11 w-full sm:w-auto">{pending ? "Đang lưu…" : "Lưu tên"}</Button>
+      </div>
     </form>
   );
 }

@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, CheckCircle, XCircle } from "@phosphor-icons/react";
 import { checkAnswer } from "@/lib/answer-checker";
-import { recordStudyEvent, type StudyEventResult } from "@/app/actions/study";
+import { recordStudyEvent, type StudyEventResult } from "@/lib/study/record-event";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { SpeakButton } from "@/components/study/speak-button";
 import { cn } from "@/lib/cn";

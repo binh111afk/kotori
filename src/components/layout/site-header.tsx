@@ -7,24 +7,30 @@ import { ThemeToggle } from "@/components/theme-toggle";
 import { SignOutButton } from "@/components/layout/sign-out-button";
 import { DesktopNav, MobileBottomNav } from "@/components/layout/site-nav";
 import { LearningSync } from "@/components/study/learning-sync";
+import { AchievementNotifications } from "@/components/study/achievement-notifications";
+import { Avatar } from "@/components/ui/avatar";
+import { avatarUrl } from "@/lib/avatar";
 
 export async function SiteHeader() {
   const user = await getAuthUser();
 
   let displayName = "";
+  let avatarPath: string | null = null;
   if (user) {
     const supabase = await createClient();
     const { data } = await supabase
       .from("profiles")
-      .select("display_name")
+      .select("display_name,avatar_path")
       .eq("id", user.id)
       .single();
     displayName = data?.display_name ?? "";
+    avatarPath = data?.avatar_path ?? null;
   }
 
   return (
     <>
       <LearningSync userId={user?.id ?? null} />
+      {user && <AchievementNotifications key={user.id} userId={user.id} />}
       <header className="sticky top-0 z-40 border-b border-border/80 bg-background/85 backdrop-blur-md">
         <div className="kotori-container flex h-16 items-center justify-between gap-2 sm:gap-4">
           <Link
@@ -68,7 +74,7 @@ export async function SiteHeader() {
                   title={displayName || "Hồ sơ"}
                   aria-label="Trang hồ sơ"
                 >
-                  {(displayName || user.email || "?").slice(0, 1).toUpperCase()}
+                  <Avatar src={avatarUrl(avatarPath)} name={displayName || user.email || "?"} size={34} className="rounded-full border-0" />
                 </Link>
                 <span className="hidden sm:block">
                   <SignOutButton />

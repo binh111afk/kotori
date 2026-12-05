@@ -57,7 +57,7 @@ test("trình độ, tiến độ và từ đã lưu đồng bộ giữa hai thi�
   await device.getByRole("button", { name: "Đăng nhập", exact: true }).click();
   await expect(device).toHaveURL(/\/hoc$/, { timeout: 30000 });
   await expect(device.getByText("Lộ trình N5", { exact: true })).toBeVisible({ timeout: 15000 });
-  await expect(device.getByText("Học tiếp bài đang dở")).toBeVisible();
+  await expect(device.getByRole("region", { name: "Bài học gợi ý" }).getByRole("link", { name: "Tiếp tục bài đang học", exact: true })).toHaveAttribute("href", "/hoc/k1");
   await device.goto("/tra-cuu");
   await expect(device.getByRole("button", { name: "Bỏ lưu", exact: true })).toHaveCount(1, { timeout: 15000 });
   await device.getByRole("button", { name: "Bỏ lưu", exact: true }).click();
@@ -72,7 +72,7 @@ test("trình độ, tiến độ và từ đã lưu đồng bộ giữa hai thi�
   const { error } = await sb.from("srs_cards").insert({ user_id: user!.id, item_type: "kana", item_id: "あ", lapses: 3 });
   expect(error).toBeNull();
   await page.goto("/tu-hay-sai");
-  await expect(page.getByText("Sai 3 lần", { exact: true })).toBeVisible();
+  await expect(page.getByText("Sai 3 lần · Cần luyện lại", { exact: true })).toBeVisible();
   await expect(page.getByRole("link", { name: "あ", exact: true })).toHaveAttribute("href", "/hoc/k1");
 });
 

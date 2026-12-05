@@ -4,51 +4,6 @@ import { motion, useReducedMotion } from "framer-motion";
 import { FireSimple } from "@phosphor-icons/react";
 import { cn } from "@/lib/cn";
 
-/** Vòng tiến độ mục tiêu XP hôm nay. */
-export function GoalRing({
-  todayXp,
-  goal,
-  size = 84,
-}: {
-  todayXp: number;
-  goal: number;
-  size?: number;
-}) {
-  const reduce = useReducedMotion();
-  const ratio = Math.min(1, goal > 0 ? todayXp / goal : 0);
-  const reached = ratio >= 1;
-  const stroke = 7;
-  const r = (size - stroke) / 2;
-  const circumference = 2 * Math.PI * r;
-
-  return (
-    <div className="relative grid shrink-0 place-items-center" style={{ width: size, height: size }}>
-      <svg width={size} height={size} className="-rotate-90">
-        <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="var(--surface-2)" strokeWidth={stroke} />
-        <motion.circle
-          cx={size / 2}
-          cy={size / 2}
-          r={r}
-          fill="none"
-          stroke={reached ? "var(--mint-vivid)" : "var(--primary)"}
-          strokeWidth={stroke}
-          strokeLinecap="round"
-          strokeDasharray={circumference}
-          initial={reduce ? false : { strokeDashoffset: circumference }}
-          animate={{ strokeDashoffset: circumference * (1 - ratio) }}
-          transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
-        />
-      </svg>
-      <div className="absolute text-center tabular-nums">
-        <p className={cn("font-display text-lg font-bold leading-none", reached && "text-mint")}>
-          {todayXp}
-        </p>
-        <p className="mt-0.5 text-[10px] font-semibold text-muted">/{goal} XP</p>
-      </div>
-    </div>
-  );
-}
-
 /** Lửa streak — nhấp nháy nhẹ khi hôm nay đã học. */
 export function StreakFlame({
   streak,

@@ -2,8 +2,20 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft } from "@phosphor-icons/react/dist/ssr";
 import { MockTestRunner } from "@/components/study/mock-test";
+import { Suspense } from "react";
+import { redirect } from "next/navigation";
+import { createClient, getAuthUser } from "@/lib/supabase/server";
+import type { ExamSummary } from "@/lib/study/mock-exam";
 
 export const metadata: Metadata = { title: "Thi thử JLPT N5" };
+
+async function ExamWorkspace() {
+  const user = await getAuthUser();
+  if (!user) redirect("/dang-nhap");
+  const sb = await createClient();
+  const { data, error } = await sb.from("mock_exam_attempts").select("id,completed_at,elapsed_seconds,correct_count,total_count,sections").eq("user_id", user.id).order("completed_at", { ascending: false }).order("id", { ascending: false }).limit(21);
+  return <MockTestRunner key={user.id} userId={user.id} initialHistory={(data ?? []).slice(0, 20) as unknown as ExamSummary[]} initialHasMore={(data?.length ?? 0) > 20} historyError={Boolean(error)} />;
+}
 
 export default function MockTestPage() {
   return (
@@ -24,7 +36,7 @@ export default function MockTestPage() {
           ngược và chấm điểm chi tiết.
         </p>
       </div>
-      <MockTestRunner />
+      <Suspense fallback={<div className="washi-shimmer mx-auto h-80 max-w-4xl rounded-2xl" />}><ExamWorkspace /></Suspense>
     </div>
   );
 }

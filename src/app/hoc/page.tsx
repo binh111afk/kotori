@@ -20,8 +20,9 @@ import vocabN4Data from "@/content/vocab-n4.json";
 import grammarN4Data from "@/content/grammar-n4.json";
 import { loadStats } from "@/lib/study/stats-loader";
 import { levelProgress } from "@/lib/study/level";
+import { NextLessonRecommendation } from "@/components/study/next-lesson";
 import { evaluateBadges } from "@/lib/study/badges";
-import { GoalRing, StreakFlame } from "@/components/study/progress-widgets";
+import { StreakFlame } from "@/components/study/progress-widgets";
 import { AnimatedBar } from "@/components/motion/primitives";
 import {
   CurriculumBrowser,
@@ -36,8 +37,7 @@ async function OverviewRail() {
 
   const { stats, profile, dueCards } = loaded;
   const lp = levelProgress(stats.xp);
-  const earnedBadges = evaluateBadges(stats).filter((b) => b.earned);
-  const goalReached = loaded.todayXp >= profile.daily_goal_xp;
+  const earnedBadges = loaded.achievements ? evaluateBadges(loaded.achievements).filter((b) => b.earned) : [];
 
   return (
     <div className="space-y-4">
@@ -56,9 +56,7 @@ async function OverviewRail() {
               <span className="text-sm font-medium text-muted">thẻ đến hạn</span>
             </p>
             <p className="mt-1 text-xs text-muted">
-              {goalReached
-                ? "Mục tiêu đã đạt — ôn thêm nếu muốn"
-                : "Ôn trước lúc quên — vài phút thôi"}
+              Ôn trước lúc quên — vài phút thôi
             </p>
           </div>
           <Image
@@ -80,20 +78,13 @@ async function OverviewRail() {
         </span>
       </Link>
 
-      {/* Mục tiêu ngày & Streak */}
+      {/* Cấp độ & Streak */}
       <div className="washi-paper space-y-4 rounded-2xl p-5">
         <div className="flex items-center gap-4">
-          <GoalRing todayXp={loaded.todayXp} goal={profile.daily_goal_xp} />
           <div className="min-w-0 flex-1">
-            <p className="text-sm font-bold text-foreground">Mục tiêu hôm nay</p>
+            <p className="text-sm font-bold text-foreground">Hành trình của bạn</p>
             <p className="mt-0.5 text-xs text-muted">
-              Cấp {lp.level} · {profile.daily_goal_xp} XP/ngày ·{" "}
-              <Link
-                href="/ho-so"
-                className="font-semibold text-primary-text underline decoration-dotted underline-offset-2"
-              >
-                đổi
-              </Link>
+              Cấp {lp.level} · {stats.xp} XP tích lũy
             </p>
             <AnimatedBar percent={lp.ratio * 100} className="mt-2 h-1.5 w-full" />
             <p className="mt-1 text-[11px] font-medium text-muted tabular-nums">
@@ -274,6 +265,12 @@ export default function StudyDashboardPage() {
 
   return (
     <div className="kotori-container py-8 md:py-10">
+      <Suspense fallback={<div className="washi-shimmer mb-6 h-36 rounded-2xl" />}><NextLessonRecommendation units={[
+        ...kanaUnits.map((unit) => ({ id: unit.id, title: unit.title, level: "kana" as const })),
+        ...vocabUnits.map((unit) => ({ id: unit.id, title: unit.title, level: "n5" as const })),
+        ...n4GrammarUnits.map((unit) => ({ id: unit.id, title: unit.title, level: "n4" as const, grammar: true })),
+        ...n4VocabUnits.map((unit) => ({ id: unit.id, title: unit.title, level: "n4" as const })),
+      ]} /></Suspense>
       <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-[330px_1fr] 2xl:grid-cols-[370px_1fr]">
         <aside className="lg:sticky lg:top-24">
           <Suspense

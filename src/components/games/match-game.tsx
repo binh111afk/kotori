@@ -2,7 +2,7 @@
 
 import { useMemo, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { recordStudyEvent, type StudyEventResult } from "@/app/actions/study";
+import { recordStudyEvent, type StudyEventResult } from "@/lib/study/record-event";
 import { recordWrongAnswers } from "@/lib/study/record-wrong";
 import { shuffle, sample } from "@/lib/games/random";
 import { GameFinish, GameStat } from "@/components/games/game-finish";
@@ -120,7 +120,7 @@ export function MatchGame({
   }
 
   return (
-    <div className="mx-auto w-full max-w-lg px-4 py-6">
+    <div className="kotori-game-container py-6">
       <div className="mb-5 flex items-center justify-between rounded-3xl border border-border bg-surface px-5 py-3 shadow-soft">
         <GameStat label="Điểm" value={score} tone="butter" />
         <p className="text-xs text-muted">Nối {pairs.length} cặp · sai bớt điểm</p>

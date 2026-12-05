@@ -242,9 +242,9 @@ export default function LandingPage() {
                       </div>
                     </div>
                     <div className="mt-4 flex items-center justify-between border-t border-border/70 pt-3 text-xs">
-                      <span className="text-muted">Mục tiêu nhẹ nhàng</span>
+                      <span className="text-muted">Cột mốc dành cho bạn</span>
                       <span className="font-bold text-primary-text tabular-nums">
-                        30 XP / ngày
+                        32 huy hiệu
                       </span>
                     </div>
                   </div>

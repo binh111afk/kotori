@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { Suspense } from "react";
 import { ArrowLeft, Lightbulb, HandTap } from "@phosphor-icons/react/dist/ssr";
-import { getAuthUser } from "@/lib/supabase/server";
+import { createClient, getAuthUser } from "@/lib/supabase/server";
 import {
   getCachedKanji,
   getCachedReadingLessonDetail,
@@ -41,6 +41,8 @@ async function LessonContent({ lesson }: Params & { lesson: string }) {
 
   const dictMap = buildDict(vocabulary, vocabRows, kanjiRows);
   const dict = Object.fromEntries(dictMap.entries());
+  const sb = await createClient();
+  const { data: saved } = await sb.from("reading_words").select("jp").eq("user_id", user.id).limit(500);
 
   return (
     <div className="space-y-6">
@@ -51,10 +53,7 @@ async function LessonContent({ lesson }: Params & { lesson: string }) {
         <p className="mt-1 text-sm text-muted">{lessonData.topic}</p>
       </div>
 
-      <p className="flex items-center gap-2 rounded-xl bg-secondary-soft px-4 py-2.5 text-xs text-secondary-text">
-        <HandTap size={14} weight="duotone" className="shrink-0" />
-        Hover (desktop) hoặc bấm (mobile) vào từ gạch chân để xem phiên âm + nghĩa.
-      </p>
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-secondary/20 bg-secondary-soft px-4 py-3"><p className="flex min-w-0 flex-1 items-center gap-2 text-sm text-secondary-text"><HandTap size={20} weight="duotone" className="shrink-0" />Bấm từ gạch chân để tra nghĩa, lưu từ và ôn cùng câu gốc.</p><Link href="/tu-da-luu" className="inline-flex min-h-11 items-center whitespace-nowrap rounded-full bg-surface px-4 py-2 text-xs font-semibold text-secondary-text">Từ đã lưu →</Link></div>
 
       <section className="washi-paper rounded-2xl p-5">
         <h3 className="flex items-center gap-2 font-bold">
@@ -78,7 +77,7 @@ async function LessonContent({ lesson }: Params & { lesson: string }) {
           <div className="space-y-4">
             {p.paragraphs.map((para: Paragraph, j: number) => (
               <div key={j}>
-                <ReadingText segments={para.segments} dict={dict} />
+                <ReadingText key={`${user.id}-${i}-${j}`} segments={para.segments} dict={dict} lesson={lesson} passage={i} paragraph={j} userId={user.id} savedWords={(saved ?? []).map((word) => word.jp)} />
                 <p className="mt-1 text-xs text-muted">{para.vi}</p>
               </div>
             ))}

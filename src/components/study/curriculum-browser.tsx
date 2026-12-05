@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, CaretRight, CheckCircle, Notebook } from "@phosphor-icons/react";
 import { AnimatedSegmentedControl } from "@/components/motion/primitives";
 import { useLearningState } from "@/lib/study/learning-store";
@@ -133,7 +133,7 @@ export function CurriculumBrowser({
     <div className="flex flex-col gap-10">
       <div className="space-y-5 border-b border-border pb-6">
         <div>
-          <h1 className="font-display text-2xl font-bold tracking-tight sm:text-3xl">
+          <h1 id="lo-trinh-hoc" className="scroll-mt-24 font-display text-2xl font-bold tracking-tight sm:text-3xl">
             Lộ trình học
           </h1>
           <p className="mt-1.5 text-sm text-muted">
@@ -149,34 +149,16 @@ export function CurriculumBrowser({
           onChange={setTab}
         />
         <Link href="/tu-hay-sai" className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-full border border-primary/20 bg-primary-soft px-4 py-2.5 text-sm font-semibold text-primary-text transition-colors hover:border-primary/35 hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring dark:hover:brightness-110"><Notebook size={18} weight="duotone" />Sổ từ hay sai<ArrowRight size={14} weight="bold" /></Link>
+        <Link href="/tu-da-luu" className="inline-flex min-h-11 items-center gap-2 rounded-full border border-border bg-surface px-4 py-2.5 text-sm font-semibold text-foreground hover:border-primary/30">Từ đã lưu từ bài đọc<ArrowRight size={14} /></Link>
         </div>
       </div>
 
-      {progress.lastUnit && (
-        <Link
-          href={`/hoc/${progress.lastUnit.id}`}
-          className="washi-paper card-interactive group flex items-center justify-between gap-4 rounded-2xl border-primary/25 bg-primary-soft/35 px-5 py-4 hover:border-primary/45"
-        >
-          <div className="min-w-0">
-            <p className="text-xs font-bold text-primary-text">Học tiếp bài đang dở</p>
-            <p className="mt-0.5 truncate text-sm font-bold text-foreground sm:text-base">
-              {progress.lastUnit.title}
-            </p>
-          </div>
-          <span className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-primary px-3.5 py-2 text-xs font-semibold text-primary-foreground transition-colors group-hover:bg-primary-hover">
-            Tiếp tục
-            <ArrowRight size={14} weight="bold" />
-          </span>
-        </Link>
-      )}
 
-      <AnimatePresence mode="wait" initial={false}>
         <motion.div
           key={tab}
-          initial={reduce ? false : { opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={reduce ? undefined : { opacity: 0, y: -8 }}
-          transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+          initial={reduce ? false : { opacity: 0.4 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.12, ease: "easeOut" }}
           className="flex flex-col gap-12"
         >
           {showKana && (
@@ -235,7 +217,6 @@ export function CurriculumBrowser({
             </section>
           )}
         </motion.div>
-      </AnimatePresence>
     </div>
   );
 }

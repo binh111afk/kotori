@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { createClient } from "@/lib/supabase/client";
 import { dueAt, review, type Grade } from "@/lib/srs/sm2";
-import { recordStudyEvent, type StudyEventResult } from "@/app/actions/study";
+import { recordStudyEvent, type StudyEventResult } from "@/lib/study/record-event";
 import { SpeakButton } from "@/components/study/speak-button";
 import { Button, ButtonLink } from "@/components/ui/button";
 import kanaData from "@/content/kana.json";
@@ -13,7 +13,7 @@ import { cn } from "@/lib/cn";
 interface SrsRow {
   id: string;
   user_id: string;
-  item_type: "kana" | "vocab" | "kanji";
+  item_type: "kana" | "vocab" | "kanji" | "reading_word";
   item_id: string;
   ease: number;
   interval_days: number;
@@ -50,7 +50,7 @@ const grades: { key: Grade; label: string; hint: string; classes: string }[] = [
   { key: "easy", label: "Dễ", hint: "Nhớ chắc", classes: "bg-mint-soft text-mint" },
 ];
 
-export function ReviewSession({ userId }: { userId: string }) {
+export function ReviewSession({ userId, source }: { userId: string; source?: "reading_word" }) {
   const reduce = useReducedMotion();
   const [cards, setCards] = useState<SrsRow[] | null>(null);
   const [vocabMap, setVocabMap] = useState<Map<string, VocabRow>>(new Map());
@@ -60,103 +60,82 @@ export function ReviewSession({ userId }: { userId: string }) {
   const [nextDue, setNextDue] = useState<string | null>(null);
   const [xpResult, setXpResult] = useState<StudyEventResult | null>(null);
   const correctRef = useRef(0);
+  const busy = useRef(false);
+  const [grading, setGrading] = useState(false);
+  const [reviewError, setReviewError] = useState("");
 
   useEffect(() => {
     let cancelled = false;
     (async () => {
       const sb = createClient();
       const now = new Date().toISOString();
-      const { data: rows } = await sb
+      let queue = sb
         .from("srs_cards")
         .select("id,item_type,item_id,ease,interval_days,repetitions,lapses,due_at")
         .eq("user_id", userId)
         .lte("due_at", now)
         .order("due_at")
         .limit(50);
+      if (source) queue = queue.eq("item_type", source);
+      const { data: rows, error: queueError } = await queue;
+      if (queueError) { if (!cancelled) setReviewError("Chưa tải được thẻ ôn. Bạn thử tải lại trang nhé."); return; }
       if (cancelled) return;
       const list = (rows ?? []) as SrsRow[];
 
-      const vocabIds = [...new Set(list.filter((r) => r.item_type === "vocab").map((r) => r.item_id))];
-      let vmap = new Map<string, VocabRow>();
-      if (vocabIds.length) {
-        const { data: vocabRows } = await sb
-          .from("vocab")
-          .select("id,kana,kanji,romaji,meaning_vi,example_jp,example_reading,example_vi")
-          .in("id", vocabIds);
-        vmap = new Map((vocabRows ?? []).map((v) => [v.id, v as VocabRow]));
-      }
+      const idsFor = (type: string) => [...new Set(list.filter((row) => row.item_type === type).map((row) => row.item_id))];
+      const [vocabRes, kanjiRes, readingRes] = await Promise.all([
+        idsFor("vocab").length ? sb.from("vocab").select("id,kana,kanji,romaji,meaning_vi,example_jp,example_reading,example_vi").in("id", idsFor("vocab")) : { data: [], error: null },
+        idsFor("kanji").length ? sb.from("kanji").select("id,char,meaning_vi,on_reading,kun_reading,stroke_count").in("id", idsFor("kanji")) : { data: [], error: null },
+        idsFor("reading_word").length ? sb.from("reading_words").select("id,jp,reading,meaning,context").eq("user_id", userId).in("id", idsFor("reading_word")) : { data: [], error: null },
+      ]);
+      if (cancelled) return;
+      if (vocabRes.error || kanjiRes.error || readingRes.error) { setReviewError("Chưa tải được nội dung thẻ. Bạn thử tải lại trang nhé."); return; }
+      const vmap = new Map<string, VocabRow>((vocabRes.data ?? []).map((word) => [word.id, word as VocabRow]));
+      for (const word of readingRes.data ?? []) vmap.set(word.id, { id: word.id, kana: word.jp, kanji: null, romaji: word.reading, meaning_vi: word.meaning, example_jp: word.context, example_reading: null, example_vi: null });
       setVocabMap(vmap);
-
-      const kanjiIds = [...new Set(list.filter((r) => r.item_type === "kanji").map((r) => r.item_id))];
-      let kmap = new Map<string, KanjiRow>();
-      if (kanjiIds.length) {
-        const { data: kanjiRows } = await sb
-          .from("kanji")
-          .select("id,char,meaning_vi,on_reading,kun_reading,stroke_count")
-          .in("id", kanjiIds);
-        kmap = new Map((kanjiRows ?? []).map((k) => [k.id, k as KanjiRow]));
-      }
-      setKanjiMap(kmap);
+      setKanjiMap(new Map((kanjiRes.data ?? []).map((word) => [word.id, word as KanjiRow])));
 
       if (list.length === 0) {
-        const { data: soon } = await sb
+        let soonQuery = sb
           .from("srs_cards")
           .select("due_at")
           .eq("user_id", userId)
           .gt("due_at", now)
           .order("due_at")
           .limit(1);
+        if (source) soonQuery = soonQuery.eq("item_type", source);
+        const { data: soon } = await soonQuery;
         if (soon?.length) setNextDue(soon[0].due_at);
       }
+      if (cancelled) return;
+      setIndex(0); setRevealed(false); setXpResult(null); setReviewError(""); correctRef.current = 0;
       setCards(list);
     })();
     return () => {
       cancelled = true;
     };
-  }, [userId]);
+  }, [userId, source]);
 
   const total = cards?.length ?? 0;
   const card = cards?.[index];
   const kanaItem = card?.item_type === "kana" ? kanaByChar.get(card.item_id) : undefined;
-  const vocabItem = card?.item_type === "vocab" ? vocabMap.get(card.item_id) : undefined;
+  const vocabItem = card?.item_type === "vocab" || card?.item_type === "reading_word" ? vocabMap.get(card.item_id) : undefined;
 
-  const grade = useCallback(
-    async (g: Grade) => {
-      if (!card) return;
-      if (g === "good" || g === "easy") correctRef.current += 1;
-      const result = review(
-        {
-          ease: card.ease,
-          intervalDays: card.interval_days,
-          repetitions: card.repetitions,
-          lapses: card.lapses,
-        },
-        g,
-      );
+  const grade = useCallback(async (g: Grade) => {
+    if (!card || busy.current) return;
+    busy.current = true; setGrading(true); setReviewError("");
+    try {
+      const result = review({ ease: card.ease, intervalDays: card.interval_days, repetitions: card.repetitions, lapses: card.lapses }, g);
       const sb = createClient();
-      await sb
-        .from("srs_cards")
-        .update({
-          ease: result.ease,
-          interval_days: result.intervalDays,
-          repetitions: result.repetitions,
-          lapses: result.lapses,
-          due_at: dueAt(new Date(), result).toISOString(),
-          last_reviewed_at: new Date().toISOString(),
-        })
-        .eq("id", card.id);
+      const { data, error } = await sb.from("srs_cards").update({ ease: result.ease, interval_days: result.intervalDays, repetitions: result.repetitions, lapses: result.lapses, due_at: dueAt(new Date(), result).toISOString(), last_reviewed_at: new Date().toISOString(), last_practiced_at: new Date().toISOString(), last_practice_correct: g === "good" || g === "easy" }).eq("id", card.id).eq("user_id", userId).select("id");
+      if (error || data?.length !== 1) { setReviewError("Chưa lưu được lần ôn này. Thử chọn lại hoặc tải lại trang nhé."); return; }
+      if (g === "good" || g === "easy") correctRef.current++;
       setRevealed(false);
-
-      // Buổi ôn kết thúc: báo server cộng XP (server tự tính lại).
-      if (index + 1 >= total) {
-        void recordStudyEvent({ kind: "review", correct: correctRef.current, total })
-          .then(setXpResult)
-          .catch(() => {});
-      }
-      setIndex((i) => i + 1);
-    },
-    [card, index, total],
-  );
+      if (index + 1 >= total) void recordStudyEvent({ kind: "review", correct: correctRef.current, total }).then(setXpResult).catch(() => {});
+      setIndex((current) => current + 1);
+    } catch { setReviewError("Chưa kết nối được để lưu. Thử chọn lại nhé."); }
+    finally { busy.current = false; setGrading(false); }
+  }, [card, index, total, userId]);
 
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
@@ -181,6 +160,7 @@ export function ReviewSession({ userId }: { userId: string }) {
 
   const done = cards !== null && index >= total;
 
+  if (cards === null && reviewError) return <div role="alert" className="mx-auto max-w-xl px-4 py-8 text-sm text-danger-text">{reviewError}<button type="button" onClick={() => window.location.reload()} className="ml-2 min-h-11 font-semibold underline">Tải lại</button></div>;
   if (cards === null) {
     return (
       <div aria-hidden className="mx-auto h-72 w-full max-w-md animate-pulse rounded-3xl bg-surface-2" />
@@ -216,7 +196,7 @@ export function ReviewSession({ userId }: { userId: string }) {
         )}
         <p className="mt-3 text-sm text-muted">
           {total === 0
-            ? "Hôm nay chưa có thẻ nào đến hạn. Học bài mới hoặc chơi game để thêm thẻ nhé."
+            ? source ? "Chưa có từ đã lưu đến hạn. Bạn có thể lưu từ mới trong bài đọc hoặc quay lại sau nhé." : "Hôm nay chưa có thẻ nào đến hạn. Học bài mới hoặc chơi game để thêm thẻ nhé."
             : "Kotori sẽ nhắc bạn ôn tiếp đúng lúc trí nhớ bắt đầu mờ đi."}
         </p>
         {when && <p className="mt-1 text-sm text-muted">Lần ôn kế tiếp: {when}</p>}
@@ -234,12 +214,12 @@ export function ReviewSession({ userId }: { userId: string }) {
         ? "Kanji này nghĩa là gì?"
         : "Từ này nghĩa là gì?";
   const speakText =
-    card?.item_type === "kana" ? card.item_id : vocabItem?.kana ?? card?.item_id ?? "";
+    card?.item_type === "kana" ? card.item_id : card?.item_type === "kanji" ? kanjiMap.get(card.item_id)?.char ?? "" : vocabItem?.kana ?? "";
 
   return (
     <div className="mx-auto w-full max-w-xl px-4 py-8 sm:px-6">
       <div className="mb-3 flex items-center justify-between text-sm">
-        <span className="font-semibold text-muted">Ôn tập SRS</span>
+        <span className="font-semibold text-muted">{source ? "Ôn từ đã lưu từ bài đọc" : "Ôn tập SRS"}</span>
         <span className="font-semibold text-foreground tabular-nums">
           {index + 1} / {total}
         </span>
@@ -253,6 +233,7 @@ export function ReviewSession({ userId }: { userId: string }) {
         />
       </div>
 
+      {reviewError && <p role="alert" className="mb-3 text-sm text-danger-text">{reviewError}</p>}
       <AnimatePresence mode="wait">
         <motion.div
           key={card?.id}
@@ -266,7 +247,7 @@ export function ReviewSession({ userId }: { userId: string }) {
           <p className="font-jp text-7xl font-bold">{card.item_id}</p>
         ) : (
           <>
-            <p className="font-jp text-5xl font-bold">{vocabItem?.kana ?? card?.item_id}</p>
+            <p className="font-jp text-5xl font-bold">{card?.item_type === "kanji" ? kanjiMap.get(card.item_id)?.char : vocabItem?.kana ?? "Nội dung không còn trong kho"}</p>
             {vocabItem?.kanji && (
               <p className="mt-1 font-jp text-lg text-muted">{vocabItem.kanji}</p>
             )}
@@ -328,6 +309,7 @@ export function ReviewSession({ userId }: { userId: string }) {
             <button
               key={g.key}
               type="button"
+              disabled={grading}
               onClick={() => void grade(g.key)}
               className={cn(
                 "flex flex-col items-center gap-0.5 rounded-xl border border-border/60 px-2 py-3 font-bold shadow-soft transition-all hover:-translate-y-0.5 active:scale-95",

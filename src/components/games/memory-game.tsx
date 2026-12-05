@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { recordStudyEvent, type StudyEventResult } from "@/app/actions/study";
+import { recordStudyEvent, type StudyEventResult } from "@/lib/study/record-event";
 import { recordWrongAnswers } from "@/lib/study/record-wrong";
 import { sample, shuffle } from "@/lib/games/random";
 import { GameFinish, GameStat } from "@/components/games/game-finish";
@@ -117,7 +117,7 @@ export function MemoryGame({
   }
 
   return (
-    <div className="mx-auto w-full max-w-lg px-4 py-6">
+    <div className="kotori-game-container py-6">
       <div className="mb-5 flex items-center justify-between rounded-3xl border border-border bg-surface px-5 py-3 shadow-soft">
         <GameStat label="Lượt lật" value={moves} />
         <p className="text-xs text-muted">Tìm {PAIRS} cặp giống nhau</p>
@@ -125,7 +125,7 @@ export function MemoryGame({
         <GameStat label="Giây" value={seconds} />
       </div>
 
-      <div className="grid grid-cols-4 gap-2">
+      <div className="grid grid-cols-4 gap-2 lg:grid-cols-8 lg:gap-3">
         {cards.map((card) => {
           const isOpen = flipped.some((f) => f.key === card.key) || matched.includes(card.pairIndex);
           const isMatched = matched.includes(card.pairIndex);

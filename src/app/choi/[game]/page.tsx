@@ -94,7 +94,7 @@ async function GameContent({ game }: Params & { game: string }) {
       return (
         <ListenPickGame
           title={GAME_TITLES[game]}
-          items={all.map((it) => ({ jp: it.jp, romaji: it.romaji, id: it.id }))}
+          items={kanaItems.map((it) => ({ jp: it.jp, romaji: it.romaji, id: it.id }))}
           userId={user.id}
         />
       );
@@ -135,7 +135,7 @@ export default async function GamePage({ params }: PageProps<"/choi/[game]">) {
 
   return (
     <div className="py-6">
-      <div className="mx-auto w-full max-w-lg px-4">
+      <div className="kotori-game-container">
         <Link
           href="/choi"
           className="inline-flex items-center gap-1.5 text-sm font-semibold text-muted hover:text-foreground"
@@ -144,7 +144,7 @@ export default async function GamePage({ params }: PageProps<"/choi/[game]">) {
           Sảnh game
         </Link>
       </div>
-      <Suspense fallback={<div aria-hidden className="mx-auto mt-6 h-80 w-full max-w-lg animate-pulse rounded-3xl bg-surface-2" />}>
+      <Suspense fallback={<div className="kotori-game-container mt-6"><div aria-hidden className="h-80 animate-pulse rounded-3xl bg-surface-2" /></div>}>
         <GameContent game={game} />
       </Suspense>
     </div>

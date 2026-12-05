@@ -1,7 +1,7 @@
 // Nạp thống kê cho dashboard + trang thống kê (chạy phía server).
 import { createClient, getAuthUser } from "@/lib/supabase/server";
 import { vnDateOffset, vnToday } from "@/lib/study/streak";
-import type { StudyStats } from "@/lib/study/badges";
+import type { StudyStats, AchievementSnapshot } from "@/lib/study/badges";
 
 export interface WeekPoint {
   date: string;
@@ -16,7 +16,6 @@ export interface LoadedStats {
     streak_count: number;
     streak_freezes: number;
     last_study_date: string | null;
-    daily_goal_xp: number;
   };
   stats: StudyStats;
   week: WeekPoint[];
@@ -24,6 +23,7 @@ export interface LoadedStats {
   masteredCards: number;
   totalCards: number;
   dueCards: number;
+  achievements: AchievementSnapshot | null;
 }
 
 const weekdayLabel = (date: string) =>
@@ -36,10 +36,10 @@ export async function loadStats(): Promise<LoadedStats | null> {
   if (!user) return null;
   const supabase = await createClient();
 
-  const [profileRes, eventsRes, cardsRes, bigEventsRes] = await Promise.all([
+  const [profileRes, eventsRes, cardsRes, achievementsRes] = await Promise.all([
     supabase
       .from("profiles")
-      .select("display_name,xp,streak_count,streak_freezes,last_study_date,daily_goal_xp")
+      .select("display_name,xp,streak_count,streak_freezes,last_study_date")
       .eq("id", user.id)
       .single(),
     supabase
@@ -48,13 +48,7 @@ export async function loadStats(): Promise<LoadedStats | null> {
       .eq("user_id", user.id)
       .gte("study_date", vnDateOffset(6)),
     supabase.from("srs_cards").select("interval_days,due_at").eq("user_id", user.id),
-    // buổi ≥10 câu (mọi thời gian) để xét huy hiệu "Học chắc"
-    supabase
-      .from("study_events")
-      .select("correct_count,total_count")
-      .eq("user_id", user.id)
-      .gte("total_count", 10)
-      .limit(200),
+    supabase.rpc("sync_achievements"),
   ]);
 
   const profile = profileRes.data;
@@ -79,14 +73,9 @@ export async function loadStats(): Promise<LoadedStats | null> {
     const point = byDate.get(e.study_date);
     if (point) point.xp += e.xp ?? 0;
   }
-  const perfectSession = (bigEventsRes.data ?? []).some(
-    (e) => e.correct_count === e.total_count,
-  );
-
-  const { count: totalSessions } = await supabase
-    .from("study_events")
-    .select("id", { count: "exact", head: true })
-    .eq("user_id", user.id);
+  const achievements = achievementsRes.error ? null : achievementsRes.data as unknown as AchievementSnapshot;
+  const perfectSession = (achievements?.metrics.perfect ?? 0) > 0;
+  const totalSessions = achievements?.metrics.sessions ?? 0;
 
   const cards = cardsRes.data ?? [];
   const masteredCards = cards.filter((c) => (c.interval_days ?? 0) >= 1).length;
@@ -94,7 +83,6 @@ export async function loadStats(): Promise<LoadedStats | null> {
   const dueCards = cards.filter((c) => c.due_at && c.due_at <= nowIso).length;
 
   const todayXp = byDate.get(today)?.xp ?? 0;
-  const dailyGoal = profile.daily_goal_xp ?? 30;
 
   return {
     profile: {
@@ -103,7 +91,6 @@ export async function loadStats(): Promise<LoadedStats | null> {
       streak_count: profile.streak_count ?? 0,
       streak_freezes: profile.streak_freezes ?? 0,
       last_study_date: profile.last_study_date ?? null,
-      daily_goal_xp: dailyGoal,
     },
     stats: {
       xp: profile.xp ?? 0,
@@ -114,12 +101,12 @@ export async function loadStats(): Promise<LoadedStats | null> {
       reviewCardsDone,
       perfectSession,
       todayXp,
-      dailyGoal,
     },
     week,
     todayXp,
     masteredCards,
     totalCards: cards.length,
     dueCards,
+    achievements,
   };
 }

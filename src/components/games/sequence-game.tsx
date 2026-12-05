@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { recordStudyEvent, type StudyEventResult } from "@/app/actions/study";
+import { recordStudyEvent, type StudyEventResult } from "@/lib/study/record-event";
 import { shuffle, sample } from "@/lib/games/random";
 import { GameFinish, GameStat } from "@/components/games/game-finish";
 import { cn } from "@/lib/cn";
@@ -84,7 +84,7 @@ export function SequenceGame({ title, kanaChars }: {
   }
 
   return (
-    <div className="mx-auto w-full max-w-lg px-4 py-6">
+    <div className="kotori-game-container py-6">
       <div className="mb-3 flex items-center justify-between rounded-3xl border border-border bg-surface px-5 py-3 shadow-soft">
         <GameStat label="Điểm" value={score} tone="butter" />
         <p className="text-xs text-muted">Vòng {round + 1}</p>
@@ -105,7 +105,7 @@ export function SequenceGame({ title, kanaChars }: {
           <p className="text-sm text-muted">Bấm theo thứ tự vừa hiện!</p>
         )}
       </div>
-      <div className="mt-4 grid grid-cols-4 gap-2">
+      <div className="mt-4 grid grid-cols-4 gap-2 lg:grid-cols-6 lg:gap-3">
         {grid.map((char) => (
           <button
             key={char}

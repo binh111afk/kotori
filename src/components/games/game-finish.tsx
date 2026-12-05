@@ -3,7 +3,7 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowClockwise, House } from "@phosphor-icons/react";
 import { Button, ButtonLink } from "@/components/ui/button";
-import type { StudyEventResult } from "@/app/actions/study";
+import type { StudyEventResult } from "@/lib/study/record-event";
 import { cn } from "@/lib/cn";
 
 export interface GameOutcome {

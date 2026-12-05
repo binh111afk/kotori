@@ -128,15 +128,17 @@ export function UnitStudy({
   grammarPoints,
   grammarExercises,
   userId,
+  initialTab = "hoc",
 }: {
   unit: UnitPayload;
   allKana: KanaUnitItem[];
   grammarPoints: GrammarPointData[];
   grammarExercises: ExerciseData[];
   userId: string;
+  initialTab?: "hoc" | "nguphap";
 }) {
   const hasGrammar = unit.kind === "vocab" && grammarPoints.length > 0;
-  const [tab, setTab] = useState<"hoc" | "nguphap" | "luyen">("hoc");
+  const [tab, setTab] = useState<"hoc" | "nguphap" | "luyen">(initialTab);
   const reduce = useReducedMotion();
 
   useEffect(() => {
@@ -170,13 +172,11 @@ export function UnitStudy({
         />
       </div>
 
-      <AnimatePresence mode="wait" initial={false}>
         <motion.div
           key={tab}
-          initial={reduce ? false : { opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={reduce ? undefined : { opacity: 0, y: -8 }}
-          transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+          initial={reduce ? false : { opacity: 0.4 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.12, ease: "easeOut" }}
         >
           {tab === "hoc" ? (
             unit.kind === "kana" ? (
@@ -204,7 +204,6 @@ export function UnitStudy({
             </p>
           )}
         </motion.div>
-      </AnimatePresence>
     </div>
   );
 }

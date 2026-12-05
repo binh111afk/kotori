@@ -107,3 +107,54 @@
 - Tìm thấy `src/app/favicon.ico` vẫn là biểu tượng N mặc định Next.js, đồng thời layout khai báo thêm PNG Kotori dẫn tới hai link icon.
 - Thay ICO bằng mascot Kotori từ asset sẵn có, gồm 16/32/48/64px; bỏ khai báo icons trùng trong metadata để dùng file convention Next.
 - Đã xác nhận HTML chỉ còn một favicon URL với hash mới; GET trả 200 image/x-icon và bytes đúng file Kotori. ESLint layout qua.
+
+## Tối ưu chuyển tab/trang (2026-12-05)
+- Đo trên production đang chạy commit `9528af1`: nội dung Chơi khoảng 0,9 giây, Kanji 2 giây, Thống kê 2,4 giây trong lượt đo; URL đổi sớm hơn nhưng nội dung động còn chờ server. Đây là số đo một phiên Chromium, không phải trung bình người dùng.
+- Vercel deployment `dpl_91Q6zwh8oeJ1hQwFEY8fPtiG5TfP` chạy `iad1` (Mỹ), Supabase `cdvhrjmyfomunucqtbdf` ở `ap-southeast-1` (Singapore). Thêm `vercel.json` với `regions: ["sin1"]` để đưa Functions gần database ở lần deploy tiếp theo. CHƯA deploy/push thay đổi này; chưa có số đo production sau đổi vùng.
+- Bỏ AnimatePresence `mode="wait"` ở tab lộ trình, Học/Ngữ pháp/Luyện và Thư viện/Luyện Kanji; thay nội dung ngay rồi fade 120ms từ opacity 0.4. Giữ animation câu hỏi, flashcard và modal riêng.
+- PageTransition rút từ fade + trượt 280ms thành fade 120ms; pendingHref của nav cập nhật ngoài startTransition để phản hồi bấm sớm.
+- Đưa truy vấn đếm buổi học vào Promise.all cùng các truy vấn thống kê khác, bỏ một lượt chờ mạng nối tiếp. Không thay đổi xác thực, RLS hay cache dữ liệu cá nhân.
+- So sánh cùng bản production local: tab N5 404ms → 167ms; lần quay lại Thống kê 887ms → 410ms trong lượt đo. Các lượt khác biến thiên theo mạng; không suy rộng thành mức tăng tốc chung.
+- Kiểm tra: ESLint sạch; 41/41 unit test; production build qua; browser ở 390×844 và 1440×844 thử đổi bộ lọc, Học/Luyện Kana, Thư viện/Luyện Kanji và chuyển nhanh các trang: qua, không có pageerror.
+- Số đo không chứa cookie nằm trong thư mục `kotori-navigation-performance` cạnh các báo cáo giao diện trước đó. Sáu lỗi audit cũ ngoài phạm vi này vẫn chưa sửa.
+
+## Nới khung đang chơi game (2026-12-05)
+- Người dùng làm rõ: khung trong từng game hẹp trên laptop/PC; sảnh chọn game `/choi` đã ổn, không sửa sảnh.
+- Thêm `.kotori-game-container` dùng chung cho cả 8 game, link về sảnh và skeleton: rộng tối đa 1024px thay vì 512px, padding 16px mobile / 32px từ 640px. Phần nội dung thực ở desktop rộng 960px, mobile vẫn theo viewport.
+- Lật thẻ: desktop từ 1024px dùng 8 cột × 2 hàng để không kéo thẻ cao quá mức khi nới khung. Trí nhớ chuỗi dùng 6 cột trên desktop; game Gõ nhanh tăng chiều cao sân theo viewport với clamp.
+- ESLint phần game qua; đo 8 game × 6 bề rộng (390, 768, 1024, 1366, 1440, 1920px), 48 trường hợp: khung/link thẳng hàng, không tràn ngang trong main. Đã xem ảnh Nối từ/Lật thẻ ở 1440px. Dev server port 3000 đang chạy, chưa push.
+
+## Thành tích, ảnh đại diện và chân trang (2026-12-05)
+- Theo yêu cầu mới: 32 huy hiệu trong `src/content/achievements.json`, gồm buổi học, streak, XP tích lũy, ôn SRS, buổi hoàn hảo, câu đúng và game. Giữ ID huy hiệu cũ trừ mục tiêu XP/ngày đã bỏ. Ưu tiên huy hiệu đã đạt rồi các mốc gần đạt.
+- `AchievementGallery`: chỉ hiện 2 hàng (2/4/6/8 thẻ tùy breakpoint); Xem thêm/Thu gọn mở đủ 32 thẻ. Animate chiều cao 380ms, đo bằng ResizeObserver, chụp chiều cao ban đầu cả khi bấm ngay sau hydration; tôn trọng reduced motion.
+- Thêm bảng `user_achievements`, RLS chỉ đọc của chính mình; client không được ghi huy hiệu. `sync_achievements()` tính từ toàn bộ lịch sử học và profile server, lưu huy hiệu một lần nên streak đứt vẫn giữ thành tích.
+- `record_study_with_achievements()` giữ cùng transaction: ghi nhận huy hiệu lịch sử trước, gọi RPC ghi buổi học cũ, tính huy hiệu mới sau. Một round trip mạng; khóa profile để các lượt đồng thời không báo trùng. Dùng wrapper client `record-event.ts` chung cho bài luyện, SRS và 8 game; thông báo góc màn hình xếp hàng, tự ẩn sau 6,5 giây, có đóng và link bộ sưu tập. Không phát lại huy hiệu cũ khi tải trang.
+- Bỏ UI mục tiêu XP/ngày ở hồ sơ, sidebar Học, Thống kê và minh họa trang chủ; xóa GoalSetting/GoalRing và action đổi mục tiêu. Giữ cột/RPC legacy trong DB để tương thích, không xóa dữ liệu. XP tích lũy/cấp độ vẫn có.
+- Ảnh đại diện: `avatar_path` trên profiles và bucket `avatars` công khai cho mục đích hiển thị avatar. Policy chỉ cho ghi/xóa thư mục UID của chính mình; chỉ cho phép WebP, tối đa 2MB lưu trữ. UI nhận JPG/PNG/WebP tối đa 10MB, cắt vuông giữa ảnh và nén WebP 512px; action kiểm tra loại, kích thước, magic bytes, xác thực người dùng. Lưu đường dẫn mới, dọn ảnh cũ/ảnh tải lỗi, hỗ trợ xóa về mặc định. Header/hồ sơ đồng bộ bằng revalidatePath.
+- Hai migration `20261205000000_achievements_avatars.sql` và `20261205000100_avatar_permission.sql` đã áp dụng trên Supabase và thêm vào `public.schema_migrations` cho script migrate hiện có. UPDATE avatar_path được cấp riêng; không mở quyền ghi XP hay thành tích. Bản online cũ vẫn tương thích; chưa push frontend.
+- Chân trang mới theo brand Kotori: lời nhắn tiếng Nhật, CTA tiếp tục học, 3 nhóm link học/luyện/góc cá nhân, giữ attribution và trang giấy phép. Giữ sảnh chọn game.
+- Kiểm thử: lint sạch; 45/45 unit test; build TypeScript + 59 route qua. E2E `achievements-profile.spec.ts` qua trên production local: tải/lưu/tải lại/xóa ảnh, chặn tải vào UID khác và chặn tự ghi huy hiệu, hoàn thành thật 10 câu Kana để nhận first-steps + perfect, thông báo thật, gọi lại không phát huy hiệu mới; 4 breakpoint xác nhận đúng 2 hàng và mở 32 thẻ; footer vừa main.
+- Kiểm tra bổ sung sáng/tối 390/768/1024/1440px: main/footer vừa khung, hồ sơ 390/1440px; có đo các frame chiều cao mở rộng trên mobile; reduced motion mở ngay và thông báo vừa 390×844. Chưa kiểm iOS/Android thật.
+- Ảnh minh họa tài khoản kiểm thử, không chứa token: thư mục `kotori-achievements-profile` cạnh các báo cáo trước. Dev server http://localhost:3000 đang chạy. Chưa push/deploy các thay đổi code trong phiên này.
+
+## Hồ sơ gọn một thẻ (2026-12-05)
+- Người dùng phản hồi hồ sơ nhiều box, dư và rối. Đổi sang một thẻ giữa trang, rộng tối đa 576px: avatar/tên/email và các nút đổi/xóa ảnh ở đầu; form tên ở giữa; XP, streak và link thành tích chỉ một dòng cuối. Bỏ sidebar, avatar lặp và các box thống kê riêng.
+- AvatarEditor dùng nút đổi ảnh phụ, nút xóa dạng chữ, nhãn trợ năng giữ nguyên. Desktop đặt input tên và Lưu tên cùng hàng; mobile xếp dọc. Giữ brand Washi và dark mode.
+- Action lưu tên thêm revalidatePath layout để tên trên thẻ và chữ cái header cập nhật ngay sau lưu.
+- Kiểm tra 10 trường hợp 375/390/768/1366/1920px sáng/tối: một thẻ, main không tràn. Browser tài khoản thử: đổi tên → identity/header cập nhật, tải ảnh, xóa ảnh và khung 375px đều qua; đã khôi phục tên/ảnh fixture. ESLint 4 file và TypeScript qua. Chưa chạy lại build/full E2E vì chỉ đổi bố cục nhỏ và đã kiểm luồng bị tác động.
+- Ảnh hiện trạng `.mimosa/profile-compact/` trong repo (ignored). Dev server port 3000 vẫn chạy, chưa push.
+
+### Thu gọn chân trang theo phản hồi tiếp theo
+- Bỏ toàn bộ dải đầu footer gồm khẩu hiệu “Một chút hôm nay. Vững vàng ngày mai.”, icon sách và nút “Tiếp tục học”; bỏ cả đường phân cách của dải và import icon không còn dùng. Giữ phần thương hiệu, nhóm link và attribution bên dưới.
+
+## Bốn công cụ học cá nhân (2026-12-05)
+- Người dùng đồng ý triển khai cả bốn phần và yêu cầu dễ tìm, dễ thấy, dễ dùng; đã yêu cầu hoàn tất rồi push main.
+- `/hoc`: thẻ gợi ý bước tiếp theo ở đầu trang, ưu tiên từ hay sai chưa luyện, phần yếu của lượt thi gần nhất, bài đang học và bài kế tiếp theo tiến độ/kiểm tra đầu vào. Có lý do và CTA cụ thể; so sánh thời gian theo timestamp, tách dữ liệu giữa tài khoản.
+- `/tu-hay-sai`: luyện riêng tối đa 10 câu từ các mục sai lặp lại (Kana, từ vựng, Kanji và từ bài đọc), phản hồi ngay, liên kết bài gốc, lưu kết quả luyện bằng action kiểm tra quyền sở hữu. Không thay đổi lịch SRS; đáp án sai mới đặt lại cờ cần luyện.
+- `/thi-thu`: đề N5 18 câu, bộ 209 câu canonical; chấm và lưu phía server, idempotent theo attempt UUID, lịch sử có phân trang 20 lượt, so sánh tiến bộ, phân tích từng phần, đáp án/giải thích và CTA ôn phần yếu. Lỗi mạng giữ đáp án để thử lại; kiểm tra owner khi đổi tài khoản.
+- `/doc/[lesson]`: bấm từ hoàn chỉnh (kể cả từ bị chia bởi furigana) để xem nghĩa và lưu cùng câu ngữ cảnh. `/tu-da-luu` hiển thị từ, nguồn bài, phát âm, bỏ lưu và nút ôn riêng `/on-tap?nguon=tu-da-luu`. Lưu trùng giữ lịch cũ; bỏ lưu xóa cả thẻ tương ứng. Store theo owner đồng bộ các đoạn và trang được React Activity giữ lại.
+- Ôn tập: hỗ trợ reading_word, hiển thị lỗi API và giữ nguyên câu để thử lại; không tính thành công khi lưu thất bại. Các lối vào đặt ở thanh công cụ lộ trình, trang ôn tập, bài đọc và footer.
+- Hai migration `20261205020000_learning_tools.sql`, `20261205020100_mock_catalog.sql` đã áp dụng và ghi vào `public.schema_migrations`. RLS giới hạn dữ liệu cá nhân; catalog chỉ server ghi. Nếu đổi nội dung canonical, tạo migration seed MỚI để triển khai key chấm tương ứng, không chỉ sửa migration đã chạy. Script `generate-mock-catalog.mjs` hiện sinh lại file seed gốc để đối chiếu.
+- Kiểm tra cuối: lint sạch, production build 60 route qua, 56 unit test qua. Cả 8 E2E qua: ba luồng mới (luyện sai, lưu/ôn/bỏ lưu và lỗi API, chấm thi/lịch sử/phân trang/đổi tài khoản/quyền dữ liệu), ảnh đại diện/huy hiệu và bốn luồng cũ (đồng bộ, luyện Kana, dropdown bàn phím, audio/thu âm). Hai assertion cũ đã cập nhật theo copy giao diện mới.
+- Kiểm tra giao diện 5 trang trên 375/390/768/1024/1366/1920px sáng/tối: 60/60 main vừa khung, không pageerror. Chưa kiểm thiết bị iOS/Android thật. Các lỗi audit cũ ngoài phạm vi vẫn cần xử lý riêng.
+- Ảnh và báo cáo không chứa phiên đăng nhập: `kotori-learning-tools` trong thư mục visualizations cùng các báo cáo trước. Dev server localhost:3000 giữ chạy cho người dùng.

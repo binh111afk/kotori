@@ -40,7 +40,7 @@ export async function generateMetadata({ params }: PageProps<"/hoc/[unitId]">): 
   return { title: kanaUnit?.title ?? n4Units[unitId]?.title ?? vocabUnit?.title ?? "Bài học" };
 }
 
-async function UnitContent({ unitId }: Params & { unitId: string }) {
+async function UnitContent({ unitId, searchParams }: Params & { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const user = await getAuthUser();
   if (!user) redirect("/dang-nhap");
   const supabase = await createClient();
@@ -116,9 +116,13 @@ async function UnitContent({ unitId }: Params & { unitId: string }) {
   }
 
   if (!unit) notFound();
+  const query = await searchParams;
+  const initialTab = grammarPoints.length && (query.tab === "nguphap" || (unit.kind === "vocab" && !unit.items.length)) ? "nguphap" : "hoc";
 
   return (
     <UnitStudy
+      key={`${user.id}-${unitId}-${initialTab}`}
+      initialTab={initialTab}
       unit={unit}
       allKana={kanaData.items.map((i) => ({ char: i.char, romaji: i.romaji }))}
       grammarPoints={grammarPoints}
@@ -128,7 +132,7 @@ async function UnitContent({ unitId }: Params & { unitId: string }) {
   );
 }
 
-export default async function UnitPage({ params }: PageProps<"/hoc/[unitId]">) {
+export default async function UnitPage({ params, searchParams }: PageProps<"/hoc/[unitId]">) {
   const { unitId } = await params;
   const kanaUnit = kanaUnits[unitId];
   const vocabUnit = vocabData.units.find((u) => u.id === unitId);
@@ -150,7 +154,7 @@ export default async function UnitPage({ params }: PageProps<"/hoc/[unitId]">) {
         {vocabUnit?.description && <p className="mt-1 text-sm text-muted">{vocabUnit.description}</p>}
       </div>
       <Suspense fallback={<div aria-hidden className="mx-auto mt-6 h-72 w-full max-w-4xl animate-pulse rounded-2xl bg-surface-2 px-4 sm:px-6 lg:px-8" />}>
-        <UnitContent unitId={unitId} />
+        <UnitContent unitId={unitId} searchParams={searchParams} />
       </Suspense>
     </div>
   );

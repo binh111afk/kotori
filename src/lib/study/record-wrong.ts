@@ -22,7 +22,7 @@ export async function recordWrongAnswers(userId: string, items: WrongItem[]) {
       if (error || !card) break;
       const dueSoon = new Date(Date.now() + 10 * 60_000).toISOString();
       const { data, error: updateError } = await sb.from("srs_cards")
-        .update({ lapses: card.lapses + 1, due_at: card.due_at < dueSoon ? card.due_at : dueSoon })
+        .update({ last_practice_correct: false, lapses: card.lapses + 1, due_at: card.due_at < dueSoon ? card.due_at : dueSoon })
         .eq("id", card.id).eq("user_id", userId).eq("lapses", card.lapses).select("id");
       if (!updateError && data?.length) return;
       if (updateError) break;

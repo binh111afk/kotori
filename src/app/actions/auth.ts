@@ -1,6 +1,7 @@
 "use server";
 
 import { redirect } from "next/navigation";
+import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
 
@@ -115,5 +116,6 @@ export async function updateDisplayNameAction(
     .eq("id", user.id);
   if (error) return { error: "Không lưu được tên, thử lại nhé." };
 
+  revalidatePath("/", "layout");
   return { notice: "Đã lưu tên mới!" };
 }

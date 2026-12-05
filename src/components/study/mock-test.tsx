@@ -1,516 +1,108 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import {
-  ArrowCounterClockwise,
-  CheckCircle,
-  Clock,
-  Exam,
-  Play,
-  Trophy,
-  XCircle,
-} from "@phosphor-icons/react";
-import vocabN5 from "@/content/vocab-n5.json";
-import kanjiN5 from "@/content/kanji-n5.json";
-import readingN5 from "@/content/reading-n5.json";
-import { sample, shuffle } from "@/lib/games/random";
-import { conjugate, DRILL_VERBS, FORM_META, type ConjugationForm } from "@/lib/study/conjugation";
-import { AnimatedBar } from "@/components/motion/primitives";
+import { useEffect, useMemo, useRef, useState, useTransition } from "react";
+import Link from "next/link";
+import { ArrowRight, Clock, Exam, ChartLineUp, CheckCircle, XCircle } from "@phosphor-icons/react";
 import { Button } from "@/components/ui/button";
+import { AnimatedSegmentedControl, AnimatedBar } from "@/components/motion/primitives";
+import { buildMockExam, weakestSection, SECTION_META, type ExamAttempt, type ExamSummary, type MockQuestion } from "@/lib/study/mock-exam";
+import { submitMockExam, getMockExamAttempt, getOlderMockExams } from "@/app/actions/mock-exam";
 
-type SectionKey = "vocab_kanji" | "grammar" | "reading";
+const DURATION = 900;
+const dateLabel = (value: string) => new Date(value).toLocaleString("vi-VN", { timeZone: "Asia/Ho_Chi_Minh", hour: "2-digit", minute: "2-digit", day: "2-digit", month: "2-digit", year: "numeric" });
+const percent = (attempt: ExamSummary) => Math.round(attempt.correct_count / attempt.total_count * 100);
 
-interface MockQuestion {
-  id: string;
-  section: SectionKey;
-  sectionLabel: string;
-  passage?: string;
-  prompt: string;
-  options: string[];
-  answerIndex: number;
-  explanationVi: string;
+function ExamReport({ attempt, previous }: { attempt: ExamAttempt; previous?: ExamSummary }) {
+  const weak = weakestSection(attempt.sections);
+  const delta = previous ? attempt.correct_count - previous.correct_count : null;
+  return <div className="space-y-5">
+    <div className="washi-paper rounded-2xl p-5 sm:p-7"><p className="text-xs text-muted">{dateLabel(attempt.completed_at)} · {Math.floor(attempt.elapsed_seconds / 60)} phút {attempt.elapsed_seconds % 60} giây</p><h2 className="mt-2 font-display text-2xl font-bold">{attempt.correct_count}/{attempt.total_count} câu đúng <span className="text-primary-text">· {percent(attempt)}%</span></h2><p className="mt-2 text-sm text-muted">{delta === null ? "Kết quả đã được lưu vào lịch sử của bạn." : delta === 0 ? "Số câu đúng bằng lần thi trước." : `So với lần trước: ${delta > 0 ? "+" : ""}${delta} câu đúng.`}</p>
+      <div className="mt-5 grid gap-3 sm:grid-cols-3">{attempt.sections.map((section) => <div key={section.key} className="rounded-xl border border-border p-4"><p className="text-xs font-semibold">{section.label}</p><p className="mt-1 text-sm text-muted">{section.correct}/{section.total} câu đúng</p><AnimatedBar percent={section.correct / section.total * 100} className="mt-3 h-1.5" /></div>)}</div>
+      {weak && weak.correct < weak.total && <div className="mt-5 rounded-xl bg-primary-soft p-4"><p className="text-sm font-bold">Nên ôn trước: {weak.label}</p><p className="mt-1 text-sm text-muted">Bạn đúng {weak.correct}/{weak.total} câu ở phần này. Ôn lại rồi thử một đề mới để so sánh tiến bộ.</p><Link href={SECTION_META[weak.key].href} className="mt-2 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-primary-text">{SECTION_META[weak.key].action}<ArrowRight size={16} /></Link></div>}
+      <p className="mt-4 text-xs text-muted">Bài luyện mini 18 câu, không phải điểm hay chứng nhận JLPT chính thức.</p>
+    </div>
+    <section><h3 className="mb-3 font-bold">Xem lại đáp án</h3><div className="space-y-3">{attempt.questions.map((q, i) => <article key={q.id} className="washi-paper rounded-2xl p-5"><div className="flex items-start justify-between gap-3"><p className="text-xs font-semibold text-muted">Câu {i + 1} · {q.sectionLabel}</p>{q.isCorrect ? <CheckCircle size={20} weight="fill" className="text-mint" aria-label="Đúng" /> : <XCircle size={20} weight="fill" className="text-danger-text" aria-label="Sai" />}</div><p className="mt-2 font-jp text-sm font-semibold">{q.prompt}</p><p className="mt-2 text-sm text-muted">Bạn chọn: <span className="font-jp">{q.selected ?? "Chưa trả lời"}</span></p><p className="mt-1 text-sm">Đáp án: <strong className="font-jp">{q.options[q.answerIndex]}</strong></p><p className="mt-2 text-sm leading-relaxed text-muted">{q.explanationVi}</p></article>)}</div></section>
+  </div>;
 }
 
-const SECTION_META: Record<SectionKey, { label: string; badge: string }> = {
-  vocab_kanji: { label: "Từ vựng & Kanji", badge: "bg-secondary-soft text-secondary-text" },
-  grammar: { label: "Ngữ pháp", badge: "bg-mint-soft text-mint" },
-  reading: { label: "Đọc hiểu", badge: "bg-primary-soft text-primary-text" },
-};
-
-const GRAMMAR_BANK: Omit<MockQuestion, "id" | "section" | "sectionLabel">[] = [
-  {
-    prompt: "私（　　）ベトナム人です。",
-    options: ["は", "を", "に", "で"],
-    answerIndex: 0,
-    explanationVi: "Trợ từ は đánh dấu chủ đề của câu ('Tôi là người Việt Nam').",
-  },
-  {
-    prompt: "毎日、図書館（　　）日本語を勉強します。",
-    options: ["に", "で", "を", "へ"],
-    answerIndex: 1,
-    explanationVi: "Trợ từ で chỉ địa điểm diễn ra hành động ('học ở thư viện').",
-  },
-  {
-    prompt: "きのう、友達（　　）映画を見ました。",
-    options: ["と", "が", "へ", "を"],
-    answerIndex: 0,
-    explanationVi: "Trợ từ と đi với danh từ chỉ người mang nghĩa 'cùng với' ('xem phim cùng bạn').",
-  },
-  {
-    prompt: "朝、コーヒー（　　）飲みます。",
-    options: ["が", "で", "を", "に"],
-    answerIndex: 2,
-    explanationVi: "Trợ từ を đánh dấu tân ngữ trực tiếp của ngoại động từ 飲みます.",
-  },
-  {
-    prompt: "すみません、駅は（　　）ですか。",
-    options: ["どれ", "だれ", "どこ", "いつ"],
-    answerIndex: 2,
-    explanationVi: "どこ dùng để hỏi địa điểm ('Nhà ga ở đâu vậy ạ?').",
-  },
-  {
-    prompt: "明日、大阪（　　）行きます。",
-    options: ["を", "へ", "で", "と"],
-    answerIndex: 1,
-    explanationVi: "Trợ từ へ (hoặc に) chỉ hướng/điểm đến với động từ di chuyển 行きます.",
-  },
-];
-
-function extractPlainPassage(lessonIndex: number): string {
-  const lesson = readingN5.lessons[lessonIndex];
-  if (!lesson) return "";
-  const firstPassage = lesson.passages[0];
-  if (!firstPassage) return "";
-  return firstPassage.paragraphs
-    .map((p) => p.segments.map((s) => s.t).join(""))
-    .join(" ");
-}
-
-const READING_BANK: Omit<MockQuestion, "id" | "section" | "sectionLabel">[] = [
-  {
-    passage: extractPlainPassage(0),
-    prompt: "マイさんは毎朝何時に起きますか。",
-    options: ["五時に起きます", "六時に起きます", "七時に起きます", "九時に起きます"],
-    answerIndex: 1,
-    explanationVi: "Trong đoạn văn: 「マイさんは毎朝六時に起きます。」 (Mai thức dậy lúc 6 giờ).",
-  },
-  {
-    passage: extractPlainPassage(0),
-    prompt: "マイさんは何で学校へ行きますか。",
-    options: ["バスで行きます", "自転車で行きます", "電車で行きます", "歩いて行きます"],
-    answerIndex: 2,
-    explanationVi: "Trong đoạn văn: 「電車で学校へ行きます。」 (Mai đi học bằng tàu điện).",
-  },
-  {
-    passage: extractPlainPassage(1),
-    prompt: "お父さんの仕事は何ですか。",
-    options: ["会社員です", "先生です", "医者です", "学生です"],
-    answerIndex: 2,
-    explanationVi: "Trong đoạn văn: 「父は医者です。」 (Bố là bác sĩ).",
-  },
-  {
-    passage: extractPlainPassage(1),
-    prompt: "「私」の家族は何人ですか。",
-    options: ["三人です", "四人です", "五人です", "六人です"],
-    answerIndex: 1,
-    explanationVi: "Trong đoạn văn: 「私の家族は四人です。」 (Gia đình có 4 người).",
-  },
-];
-
-function buildMockExam(): MockQuestion[] {
-  const out: MockQuestion[] = [];
-
-  // 4 câu từ vựng N5
-  const vocabPicked = sample(vocabN5.words, 4);
-  for (const w of vocabPicked) {
-    const others = sample(
-      vocabN5.words.filter((x) => x.id !== w.id),
-      3,
-    );
-    const options = shuffle([w.meaning_vi, ...others.map((o) => o.meaning_vi)]);
-    out.push({
-      id: `mv-${w.id}`,
-      section: "vocab_kanji",
-      sectionLabel: SECTION_META.vocab_kanji.label,
-      prompt: `Từ "${w.kanji ? `${w.kanji}（${w.kana}）` : w.kana}" có nghĩa là gì?`,
-      options,
-      answerIndex: options.indexOf(w.meaning_vi),
-      explanationVi: `${w.kana} (${w.romaji}) = ${w.meaning_vi}.`,
-    });
-  }
-
-  // 4 câu Kanji N5
-  const kanjiPicked = sample(kanjiN5.items, 4);
-  for (const k of kanjiPicked) {
-    const others = sample(
-      kanjiN5.items.filter((x) => x.id !== k.id),
-      3,
-    );
-    const options = shuffle([k.meaning_vi, ...others.map((o) => o.meaning_vi)]);
-    out.push({
-      id: `mk-${k.id}`,
-      section: "vocab_kanji",
-      sectionLabel: SECTION_META.vocab_kanji.label,
-      prompt: `Chữ Kanji 「${k.char}」 mang nghĩa nào sau đây?`,
-      options,
-      answerIndex: options.indexOf(k.meaning_vi),
-      explanationVi: `${k.char} (${[...k.on_reading, ...k.kun_reading].slice(0, 2).join(" · ")}) = ${k.meaning_vi}.`,
-    });
-  }
-
-  // 4 câu ngữ pháp trợ từ + 2 câu chia thể động từ
-  const gPicked = sample(GRAMMAR_BANK, 4);
-  gPicked.forEach((g, idx) => {
-    out.push({
-      id: `mg-${idx}`,
-      section: "grammar",
-      sectionLabel: SECTION_META.grammar.label,
-      ...g,
-    });
-  });
-
-  const forms: ConjugationForm[] = ["te", "nai"];
-  const verbPicked = sample(DRILL_VERBS.filter((v) => v.group !== "irregular"), 2);
-  verbPicked.forEach((v, idx) => {
-    const form = forms[idx % forms.length];
-    const ans = conjugate(v, form);
-    const otherVs = sample(
-      DRILL_VERBS.filter((x) => x.id !== v.id),
-      3,
-    ).map((x) => conjugate(x, form).kanji);
-    const options = shuffle([ans.kanji, ...otherVs]);
-    out.push({
-      id: `mc-${v.id}-${form}`,
-      section: "grammar",
-      sectionLabel: SECTION_META.grammar.label,
-      prompt: `Chia động từ 「${v.kanji}（${v.kana}）」 sang ${FORM_META[form].short}:`,
-      options,
-      answerIndex: options.indexOf(ans.kanji),
-      explanationVi: `${v.kanji} → ${ans.kanji} (${ans.kana}). ${ans.ruleVi}.`,
-    });
-  });
-
-  // 4 câu đọc hiểu
-  READING_BANK.forEach((r, idx) => {
-    out.push({
-      id: `mr-${idx}`,
-      section: "reading",
-      sectionLabel: SECTION_META.reading.label,
-      ...r,
-    });
-  });
-
-  return out;
-}
-
-const DURATION_SECONDS = 15 * 60;
-
-function formatClock(sec: number) {
-  const m = Math.floor(sec / 60);
-  const s = sec % 60;
-  return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
-}
-
-export function MockTestRunner() {
-  const reduce = useReducedMotion();
+export function MockTestRunner({ userId, initialHistory, initialHasMore, historyError }: { userId: string; initialHistory: ExamSummary[]; initialHasMore: boolean; historyError?: boolean }) {
+  const [view, setView] = useState<"practice" | "history">("practice");
   const [phase, setPhase] = useState<"intro" | "exam" | "result">("intro");
-  const [round, setRound] = useState(0);
-  const [currentIdx, setCurrentIdx] = useState(0);
+  const [localHistory, setLocalHistory] = useState<ExamSummary[]>([]);
+  const [older, setOlder] = useState<{ rows: ExamSummary[]; hasMore: boolean } | null>(null);
+  const history = useMemo(() => [...new Map([...initialHistory, ...(older?.rows ?? []), ...localHistory].map((attempt) => [attempt.id, attempt])).values()].sort((a, b) => b.completed_at.localeCompare(a.completed_at) || b.id.localeCompare(a.id)), [initialHistory, localHistory, older]);
+  const [questions, setQuestions] = useState<MockQuestion[]>([]);
   const [answers, setAnswers] = useState<Record<number, number>>({});
-  const [secondsLeft, setSecondsLeft] = useState(DURATION_SECONDS);
-
-  const questions = useMemo(
-    () => buildMockExam(),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [round],
-  );
-
+  const [index, setIndex] = useState(0);
+  const [seconds, setSeconds] = useState(DURATION);
+  const [result, setResult] = useState<ExamAttempt | null>(null);
+  const [error, setError] = useState("");
+  const [confirmSubmit, setConfirmSubmit] = useState(false);
+  const [pending, startTransition] = useTransition();
+  const deadline = useRef(0);
+  const attemptId = useRef("");
+  const submitting = useRef(false);
+  const autoSubmitted = useRef(false);
+  const submitRef = useRef<() => void>(() => {});
+  const answered = Object.keys(answers).length;
+  function start() {
+    setQuestions(buildMockExam()); setAnswers({}); setIndex(0); setSeconds(DURATION); setError(""); setConfirmSubmit(false); setResult(null);
+    deadline.current = Date.now() + DURATION * 1000; attemptId.current = crypto.randomUUID(); autoSubmitted.current = false; setPhase("exam"); setView("practice");
+  }
+  function finish() {
+    if (submitting.current) return;
+    submitting.current = true; setError(""); setConfirmSubmit(false);
+    const elapsed = Math.min(DURATION, Math.max(0, Math.floor((Date.now() - (deadline.current - DURATION * 1000)) / 1000)));
+    startTransition(async () => {
+      try {
+        const saved = await submitMockExam({ userId, id: attemptId.current, elapsed, answers: questions.map((q, i) => ({ id: q.id, selected: answers[i] === undefined ? null : q.options[answers[i]] })) });
+        if (!saved.attempt) { setError(saved.error ?? "Chưa lưu được kết quả."); return; }
+        setResult(saved.attempt); setLocalHistory((list) => [saved.attempt!, ...list.filter((row) => row.id !== saved.attempt!.id)].slice(0, 20)); setPhase("result");
+      } catch { setError("Chưa lưu được bài thi. Đáp án vẫn còn, bạn nộp lại nhé."); }
+      finally { submitting.current = false; }
+    });
+  }
+  useEffect(() => { submitRef.current = finish; });
   useEffect(() => {
     if (phase !== "exam") return;
-    const id = window.setInterval(() => {
-      setSecondsLeft((prev) => {
-        if (prev <= 1) {
-          setPhase("result");
-          return 0;
-        }
-        return prev - 1;
-      });
-    }, 1000);
-    return () => window.clearInterval(id);
+    const timer = setInterval(() => { const left = Math.max(0, Math.ceil((deadline.current - Date.now()) / 1000)); setSeconds(left); if (left === 0 && !autoSubmitted.current) { autoSubmitted.current = true; submitRef.current(); } }, 1000);
+    const beforeUnload = (event: BeforeUnloadEvent) => { event.preventDefault(); event.returnValue = ""; };
+    window.addEventListener("beforeunload", beforeUnload);
+    return () => { clearInterval(timer); window.removeEventListener("beforeunload", beforeUnload); };
   }, [phase]);
-
-  function startExam() {
-    setRound((r) => r + 1);
-    setCurrentIdx(0);
-    setAnswers({});
-    setSecondsLeft(DURATION_SECONDS);
-    setPhase("exam");
-  }
-
-  function submitExam() {
-    setPhase("result");
-  }
-
-  if (phase === "intro") {
-    return (
-      <div className="washi-paper mx-auto max-w-2xl rounded-2xl p-6 sm:p-8">
-        <div className="flex items-center gap-3">
-          <span className="grid size-12 place-items-center rounded-xl bg-primary-soft text-primary-text">
-            <Exam size={24} weight="duotone" />
-          </span>
-          <div>
-            <h2 className="font-display text-xl font-bold">Đề thi thử JLPT N5 (Mini)</h2>
-            <p className="text-xs text-muted">Mô phỏng 3 phần thi chuẩn · Chấm điểm ngay</p>
-          </div>
-        </div>
-
-        <div className="mt-6 grid grid-cols-3 gap-3 text-center">
-          <div className="rounded-xl border border-border bg-background p-3.5">
-            <p className="font-display text-2xl font-bold text-foreground tabular-nums">18</p>
-            <p className="mt-0.5 text-xs text-muted">Câu hỏi</p>
-          </div>
-          <div className="rounded-xl border border-border bg-background p-3.5">
-            <p className="font-display text-2xl font-bold text-foreground tabular-nums">15:00</p>
-            <p className="mt-0.5 text-xs text-muted">Phút làm bài</p>
-          </div>
-          <div className="rounded-xl border border-border bg-background p-3.5">
-            <p className="font-display text-2xl font-bold text-mint tabular-nums">60%</p>
-            <p className="mt-0.5 text-xs text-muted">Mức đạt</p>
-          </div>
-        </div>
-
-        <ul className="mt-5 space-y-2 text-sm text-muted">
-          <li>• Phần 1: Từ vựng &amp; Kanji (8 câu)</li>
-          <li>• Phần 2: Ngữ pháp &amp; chia thể (6 câu)</li>
-          <li>• Phần 3: Đọc hiểu đoạn văn ngắn (4 câu)</li>
-        </ul>
-
-        <Button size="lg" className="mt-7 w-full" onClick={startExam}>
-          <Play size={17} weight="fill" />
-          Bắt đầu làm bài
-        </Button>
-      </div>
-    );
-  }
-
-  if (phase === "result") {
-    const total = questions.length;
-    const correctCount = questions.filter((q, i) => answers[i] === q.answerIndex).length;
-    const percent = Math.round((correctCount / total) * 100);
-    const passed = percent >= 60;
-
-    const sectionStats = (["vocab_kanji", "grammar", "reading"] as SectionKey[]).map((sec) => {
-      const items = questions.map((q, i) => ({ q, i })).filter((x) => x.q.section === sec);
-      const ok = items.filter((x) => answers[x.i] === x.q.answerIndex).length;
-      return {
-        key: sec,
-        label: SECTION_META[sec].label,
-        ok,
-        total: items.length,
-      };
+  function openAttempt(id: string) {
+    setError("");
+    startTransition(async () => {
+      try { const saved = await getMockExamAttempt(id); if (!saved.attempt) { setError(saved.error ?? "Chưa tải được kết quả."); return; } setResult(saved.attempt); setPhase("result"); setView("practice"); }
+      catch { setError("Chưa tải được kết quả. Thử lại nhé."); }
     });
-
-    return (
-      <div className="mx-auto max-w-3xl space-y-6">
-        <div className="washi-paper rounded-2xl p-6 text-center sm:p-8">
-          <span
-            className={`mx-auto inline-grid size-14 place-items-center rounded-2xl ${
-              passed ? "bg-mint-soft text-mint" : "bg-butter-soft text-butter"
-            }`}
-          >
-            <Trophy size={28} weight="duotone" />
-          </span>
-          <h2 className="mt-4 font-display text-2xl font-bold sm:text-3xl">
-            {passed ? "Đạt mức JLPT N5!" : "Chưa đạt — luyện thêm nhé"}
-          </h2>
-          <p className="mt-1.5 text-base font-semibold text-primary-text tabular-nums">
-            {correctCount}/{total} câu đúng ({percent}%)
-          </p>
-
-          <div className="mt-6 grid gap-4 text-left sm:grid-cols-3">
-            {sectionStats.map((s) => (
-              <div key={s.key} className="rounded-xl border border-border bg-background p-4">
-                <div className="flex items-center justify-between text-xs font-semibold">
-                  <span>{s.label}</span>
-                  <span className="tabular-nums text-muted">
-                    {s.ok}/{s.total}
-                  </span>
-                </div>
-                <AnimatedBar
-                  percent={s.total > 0 ? (s.ok / s.total) * 100 : 0}
-                  className="mt-2.5 h-1.5"
-                />
-              </div>
-            ))}
-          </div>
-
-          <Button size="lg" className="mt-6" onClick={startExam}>
-            <ArrowCounterClockwise size={17} weight="bold" />
-            Làm đề mới
-          </Button>
-        </div>
-
-        {/* Xem lại đáp án */}
-        <div className="space-y-3">
-          <h3 className="text-base font-bold">Chi tiết đáp án</h3>
-          {questions.map((q, i) => {
-            const userPick = answers[i];
-            const isOk = userPick === q.answerIndex;
-            return (
-              <div key={q.id} className="washi-paper rounded-2xl p-5">
-                <div className="flex items-start justify-between gap-3">
-                  <p className="text-xs font-bold text-muted">
-                    Câu {i + 1} · {q.sectionLabel}
-                  </p>
-                  {isOk ? (
-                    <span className="inline-flex items-center gap-1 text-xs font-bold text-mint">
-                      <CheckCircle size={15} weight="fill" /> Đúng
-                    </span>
-                  ) : (
-                    <span className="inline-flex items-center gap-1 text-xs font-bold text-danger-text">
-                      <XCircle size={15} weight="fill" /> Sai
-                    </span>
-                  )}
-                </div>
-                <p className="mt-2 font-jp text-sm font-bold text-foreground">{q.prompt}</p>
-                <p className="mt-1 text-xs text-muted">
-                  Đáp án đúng:{" "}
-                  <strong className="font-jp text-foreground">{q.options[q.answerIndex]}</strong>
-                  {userPick !== undefined && !isOk && (
-                    <span> · Bạn chọn: {q.options[userPick]}</span>
-                  )}
-                </p>
-                <p className="mt-1.5 text-xs text-muted">{q.explanationVi}</p>
-              </div>
-            );
-          })}
-        </div>
-      </div>
-    );
   }
-
-  // phase === "exam"
-  const q = questions[currentIdx];
-  const answeredCount = Object.keys(answers).length;
-  const secMeta = SECTION_META[q.section];
-
-  return (
-    <div className="mx-auto max-w-3xl space-y-5">
-      {/* Thanh trạng thái & đồng hồ */}
-      <div className="washi-paper flex flex-wrap items-center justify-between gap-3 rounded-2xl px-4 py-3">
-        <div className="flex items-center gap-3 text-xs font-semibold">
-          <span className="tabular-nums text-foreground">
-            Đã làm: {answeredCount}/{questions.length}
-          </span>
-          <span
-            className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1 tabular-nums ${
-              secondsLeft < 120
-                ? "bg-danger-soft text-danger-text"
-                : "bg-surface-2 text-foreground"
-            }`}
-          >
-            <Clock size={14} weight="duotone" />
-            {formatClock(secondsLeft)}
-          </span>
-        </div>
-        <Button size="sm" onClick={submitExam}>
-          Nộp bài
-        </Button>
-      </div>
-
-      {/* Bảng chọn câu nhanh */}
-      <div className="flex flex-wrap gap-1.5">
-        {questions.map((_, i) => {
-          const isCurrent = i === currentIdx;
-          const isDone = answers[i] !== undefined;
-          return (
-            <button
-              key={i}
-              type="button"
-              onClick={() => setCurrentIdx(i)}
-              className={`grid size-8 place-items-center rounded-lg text-xs font-bold tabular-nums transition-colors ${
-                isCurrent
-                  ? "bg-primary text-primary-foreground"
-                  : isDone
-                    ? "bg-primary-soft text-primary-text"
-                    : "border border-border bg-surface text-muted hover:text-foreground"
-              }`}
-            >
-              {i + 1}
-            </button>
-          );
-        })}
-      </div>
-
-      <AnimatePresence mode="wait">
-        <motion.div
-          key={q.id}
-          initial={reduce ? false : { opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={reduce ? undefined : { opacity: 0, y: -8 }}
-          transition={{ duration: 0.18 }}
-          className="washi-paper rounded-2xl p-6 sm:p-8"
-        >
-          <div className="flex items-center justify-between">
-            <span className={`rounded-lg px-2.5 py-1 text-xs font-bold ${secMeta.badge}`}>
-              {secMeta.label}
-            </span>
-            <span className="text-xs font-semibold text-muted tabular-nums">
-              Câu {currentIdx + 1}/{questions.length}
-            </span>
-          </div>
-
-          {q.passage && (
-            <div className="mt-4 rounded-xl border border-border bg-background p-4 font-jp text-sm leading-relaxed text-foreground">
-              {q.passage}
-            </div>
-          )}
-
-          <p className="mt-5 font-jp text-lg font-bold text-foreground sm:text-xl">{q.prompt}</p>
-
-          <div className="mt-5 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-            {q.options.map((opt, idx) => {
-              const selected = answers[currentIdx] === idx;
-              return (
-                <button
-                  key={opt}
-                  type="button"
-                  onClick={() => setAnswers((prev) => ({ ...prev, [currentIdx]: idx }))}
-                  className={`rounded-xl border px-4 py-3 text-left text-sm font-semibold transition-all active:scale-[0.98] ${
-                    selected
-                      ? "border-primary bg-primary-soft text-primary-text"
-                      : "border-border bg-background text-foreground hover:border-primary/40 hover:bg-surface"
-                  }`}
-                >
-                  <span className="mr-2 text-xs text-muted">{idx + 1}.</span>
-                  <span className="font-jp">{opt}</span>
-                </button>
-              );
-            })}
-          </div>
-
-          <div className="mt-6 flex items-center justify-between border-t border-border/60 pt-4">
-            <Button
-              variant="outline"
-              size="sm"
-              disabled={currentIdx === 0}
-              onClick={() => setCurrentIdx((i) => Math.max(0, i - 1))}
-            >
-              Câu trước
-            </Button>
-            {currentIdx < questions.length - 1 ? (
-              <Button size="sm" onClick={() => setCurrentIdx((i) => i + 1)}>
-                Câu tiếp theo
-              </Button>
-            ) : (
-              <Button size="sm" onClick={submitExam}>
-                Nộp bài thi
-              </Button>
-            )}
-          </div>
-        </motion.div>
-      </AnimatePresence>
-    </div>
-  );
+  function loadOlder() {
+    const last = history[history.length - 1];
+    if (!last) return;
+    setError("");
+    startTransition(async () => {
+      try {
+        const saved = await getOlderMockExams({ userId, id: last.id, completedAt: last.completed_at });
+        if (saved.error || !saved.attempts) { setError(saved.error ?? "Chưa tải được lịch sử."); return; }
+        setOlder((current) => ({ rows: [...(current?.rows ?? []), ...saved.attempts!], hasMore: Boolean(saved.hasMore) }));
+      } catch { setError("Chưa tải được lịch sử. Thử lại nhé."); }
+    });
+  }
+  const q = questions[index];
+  const resultIndex = result ? history.findIndex((h) => h.id === result.id) : -1;
+  const previous = resultIndex >= 0 ? history[resultIndex + 1] : undefined;
+  return <div className="mx-auto max-w-4xl">
+    {phase !== "exam" && <div className="mb-6 flex flex-wrap items-center justify-between gap-3"><AnimatedSegmentedControl layoutId="mock-exam-view" value={view} onChange={(next) => { setView(next); if (next === "practice") setPhase("intro"); }} options={[{ value: "practice", label: "Làm đề", icon: <Exam size={17} /> }, { value: "history", label: "Lịch sử thi", count: history.length, icon: <ChartLineUp size={17} /> }]} />{phase === "result" && <Button onClick={start}>Làm đề mới</Button>}</div>}
+    {error && <p role="alert" className="mb-4 rounded-xl bg-danger-soft p-4 text-sm text-danger-text">{error}</p>}
+    {view === "history" ? <section id="lich-su-thi"><h2 className="mb-3 text-lg font-bold">Lịch sử & tiến bộ của bạn</h2><p className="mb-5 text-sm text-muted">Bấm một lượt để xem điểm yếu, bài nên ôn và đáp án chi tiết. Xem thêm để tải các lượt thi cũ hơn.</p>{historyError && <p role="alert" className="mb-4 text-sm text-danger-text">Chưa tải được lịch sử. Tải lại trang để thử lại nhé.</p>}{!history.length && !historyError ? <div className="washi-paper rounded-2xl p-6"><p className="text-sm text-muted">Chưa có lượt thi nào. Làm đề đầu tiên để có mốc so sánh.</p><Button onClick={start} className="mt-4">Làm đề đầu tiên</Button></div> : <div className="space-y-3">{history.map((attempt, i) => { const prior = history[i + 1]; return <button key={attempt.id} data-attempt-id={attempt.id} type="button" disabled={pending} onClick={() => openAttempt(attempt.id)} className="washi-paper flex w-full flex-wrap items-center justify-between gap-3 rounded-2xl p-5 text-left transition-colors hover:border-primary/40 disabled:opacity-60"><span><span className="block text-sm font-semibold">{dateLabel(attempt.completed_at)}</span><span className="mt-1 block text-xs text-muted">{attempt.correct_count}/{attempt.total_count} câu đúng{prior ? ` · ${attempt.correct_count - prior.correct_count >= 0 ? "+" : ""}${attempt.correct_count - prior.correct_count} câu so với lần trước` : " · Lượt thi đầu tiên"}</span></span><span className="flex items-center gap-3"><strong className="font-display text-2xl text-primary-text">{percent(attempt)}%</strong><ArrowRight size={18} /></span></button>; })}{(older ? older.hasMore : initialHasMore) && <Button variant="outline" disabled={pending} onClick={loadOlder} className="w-full">{pending ? "Đang tải…" : "Xem thêm lịch sử"}</Button>}</div>}</section>
+    : phase === "intro" ? <div className="washi-paper rounded-2xl p-6 sm:p-8"><h2 className="font-display text-xl font-bold">Thử sức N5, biết phần cần ôn</h2><p className="mt-2 text-sm leading-relaxed text-muted">18 câu trong 15 phút: 8 từ vựng & Kanji, 6 ngữ pháp và 4 đọc hiểu. Kết quả được lưu theo tài khoản để bạn so sánh từng lần.</p><div className="mt-5 flex flex-wrap gap-3 text-sm"><span className="rounded-xl bg-surface-2 px-4 py-3">18 câu hỏi</span><span className="rounded-xl bg-surface-2 px-4 py-3">15 phút</span><span className="rounded-xl bg-mint-soft px-4 py-3 text-mint">Có giải thích đáp án</span></div><Button onClick={start} className="mt-6">Bắt đầu làm bài<ArrowRight size={17} /></Button>{history[0] && <div className="mt-6 border-t border-border pt-5"><p className="text-sm text-muted">Lần gần nhất: <strong className="text-foreground">{history[0].correct_count}/18 câu · {percent(history[0])}%</strong></p><button type="button" onClick={() => setView("history")} className="mt-2 inline-flex min-h-11 items-center text-sm font-semibold text-primary-text">Xem lịch sử & phần cần cải thiện →</button></div>}</div>
+    : phase === "result" && result ? <ExamReport attempt={result} previous={previous} />
+    : q ? <div className="space-y-4"><div className="washi-paper flex flex-wrap items-center justify-between gap-3 rounded-2xl p-4"><p className="text-sm font-semibold">Đã trả lời {answered}/18 câu</p><p className={`inline-flex items-center gap-2 text-sm font-bold tabular-nums ${seconds < 120 ? "text-danger-text" : "text-foreground"}`}><Clock size={18} />{String(Math.floor(seconds / 60)).padStart(2, "0")}:{String(seconds % 60).padStart(2, "0")}</p><Button disabled={pending} onClick={() => answered < 18 && seconds > 0 ? setConfirmSubmit(true) : finish()}>{pending ? "Đang lưu kết quả…" : "Nộp bài"}</Button></div>
+      {confirmSubmit && <div role="alert" className="rounded-xl border border-butter/30 bg-butter-soft p-4"><p className="text-sm">Còn {18 - answered} câu chưa trả lời. Bạn muốn nộp luôn chứ?</p><div className="mt-3 flex gap-3"><Button disabled={pending} onClick={finish}>Nộp ngay</Button><Button variant="ghost" onClick={() => setConfirmSubmit(false)}>Làm tiếp</Button></div></div>}
+      <nav aria-label="Chọn câu hỏi" className="flex flex-wrap gap-2">{questions.map((_, i) => <button type="button" key={i} disabled={pending} aria-label={`Câu ${i + 1}`} aria-current={index === i ? "step" : undefined} onClick={() => setIndex(i)} className={`grid size-11 place-items-center rounded-xl border text-sm font-semibold ${index === i ? "border-primary bg-primary text-primary-foreground" : answers[i] !== undefined ? "border-mint/30 bg-mint-soft text-mint" : "border-border bg-surface"}`}>{i + 1}</button>)}</nav>
+      <article data-question-id={q.id} className="washi-paper rounded-2xl p-5 sm:p-7"><p className="text-xs font-semibold text-primary-text">Câu {index + 1} · {q.sectionLabel}</p>{q.passage && <p className="mt-4 whitespace-pre-wrap rounded-xl bg-surface-2 p-4 font-jp text-sm leading-loose">{q.passage}</p>}<h2 className="mt-4 font-jp text-lg font-bold">{q.prompt}</h2><div role="group" aria-label="Đáp án" className="mt-5 grid gap-3 sm:grid-cols-2">{q.options.map((option, i) => <button key={i} type="button" disabled={pending} aria-pressed={answers[index] === i} onClick={() => setAnswers((current) => ({ ...current, [index]: i }))} className={`min-h-14 rounded-xl border p-4 text-left font-jp text-sm ${answers[index] === i ? "border-primary bg-primary-soft text-primary-text" : "border-border bg-surface"}`}>{option}</button>)}</div></article>
+      <div className="flex items-center justify-between gap-3"><Button variant="outline" disabled={pending || index === 0} onClick={() => setIndex(index - 1)}>Câu trước</Button>{index < 17 ? <Button disabled={pending} onClick={() => setIndex(index + 1)}>Câu tiếp theo</Button> : <Button disabled={pending} onClick={() => answered < 18 ? setConfirmSubmit(true) : finish()}>Nộp bài</Button>}</div>
+    </div> : null}
+  </div>;
 }

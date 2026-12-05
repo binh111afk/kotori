@@ -1,0 +1,2932 @@
+[
+  {
+    "id": "mv-u1-01",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Từ \"はい\" có nghĩa là gì?",
+    "options": [
+      "Vâng, dạ (đáp ứng khi được gọi/nhắc)",
+      "Không, không phải vậy",
+      "Chào buổi sáng (thân mật, với bạn bè)",
+      "Chào buổi sáng (lịch sự)"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "はい (hai) = Vâng, dạ (đáp ứng khi được gọi/nhắc)."
+  },
+  {
+    "id": "mv-u1-02",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Từ \"いいえ\" có nghĩa là gì?",
+    "options": [
+      "Không, không phải vậy",
+      "Vâng, dạ (đáp ứng khi được gọi/nhắc)",
+      "Chào buổi sáng (thân mật, với bạn bè)",
+      "Chào buổi sáng (lịch sự)"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "いいえ (iie) = Không, không phải vậy."
+  },
+  {
+    "id": "mv-u1-03",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Từ \"おはよう\" có nghĩa là gì?",
+    "options": [
+      "Chào buổi sáng (thân mật, với bạn bè)",
+      "Vâng, dạ (đáp ứng khi được gọi/nhắc)",
+      "Không, không phải vậy",
+      "Chào buổi sáng (lịch sự)"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "おはよう (ohayō) = Chào buổi sáng (thân mật, với bạn bè)."
+  },
+  {
+    "id": "mv-u1-04",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Từ \"おはようございます\" có nghĩa là gì?",
+    "options": [
+      "Chào buổi sáng (lịch sự)",
+      "Vâng, dạ (đáp ứng khi được gọi/nhắc)",
+      "Không, không phải vậy",
+      "Chào buổi sáng (thân mật, với bạn bè)"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "おはようございます (ohayō gozaimasu) = Chào buổi sáng (lịch sự)."
+  },
+  {
+    "id": "mv-u1-05",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Từ \"こんにちは\" có nghĩa là gì?",
+    "options": [
+      "Chào (dùng ban ngày)",
+      "Vâng, dạ (đáp ứng khi được gọi/nhắc)",
+      "Không, không phải vậy",
+      "Chào buổi sáng (thân mật, với bạn bè)"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "こんにちは (konnichiwa) = Chào (dùng ban ngày)."
+  },
+  {
+    "id": "mv-u1-06",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Từ \"こんばんは\" có nghĩa là gì?",
+    "options": [
+      "Chào buổi tối",
+      "Vâng, dạ (đáp ứng khi được gọi/nhắc)",
+      "Không, không phải vậy",
+      "Chào buổi sáng (thân mật, với bạn bè)"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "こんばんは (konbanwa) = Chào buổi tối."
+  },
+  {
+    "id": "mv-u1-07",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Từ \"おやすみなさい\" có nghĩa là gì?",
+    "options": [
+      "Chúc ngủ ngon",
+      "Vâng, dạ (đáp ứng khi được gọi/nhắc)",
+      "Không, không phải vậy",
+      "Chào buổi sáng (thân mật, với bạn bè)"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "おやすみなさい (oyasuminasai) = Chúc ngủ ngon."
+  },
+  {
+    "id": "mv-u1-08",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Từ \"さようなら\" có nghĩa là gì?",
+    "options": [
+      "Tạm biệt (không gặp trong thời gian dài)",
+      "Vâng, dạ (đáp ứng khi được gọi/nhắc)",
+      "Không, không phải vậy",
+      "Chào buổi sáng (thân mật, với bạn bè)"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "さようなら (sayōnara) = Tạm biệt (không gặp trong thời gian dài)."
+  },
+  {
+    "id": "mv-u1-09",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Từ \"ありがとう\" có nghĩa là gì?",
+    "options": [
+      "Cảm ơn (thân mật)",
+      "Vâng, dạ (đáp ứng khi được gọi/nhắc)",
+      "Không, không phải vậy",
+      "Chào buổi sáng (thân mật, với bạn bè)"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "ありがとう (arigatō) = Cảm ơn (thân mật)."
+  },
+  {
+    "id": "mv-u1-10",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Từ \"ありがとうございます\" có nghĩa là gì?",
+    "options": [
+      "Cảm ơn (lịch sự)",
+      "Vâng, dạ (đáp ứng khi được gọi/nhắc)",
+      "Không, không phải vậy",
+      "Chào buổi sáng (thân mật, với bạn bè)"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "ありがとうございます (arigatō gozaimasu) = Cảm ơn (lịch sự)."
+  },
+  {
+    "id": "mv-u1-11",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Từ \"すみません\" có nghĩa là gì?",
+    "options": [
+      "Xin lỗi; cho tôi hỏi (gọi nhân viên, hỏi đường)",
+      "Vâng, dạ (đáp ứng khi được gọi/nhắc)",
+      "Không, không phải vậy",
+      "Chào buổi sáng (thân mật, với bạn bè)"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "すみません (sumimasen) = Xin lỗi; cho tôi hỏi (gọi nhân viên, hỏi đường)."
+  },
+  {
+    "id": "mv-u1-12",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Từ \"ごめんなさい\" có nghĩa là gì?",
+    "options": [
+      "Xin lỗi (thân mật, khi làm điều sai)",
+      "Vâng, dạ (đáp ứng khi được gọi/nhắc)",
+      "Không, không phải vậy",
+      "Chào buổi sáng (thân mật, với bạn bè)"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "ごめんなさい (gomennasai) = Xin lỗi (thân mật, khi làm điều sai)."
+  },
+  {
+    "id": "mv-u1-13",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Từ \"はじめまして\" có nghĩa là gì?",
+    "options": [
+      "Rất vui được gặp anh/chị lần đầu",
+      "Vâng, dạ (đáp ứng khi được gọi/nhắc)",
+      "Không, không phải vậy",
+      "Chào buổi sáng (thân mật, với bạn bè)"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "はじめまして (hajimemashite) = Rất vui được gặp anh/chị lần đầu."
+  },
+  {
+    "id": "mv-u1-14",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Từ \"よろしくお願いします（よろしくおねがいします）\" có nghĩa là gì?",
+    "options": [
+      "Rất mong được anh/chị giúp đỡ (lời chào khi làm quen)",
+      "Vâng, dạ (đáp ứng khi được gọi/nhắc)",
+      "Không, không phải vậy",
+      "Chào buổi sáng (thân mật, với bạn bè)"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "よろしくおねがいします (yoroshiku onegaishimasu) = Rất mong được anh/chị giúp đỡ (lời chào khi làm quen)."
+  },
+  {
+    "id": "mv-u1-15",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Từ \"私（わたし）\" có nghĩa là gì?",
+    "options": [
+      "Tôi (cách nói lịch sự, nam và nữ đều dùng)",
+      "Vâng, dạ (đáp ứng khi được gọi/nhắc)",
+      "Không, không phải vậy",
+      "Chào buổi sáng (thân mật, với bạn bè)"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "わたし (watashi) = Tôi (cách nói lịch sự, nam và nữ đều dùng)."
+  },
+  {
+    "id": "mv-u1-16",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Từ \"あなた\" có nghĩa là gì?",
+    "options": [
+      "Bạn, anh/chị (chỉ người đang nghe)",
+      "Vâng, dạ (đáp ứng khi được gọi/nhắc)",
+      "Không, không phải vậy",
+      "Chào buổi sáng (thân mật, với bạn bè)"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "あなた (anata) = Bạn, anh/chị (chỉ người đang nghe)."
+  },
+  {
+    "id": "mv-u1-17",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Từ \"彼（かれ）\" có nghĩa là gì?",
+    "options": [
+      "Anh ấy, bạn trai",
+      "Vâng, dạ (đáp ứng khi được gọi/nhắc)",
+      "Không, không phải vậy",
+      "Chào buổi sáng (thân mật, với bạn bè)"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "かれ (kare) = Anh ấy, bạn trai."
+  },
+  {
+    "id": "mv-u1-18",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Từ \"彼女（かのじょ）\" có nghĩa là gì?",
+    "options": [
+      "Cô ấy, bạn gái",
+      "Vâng, dạ (đáp ứng khi được gọi/nhắc)",
+      "Không, không phải vậy",
+      "Chào buổi sáng (thân mật, với bạn bè)"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "かのじょ (kanojo) = Cô ấy, bạn gái."
+  },
+  {
+    "id": "mv-u1-19",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Từ \"先生（せんせい）\" có nghĩa là gì?",
+    "options": [
+      "Thầy giáo, cô giáo",
+      "Vâng, dạ (đáp ứng khi được gọi/nhắc)",
+      "Không, không phải vậy",
+      "Chào buổi sáng (thân mật, với bạn bè)"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "せんせい (sensei) = Thầy giáo, cô giáo."
+  },
+  {
+    "id": "mv-u1-20",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Từ \"学生（がくせい）\" có nghĩa là gì?",
+    "options": [
+      "Học sinh, sinh viên",
+      "Vâng, dạ (đáp ứng khi được gọi/nhắc)",
+      "Không, không phải vậy",
+      "Chào buổi sáng (thân mật, với bạn bè)"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "がくせい (gakusei) = Học sinh, sinh viên."
+  },
+  {
+    "id": "mv-u1-21",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Từ \"友達（ともだち）\" có nghĩa là gì?",
+    "options": [
+      "Bạn bè",
+      "Vâng, dạ (đáp ứng khi được gọi/nhắc)",
+      "Không, không phải vậy",
+      "Chào buổi sáng (thân mật, với bạn bè)"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "ともだち (tomodachi) = Bạn bè."
+  },
+  {
+    "id": "mv-u1-22",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Từ \"人（ひと）\" có nghĩa là gì?",
+    "options": [
+      "Người",
+      "Vâng, dạ (đáp ứng khi được gọi/nhắc)",
+      "Không, không phải vậy",
+      "Chào buổi sáng (thân mật, với bạn bè)"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "ひと (hito) = Người."
+  },
+  {
+    "id": "mv-u1-23",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Từ \"名前（なまえ）\" có nghĩa là gì?",
+    "options": [
+      "Tên",
+      "Vâng, dạ (đáp ứng khi được gọi/nhắc)",
+      "Không, không phải vậy",
+      "Chào buổi sáng (thân mật, với bạn bè)"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "なまえ (namae) = Tên."
+  },
+  {
+    "id": "mv-u1-24",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Từ \"日本（にほん）\" có nghĩa là gì?",
+    "options": [
+      "Nước Nhật Bản",
+      "Vâng, dạ (đáp ứng khi được gọi/nhắc)",
+      "Không, không phải vậy",
+      "Chào buổi sáng (thân mật, với bạn bè)"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "にほん (Nihon) = Nước Nhật Bản."
+  },
+  {
+    "id": "mv-u1-25",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Từ \"ベトナム\" có nghĩa là gì?",
+    "options": [
+      "Nước Việt Nam",
+      "Vâng, dạ (đáp ứng khi được gọi/nhắc)",
+      "Không, không phải vậy",
+      "Chào buổi sáng (thân mật, với bạn bè)"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "ベトナム (Betonamu) = Nước Việt Nam."
+  },
+  {
+    "id": "mv-u1-26",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Từ \"日本語（にほんご）\" có nghĩa là gì?",
+    "options": [
+      "Tiếng Nhật",
+      "Vâng, dạ (đáp ứng khi được gọi/nhắc)",
+      "Không, không phải vậy",
+      "Chào buổi sáng (thân mật, với bạn bè)"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "にほんご (nihongo) = Tiếng Nhật."
+  },
+  {
+    "id": "mv-u1-27",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Từ \"ベトナム語（ベトナムご）\" có nghĩa là gì?",
+    "options": [
+      "Tiếng Việt",
+      "Vâng, dạ (đáp ứng khi được gọi/nhắc)",
+      "Không, không phải vậy",
+      "Chào buổi sáng (thân mật, với bạn bè)"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "ベトナムご (betonamugo) = Tiếng Việt."
+  },
+  {
+    "id": "mv-u1-28",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Từ \"会社（かいしゃ）\" có nghĩa là gì?",
+    "options": [
+      "Công ty",
+      "Vâng, dạ (đáp ứng khi được gọi/nhắc)",
+      "Không, không phải vậy",
+      "Chào buổi sáng (thân mật, với bạn bè)"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "かいしゃ (kaisha) = Công ty."
+  },
+  {
+    "id": "mv-u1-29",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Từ \"学校（がっこう）\" có nghĩa là gì?",
+    "options": [
+      "Trường học",
+      "Vâng, dạ (đáp ứng khi được gọi/nhắc)",
+      "Không, không phải vậy",
+      "Chào buổi sáng (thân mật, với bạn bè)"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "がっこう (gakkō) = Trường học."
+  },
+  {
+    "id": "mv-u2-01",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Từ \"これ\" có nghĩa là gì?",
+    "options": [
+      "Cái này (vật gần người nói)",
+      "Vâng, dạ (đáp ứng khi được gọi/nhắc)",
+      "Không, không phải vậy",
+      "Chào buổi sáng (thân mật, với bạn bè)"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "これ (kore) = Cái này (vật gần người nói)."
+  },
+  {
+    "id": "mv-u2-02",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Từ \"それ\" có nghĩa là gì?",
+    "options": [
+      "Cái đó (vật gần người nghe)",
+      "Vâng, dạ (đáp ứng khi được gọi/nhắc)",
+      "Không, không phải vậy",
+      "Chào buổi sáng (thân mật, với bạn bè)"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "それ (sore) = Cái đó (vật gần người nghe)."
+  },
+  {
+    "id": "mv-u2-03",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Từ \"あれ\" có nghĩa là gì?",
+    "options": [
+      "Cái kia (vật xa cả hai người)",
+      "Vâng, dạ (đáp ứng khi được gọi/nhắc)",
+      "Không, không phải vậy",
+      "Chào buổi sáng (thân mật, với bạn bè)"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "あれ (are) = Cái kia (vật xa cả hai người)."
+  },
+  {
+    "id": "mv-u2-04",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Từ \"どれ\" có nghĩa là gì?",
+    "options": [
+      "Cái nào",
+      "Vâng, dạ (đáp ứng khi được gọi/nhắc)",
+      "Không, không phải vậy",
+      "Chào buổi sáng (thân mật, với bạn bè)"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "どれ (dore) = Cái nào."
+  },
+  {
+    "id": "mv-u2-05",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Từ \"この\" có nghĩa là gì?",
+    "options": [
+      "Này (đứng trước danh từ: この本 = cuốn sách này)",
+      "Vâng, dạ (đáp ứng khi được gọi/nhắc)",
+      "Không, không phải vậy",
+      "Chào buổi sáng (thân mật, với bạn bè)"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "この (kono) = Này (đứng trước danh từ: この本 = cuốn sách này)."
+  },
+  {
+    "id": "mv-u2-06",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Từ \"その\" có nghĩa là gì?",
+    "options": [
+      "Đó (đứng trước danh từ: その人 = người đó)",
+      "Vâng, dạ (đáp ứng khi được gọi/nhắc)",
+      "Không, không phải vậy",
+      "Chào buổi sáng (thân mật, với bạn bè)"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "その (sono) = Đó (đứng trước danh từ: その人 = người đó)."
+  },
+  {
+    "id": "mv-u2-07",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Từ \"あの\" có nghĩa là gì?",
+    "options": [
+      "Kia (đứng trước danh từ: あの人 = người kia)",
+      "Vâng, dạ (đáp ứng khi được gọi/nhắc)",
+      "Không, không phải vậy",
+      "Chào buổi sáng (thân mật, với bạn bè)"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "あの (ano) = Kia (đứng trước danh từ: あの人 = người kia)."
+  },
+  {
+    "id": "mv-u2-08",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Từ \"どの\" có nghĩa là gì?",
+    "options": [
+      "Nào (đứng trước danh từ: どの本 = cuốn nào)",
+      "Vâng, dạ (đáp ứng khi được gọi/nhắc)",
+      "Không, không phải vậy",
+      "Chào buổi sáng (thân mật, với bạn bè)"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "どの (dono) = Nào (đứng trước danh từ: どの本 = cuốn nào)."
+  },
+  {
+    "id": "mv-u2-09",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Từ \"ここ\" có nghĩa là gì?",
+    "options": [
+      "Ở đây, nơi này",
+      "Vâng, dạ (đáp ứng khi được gọi/nhắc)",
+      "Không, không phải vậy",
+      "Chào buổi sáng (thân mật, với bạn bè)"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "ここ (koko) = Ở đây, nơi này."
+  },
+  {
+    "id": "mv-u2-10",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Từ \"そこ\" có nghĩa là gì?",
+    "options": [
+      "Ở đó, nơi đó",
+      "Vâng, dạ (đáp ứng khi được gọi/nhắc)",
+      "Không, không phải vậy",
+      "Chào buổi sáng (thân mật, với bạn bè)"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "そこ (soko) = Ở đó, nơi đó."
+  },
+  {
+    "id": "mv-u2-11",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Từ \"あそこ\" có nghĩa là gì?",
+    "options": [
+      "Ở kia, nơi kia",
+      "Vâng, dạ (đáp ứng khi được gọi/nhắc)",
+      "Không, không phải vậy",
+      "Chào buổi sáng (thân mật, với bạn bè)"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "あそこ (asoko) = Ở kia, nơi kia."
+  },
+  {
+    "id": "mv-u2-12",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Từ \"どこ\" có nghĩa là gì?",
+    "options": [
+      "Ở đâu",
+      "Vâng, dạ (đáp ứng khi được gọi/nhắc)",
+      "Không, không phải vậy",
+      "Chào buổi sáng (thân mật, với bạn bè)"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "どこ (doko) = Ở đâu."
+  },
+  {
+    "id": "mv-u2-13",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Từ \"だれ\" có nghĩa là gì?",
+    "options": [
+      "Ai",
+      "Vâng, dạ (đáp ứng khi được gọi/nhắc)",
+      "Không, không phải vậy",
+      "Chào buổi sáng (thân mật, với bạn bè)"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "だれ (dare) = Ai."
+  },
+  {
+    "id": "mv-u2-14",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Từ \"何（なに）\" có nghĩa là gì?",
+    "options": [
+      "Cái gì",
+      "Vâng, dạ (đáp ứng khi được gọi/nhắc)",
+      "Không, không phải vậy",
+      "Chào buổi sáng (thân mật, với bạn bè)"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "なに (nani) = Cái gì."
+  },
+  {
+    "id": "mv-u2-15",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Từ \"本（ほん）\" có nghĩa là gì?",
+    "options": [
+      "Sách",
+      "Vâng, dạ (đáp ứng khi được gọi/nhắc)",
+      "Không, không phải vậy",
+      "Chào buổi sáng (thân mật, với bạn bè)"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "ほん (hon) = Sách."
+  },
+  {
+    "id": "mv-u2-16",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Từ \"雑誌（ざっし）\" có nghĩa là gì?",
+    "options": [
+      "Tạp chí",
+      "Vâng, dạ (đáp ứng khi được gọi/nhắc)",
+      "Không, không phải vậy",
+      "Chào buổi sáng (thân mật, với bạn bè)"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "ざっし (zasshi) = Tạp chí."
+  },
+  {
+    "id": "mv-u2-17",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Từ \"新聞（しんぶん）\" có nghĩa là gì?",
+    "options": [
+      "Báo",
+      "Vâng, dạ (đáp ứng khi được gọi/nhắc)",
+      "Không, không phải vậy",
+      "Chào buổi sáng (thân mật, với bạn bè)"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "しんぶん (shinbun) = Báo."
+  },
+  {
+    "id": "mv-u2-18",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Từ \"辞書（じしょ）\" có nghĩa là gì?",
+    "options": [
+      "Từ điển",
+      "Vâng, dạ (đáp ứng khi được gọi/nhắc)",
+      "Không, không phải vậy",
+      "Chào buổi sáng (thân mật, với bạn bè)"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "じしょ (jisho) = Từ điển."
+  },
+  {
+    "id": "mv-u2-19",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Từ \"電話（でんわ）\" có nghĩa là gì?",
+    "options": [
+      "Điện thoại; cuộc gọi",
+      "Vâng, dạ (đáp ứng khi được gọi/nhắc)",
+      "Không, không phải vậy",
+      "Chào buổi sáng (thân mật, với bạn bè)"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "でんわ (denwa) = Điện thoại; cuộc gọi."
+  },
+  {
+    "id": "mv-u2-20",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Từ \"ペン\" có nghĩa là gì?",
+    "options": [
+      "Bút mực",
+      "Vâng, dạ (đáp ứng khi được gọi/nhắc)",
+      "Không, không phải vậy",
+      "Chào buổi sáng (thân mật, với bạn bè)"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "ペン (pen) = Bút mực."
+  },
+  {
+    "id": "mv-u2-21",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Từ \"鉛筆（えんぴつ）\" có nghĩa là gì?",
+    "options": [
+      "Bút chì",
+      "Vâng, dạ (đáp ứng khi được gọi/nhắc)",
+      "Không, không phải vậy",
+      "Chào buổi sáng (thân mật, với bạn bè)"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "えんぴつ (enpitsu) = Bút chì."
+  },
+  {
+    "id": "mv-u2-22",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Từ \"かばん\" có nghĩa là gì?",
+    "options": [
+      "Cặp sách, túi xách",
+      "Vâng, dạ (đáp ứng khi được gọi/nhắc)",
+      "Không, không phải vậy",
+      "Chào buổi sáng (thân mật, với bạn bè)"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "かばん (kaban) = Cặp sách, túi xách."
+  },
+  {
+    "id": "mv-u2-23",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Từ \"財布（さいふ）\" có nghĩa là gì?",
+    "options": [
+      "Ví tiền",
+      "Vâng, dạ (đáp ứng khi được gọi/nhắc)",
+      "Không, không phải vậy",
+      "Chào buổi sáng (thân mật, với bạn bè)"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "さいふ (saifu) = Ví tiền."
+  },
+  {
+    "id": "mv-u2-24",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Từ \"時計（とけい）\" có nghĩa là gì?",
+    "options": [
+      "Đồng hồ",
+      "Vâng, dạ (đáp ứng khi được gọi/nhắc)",
+      "Không, không phải vậy",
+      "Chào buổi sáng (thân mật, với bạn bè)"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "とけい (tokei) = Đồng hồ."
+  },
+  {
+    "id": "mv-u2-25",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Từ \"机（つくえ）\" có nghĩa là gì?",
+    "options": [
+      "Cái bàn (bàn làm việc, bàn học)",
+      "Vâng, dạ (đáp ứng khi được gọi/nhắc)",
+      "Không, không phải vậy",
+      "Chào buổi sáng (thân mật, với bạn bè)"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "つくえ (tsukue) = Cái bàn (bàn làm việc, bàn học)."
+  },
+  {
+    "id": "mv-u2-26",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Từ \"いす\" có nghĩa là gì?",
+    "options": [
+      "Cái ghế",
+      "Vâng, dạ (đáp ứng khi được gọi/nhắc)",
+      "Không, không phải vậy",
+      "Chào buổi sáng (thân mật, với bạn bè)"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "いす (isu) = Cái ghế."
+  },
+  {
+    "id": "mv-u2-27",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Từ \"窓（まど）\" có nghĩa là gì?",
+    "options": [
+      "Cửa sổ",
+      "Vâng, dạ (đáp ứng khi được gọi/nhắc)",
+      "Không, không phải vậy",
+      "Chào buổi sáng (thân mật, với bạn bè)"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "まど (mado) = Cửa sổ."
+  },
+  {
+    "id": "mv-u2-28",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Từ \"ドア\" có nghĩa là gì?",
+    "options": [
+      "Cửa ra vào",
+      "Vâng, dạ (đáp ứng khi được gọi/nhắc)",
+      "Không, không phải vậy",
+      "Chào buổi sáng (thân mật, với bạn bè)"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "ドア (doa) = Cửa ra vào."
+  },
+  {
+    "id": "mk-k5-001",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Chữ Kanji 「日」 mang nghĩa nào sau đây?",
+    "options": [
+      "ngày, mặt trời",
+      "một",
+      "hai",
+      "ba"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "日 (ニチ · ジツ) = ngày, mặt trời."
+  },
+  {
+    "id": "mk-k5-002",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Chữ Kanji 「一」 mang nghĩa nào sau đây?",
+    "options": [
+      "một",
+      "ngày, mặt trời",
+      "hai",
+      "ba"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "一 (イチ · ひと) = một."
+  },
+  {
+    "id": "mk-k5-003",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Chữ Kanji 「二」 mang nghĩa nào sau đây?",
+    "options": [
+      "hai",
+      "ngày, mặt trời",
+      "một",
+      "ba"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "二 (ニ · ふた) = hai."
+  },
+  {
+    "id": "mk-k5-004",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Chữ Kanji 「三」 mang nghĩa nào sau đây?",
+    "options": [
+      "ba",
+      "ngày, mặt trời",
+      "một",
+      "hai"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "三 (サン · み) = ba."
+  },
+  {
+    "id": "mk-k5-005",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Chữ Kanji 「四」 mang nghĩa nào sau đây?",
+    "options": [
+      "bốn",
+      "ngày, mặt trời",
+      "một",
+      "hai"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "四 (シ · よん) = bốn."
+  },
+  {
+    "id": "mk-k5-006",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Chữ Kanji 「五」 mang nghĩa nào sau đây?",
+    "options": [
+      "năm",
+      "ngày, mặt trời",
+      "một",
+      "hai"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "五 (ゴ · いつ) = năm."
+  },
+  {
+    "id": "mk-k5-007",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Chữ Kanji 「六」 mang nghĩa nào sau đây?",
+    "options": [
+      "sáu",
+      "ngày, mặt trời",
+      "một",
+      "hai"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "六 (ロク · む) = sáu."
+  },
+  {
+    "id": "mk-k5-008",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Chữ Kanji 「七」 mang nghĩa nào sau đây?",
+    "options": [
+      "bảy",
+      "ngày, mặt trời",
+      "một",
+      "hai"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "七 (シチ · なな) = bảy."
+  },
+  {
+    "id": "mk-k5-009",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Chữ Kanji 「八」 mang nghĩa nào sau đây?",
+    "options": [
+      "tám",
+      "ngày, mặt trời",
+      "một",
+      "hai"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "八 (ハチ · や) = tám."
+  },
+  {
+    "id": "mk-k5-010",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Chữ Kanji 「九」 mang nghĩa nào sau đây?",
+    "options": [
+      "chín",
+      "ngày, mặt trời",
+      "một",
+      "hai"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "九 (キュウ · ク) = chín."
+  },
+  {
+    "id": "mk-k5-011",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Chữ Kanji 「十」 mang nghĩa nào sau đây?",
+    "options": [
+      "mười",
+      "ngày, mặt trời",
+      "một",
+      "hai"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "十 (ジュウ · とお) = mười."
+  },
+  {
+    "id": "mk-k5-012",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Chữ Kanji 「百」 mang nghĩa nào sau đây?",
+    "options": [
+      "trăm",
+      "ngày, mặt trời",
+      "một",
+      "hai"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "百 (ヒャク) = trăm."
+  },
+  {
+    "id": "mk-k5-013",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Chữ Kanji 「千」 mang nghĩa nào sau đây?",
+    "options": [
+      "nghìn",
+      "ngày, mặt trời",
+      "một",
+      "hai"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "千 (セン · ち) = nghìn."
+  },
+  {
+    "id": "mk-k5-014",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Chữ Kanji 「万」 mang nghĩa nào sau đây?",
+    "options": [
+      "vạn, mười nghìn",
+      "ngày, mặt trời",
+      "một",
+      "hai"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "万 (マン · バン) = vạn, mười nghìn."
+  },
+  {
+    "id": "mk-k5-015",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Chữ Kanji 「円」 mang nghĩa nào sau đây?",
+    "options": [
+      "yên (tiền Nhật); hình tròn",
+      "ngày, mặt trời",
+      "một",
+      "hai"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "円 (エン) = yên (tiền Nhật); hình tròn."
+  },
+  {
+    "id": "mk-k5-016",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Chữ Kanji 「時」 mang nghĩa nào sau đây?",
+    "options": [
+      "giờ, thời gian",
+      "ngày, mặt trời",
+      "một",
+      "hai"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "時 (ジ · とき) = giờ, thời gian."
+  },
+  {
+    "id": "mk-k5-017",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Chữ Kanji 「分」 mang nghĩa nào sau đây?",
+    "options": [
+      "phút; hiểu",
+      "ngày, mặt trời",
+      "một",
+      "hai"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "分 (フン · ブン) = phút; hiểu."
+  },
+  {
+    "id": "mk-k5-018",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Chữ Kanji 「半」 mang nghĩa nào sau đây?",
+    "options": [
+      "một nửa",
+      "ngày, mặt trời",
+      "một",
+      "hai"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "半 (ハン · なか) = một nửa."
+  },
+  {
+    "id": "mk-k5-019",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Chữ Kanji 「毎」 mang nghĩa nào sau đây?",
+    "options": [
+      "mỗi, hằng",
+      "ngày, mặt trời",
+      "một",
+      "hai"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "毎 (マイ) = mỗi, hằng."
+  },
+  {
+    "id": "mk-k5-020",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Chữ Kanji 「年」 mang nghĩa nào sau đây?",
+    "options": [
+      "năm",
+      "ngày, mặt trời",
+      "một",
+      "hai"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "年 (ネン · とし) = năm."
+  },
+  {
+    "id": "mk-k5-021",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Chữ Kanji 「午」 mang nghĩa nào sau đây?",
+    "options": [
+      "buổi trưa trước (a.m.)",
+      "ngày, mặt trời",
+      "một",
+      "hai"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "午 (ゴ) = buổi trưa trước (a.m.)."
+  },
+  {
+    "id": "mk-k5-022",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Chữ Kanji 「前」 mang nghĩa nào sau đây?",
+    "options": [
+      "trước, phía trước",
+      "ngày, mặt trời",
+      "một",
+      "hai"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "前 (ゼン · まえ) = trước, phía trước."
+  },
+  {
+    "id": "mk-k5-023",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Chữ Kanji 「後」 mang nghĩa nào sau đây?",
+    "options": [
+      "sau, phía sau",
+      "ngày, mặt trời",
+      "một",
+      "hai"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "後 (ゴ · あと) = sau, phía sau."
+  },
+  {
+    "id": "mk-k5-024",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Chữ Kanji 「今」 mang nghĩa nào sau đây?",
+    "options": [
+      "bây giờ",
+      "ngày, mặt trời",
+      "một",
+      "hai"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "今 (コン · いま) = bây giờ."
+  },
+  {
+    "id": "mk-k5-025",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Chữ Kanji 「人」 mang nghĩa nào sau đây?",
+    "options": [
+      "người",
+      "ngày, mặt trời",
+      "một",
+      "hai"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "人 (ジン · ニン) = người."
+  },
+  {
+    "id": "mk-k5-026",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Chữ Kanji 「名」 mang nghĩa nào sau đây?",
+    "options": [
+      "tên",
+      "ngày, mặt trời",
+      "một",
+      "hai"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "名 (メイ · ミョウ) = tên."
+  },
+  {
+    "id": "mk-k5-027",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Chữ Kanji 「男」 mang nghĩa nào sau đây?",
+    "options": [
+      "đàn ông, nam",
+      "ngày, mặt trời",
+      "một",
+      "hai"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "男 (ダン · ナン) = đàn ông, nam."
+  },
+  {
+    "id": "mk-k5-028",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Chữ Kanji 「女」 mang nghĩa nào sau đây?",
+    "options": [
+      "đàn bà, nữ",
+      "ngày, mặt trời",
+      "một",
+      "hai"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "女 (ジョ · ニョ) = đàn bà, nữ."
+  },
+  {
+    "id": "mk-k5-029",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Chữ Kanji 「子」 mang nghĩa nào sau đây?",
+    "options": [
+      "trẻ con",
+      "ngày, mặt trời",
+      "một",
+      "hai"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "子 (シ · こ) = trẻ con."
+  },
+  {
+    "id": "mk-k5-030",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Chữ Kanji 「父」 mang nghĩa nào sau đây?",
+    "options": [
+      "cha",
+      "ngày, mặt trời",
+      "một",
+      "hai"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "父 (フ · ちち) = cha."
+  },
+  {
+    "id": "mk-k5-031",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Chữ Kanji 「母」 mang nghĩa nào sau đây?",
+    "options": [
+      "mẹ",
+      "ngày, mặt trời",
+      "một",
+      "hai"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "母 (ボ · はは) = mẹ."
+  },
+  {
+    "id": "mk-k5-032",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Chữ Kanji 「友」 mang nghĩa nào sau đây?",
+    "options": [
+      "bạn",
+      "ngày, mặt trời",
+      "một",
+      "hai"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "友 (ユウ · とも) = bạn."
+  },
+  {
+    "id": "mk-k5-033",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Chữ Kanji 「先」 mang nghĩa nào sau đây?",
+    "options": [
+      "trước, đầu",
+      "ngày, mặt trời",
+      "một",
+      "hai"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "先 (セン) = trước, đầu."
+  },
+  {
+    "id": "mk-k5-034",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Chữ Kanji 「生」 mang nghĩa nào sau đây?",
+    "options": [
+      "đời sống, học sinh; sống",
+      "ngày, mặt trời",
+      "một",
+      "hai"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "生 (セイ · い) = đời sống, học sinh; sống."
+  },
+  {
+    "id": "mk-k5-035",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Chữ Kanji 「学」 mang nghĩa nào sau đây?",
+    "options": [
+      "học",
+      "ngày, mặt trời",
+      "một",
+      "hai"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "学 (ガク · まな) = học."
+  },
+  {
+    "id": "mk-k5-036",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Chữ Kanji 「校」 mang nghĩa nào sau đây?",
+    "options": [
+      "trường",
+      "ngày, mặt trời",
+      "một",
+      "hai"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "校 (コウ) = trường."
+  },
+  {
+    "id": "mk-k5-037",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Chữ Kanji 「語」 mang nghĩa nào sau đây?",
+    "options": [
+      "ngôn ngữ",
+      "ngày, mặt trời",
+      "một",
+      "hai"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "語 (ゴ) = ngôn ngữ."
+  },
+  {
+    "id": "mk-k5-038",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Chữ Kanji 「読」 mang nghĩa nào sau đây?",
+    "options": [
+      "đọc",
+      "ngày, mặt trời",
+      "một",
+      "hai"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "読 (ドク · よ) = đọc."
+  },
+  {
+    "id": "mk-k5-039",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Chữ Kanji 「書」 mang nghĩa nào sau đây?",
+    "options": [
+      "viết",
+      "ngày, mặt trời",
+      "một",
+      "hai"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "書 (ショ · か) = viết."
+  },
+  {
+    "id": "mk-k5-040",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Chữ Kanji 「聞」 mang nghĩa nào sau đây?",
+    "options": [
+      "nghe",
+      "ngày, mặt trời",
+      "một",
+      "hai"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "聞 (ブン · き) = nghe."
+  },
+  {
+    "id": "mk-k5-041",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Chữ Kanji 「見」 mang nghĩa nào sau đây?",
+    "options": [
+      "nhìn, xem",
+      "ngày, mặt trời",
+      "một",
+      "hai"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "見 (ケン · み) = nhìn, xem."
+  },
+  {
+    "id": "mk-k5-042",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Chữ Kanji 「話」 mang nghĩa nào sau đây?",
+    "options": [
+      "nói chuyện; câu chuyện",
+      "ngày, mặt trời",
+      "một",
+      "hai"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "話 (ワ · はな) = nói chuyện; câu chuyện."
+  },
+  {
+    "id": "mk-k5-043",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Chữ Kanji 「行」 mang nghĩa nào sau đây?",
+    "options": [
+      "đi",
+      "ngày, mặt trời",
+      "một",
+      "hai"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "行 (コウ · い) = đi."
+  },
+  {
+    "id": "mk-k5-044",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Chữ Kanji 「来」 mang nghĩa nào sau đây?",
+    "options": [
+      "đến",
+      "ngày, mặt trời",
+      "một",
+      "hai"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "来 (ライ · く) = đến."
+  },
+  {
+    "id": "mk-k5-045",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Chữ Kanji 「出」 mang nghĩa nào sau đây?",
+    "options": [
+      "ra, xuất",
+      "ngày, mặt trời",
+      "một",
+      "hai"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "出 (シュツ · で) = ra, xuất."
+  },
+  {
+    "id": "mk-k5-046",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Chữ Kanji 「入」 mang nghĩa nào sau đây?",
+    "options": [
+      "vào",
+      "ngày, mặt trời",
+      "một",
+      "hai"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "入 (ニュウ · はい) = vào."
+  },
+  {
+    "id": "mk-k5-047",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Chữ Kanji 「立」 mang nghĩa nào sau đây?",
+    "options": [
+      "đứng",
+      "ngày, mặt trời",
+      "một",
+      "hai"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "立 (リツ · た) = đứng."
+  },
+  {
+    "id": "mk-k5-048",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Chữ Kanji 「休」 mang nghĩa nào sau đây?",
+    "options": [
+      "nghỉ",
+      "ngày, mặt trời",
+      "một",
+      "hai"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "休 (キュウ · やす) = nghỉ."
+  },
+  {
+    "id": "mk-k5-049",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Chữ Kanji 「買」 mang nghĩa nào sau đây?",
+    "options": [
+      "mua",
+      "ngày, mặt trời",
+      "một",
+      "hai"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "買 (バイ · か) = mua."
+  },
+  {
+    "id": "mk-k5-050",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Chữ Kanji 「売」 mang nghĩa nào sau đây?",
+    "options": [
+      "bán",
+      "ngày, mặt trời",
+      "một",
+      "hai"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "売 (バイ · う) = bán."
+  },
+  {
+    "id": "mk-k5-051",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Chữ Kanji 「食」 mang nghĩa nào sau đây?",
+    "options": [
+      "ăn",
+      "ngày, mặt trời",
+      "một",
+      "hai"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "食 (ショク · た) = ăn."
+  },
+  {
+    "id": "mk-k5-052",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Chữ Kanji 「飲」 mang nghĩa nào sau đây?",
+    "options": [
+      "uống",
+      "ngày, mặt trời",
+      "một",
+      "hai"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "飲 (イン · の) = uống."
+  },
+  {
+    "id": "mk-k5-053",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Chữ Kanji 「東」 mang nghĩa nào sau đây?",
+    "options": [
+      "đông",
+      "ngày, mặt trời",
+      "một",
+      "hai"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "東 (トウ · ひがし) = đông."
+  },
+  {
+    "id": "mk-k5-054",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Chữ Kanji 「西」 mang nghĩa nào sau đây?",
+    "options": [
+      "tây",
+      "ngày, mặt trời",
+      "một",
+      "hai"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "西 (セイ · サイ) = tây."
+  },
+  {
+    "id": "mk-k5-055",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Chữ Kanji 「南」 mang nghĩa nào sau đây?",
+    "options": [
+      "nam",
+      "ngày, mặt trời",
+      "một",
+      "hai"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "南 (ナン · みなみ) = nam."
+  },
+  {
+    "id": "mk-k5-056",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Chữ Kanji 「北」 mang nghĩa nào sau đây?",
+    "options": [
+      "bắc",
+      "ngày, mặt trời",
+      "một",
+      "hai"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "北 (ホク · きた) = bắc."
+  },
+  {
+    "id": "mk-k5-057",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Chữ Kanji 「上」 mang nghĩa nào sau đây?",
+    "options": [
+      "trên, lên",
+      "ngày, mặt trời",
+      "một",
+      "hai"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "上 (ジョウ · うえ) = trên, lên."
+  },
+  {
+    "id": "mk-k5-058",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Chữ Kanji 「下」 mang nghĩa nào sau đây?",
+    "options": [
+      "dưới, xuống",
+      "ngày, mặt trời",
+      "một",
+      "hai"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "下 (カ · ゲ) = dưới, xuống."
+  },
+  {
+    "id": "mk-k5-059",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Chữ Kanji 「中」 mang nghĩa nào sau đây?",
+    "options": [
+      "trong, giữa",
+      "ngày, mặt trời",
+      "một",
+      "hai"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "中 (チュウ · なか) = trong, giữa."
+  },
+  {
+    "id": "mk-k5-060",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Chữ Kanji 「外」 mang nghĩa nào sau đây?",
+    "options": [
+      "ngoài",
+      "ngày, mặt trời",
+      "một",
+      "hai"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "外 (ガイ · そと) = ngoài."
+  },
+  {
+    "id": "mk-k5-061",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Chữ Kanji 「口」 mang nghĩa nào sau đây?",
+    "options": [
+      "miệng; lối",
+      "ngày, mặt trời",
+      "một",
+      "hai"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "口 (コウ · くち) = miệng; lối."
+  },
+  {
+    "id": "mk-k5-062",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Chữ Kanji 「手」 mang nghĩa nào sau đây?",
+    "options": [
+      "tay",
+      "ngày, mặt trời",
+      "một",
+      "hai"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "手 (シュ · て) = tay."
+  },
+  {
+    "id": "mk-k5-063",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Chữ Kanji 「目」 mang nghĩa nào sau đây?",
+    "options": [
+      "mắt",
+      "ngày, mặt trời",
+      "một",
+      "hai"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "目 (モク · め) = mắt."
+  },
+  {
+    "id": "mk-k5-064",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Chữ Kanji 「耳」 mang nghĩa nào sau đây?",
+    "options": [
+      "tai",
+      "ngày, mặt trời",
+      "một",
+      "hai"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "耳 (ジ · みみ) = tai."
+  },
+  {
+    "id": "mk-k5-065",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Chữ Kanji 「足」 mang nghĩa nào sau đây?",
+    "options": [
+      "chân; đủ",
+      "ngày, mặt trời",
+      "một",
+      "hai"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "足 (ソク · あし) = chân; đủ."
+  },
+  {
+    "id": "mk-k5-066",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Chữ Kanji 「天」 mang nghĩa nào sau đây?",
+    "options": [
+      "trời",
+      "ngày, mặt trời",
+      "một",
+      "hai"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "天 (テン) = trời."
+  },
+  {
+    "id": "mk-k5-067",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Chữ Kanji 「気」 mang nghĩa nào sau đây?",
+    "options": [
+      "khí, tinh thần",
+      "ngày, mặt trời",
+      "một",
+      "hai"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "気 (キ) = khí, tinh thần."
+  },
+  {
+    "id": "mk-k5-068",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Chữ Kanji 「雨」 mang nghĩa nào sau đây?",
+    "options": [
+      "mưa",
+      "ngày, mặt trời",
+      "một",
+      "hai"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "雨 (ウ · あめ) = mưa."
+  },
+  {
+    "id": "mk-k5-069",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Chữ Kanji 「電」 mang nghĩa nào sau đây?",
+    "options": [
+      "điện",
+      "ngày, mặt trời",
+      "một",
+      "hai"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "電 (デン) = điện."
+  },
+  {
+    "id": "mk-k5-070",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Chữ Kanji 「車」 mang nghĩa nào sau đây?",
+    "options": [
+      "xe",
+      "ngày, mặt trời",
+      "một",
+      "hai"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "車 (シャ · くるま) = xe."
+  },
+  {
+    "id": "mk-k5-071",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Chữ Kanji 「山」 mang nghĩa nào sau đây?",
+    "options": [
+      "núi",
+      "ngày, mặt trời",
+      "một",
+      "hai"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "山 (サン · やま) = núi."
+  },
+  {
+    "id": "mk-k5-072",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Chữ Kanji 「川」 mang nghĩa nào sau đây?",
+    "options": [
+      "sông",
+      "ngày, mặt trời",
+      "một",
+      "hai"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "川 (セン · かわ) = sông."
+  },
+  {
+    "id": "mk-k5-073",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Chữ Kanji 「花」 mang nghĩa nào sau đây?",
+    "options": [
+      "hoa",
+      "ngày, mặt trời",
+      "một",
+      "hai"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "花 (カ · はな) = hoa."
+  },
+  {
+    "id": "mk-k5-074",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Chữ Kanji 「大」 mang nghĩa nào sau đây?",
+    "options": [
+      "to, lớn",
+      "ngày, mặt trời",
+      "một",
+      "hai"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "大 (ダイ · タイ) = to, lớn."
+  },
+  {
+    "id": "mk-k5-075",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Chữ Kanji 「小」 mang nghĩa nào sau đây?",
+    "options": [
+      "nhỏ",
+      "ngày, mặt trời",
+      "một",
+      "hai"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "小 (ショウ · ちい) = nhỏ."
+  },
+  {
+    "id": "mk-k5-076",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Chữ Kanji 「高」 mang nghĩa nào sau đây?",
+    "options": [
+      "cao; đắt",
+      "ngày, mặt trời",
+      "một",
+      "hai"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "高 (コウ · たか) = cao; đắt."
+  },
+  {
+    "id": "mk-k5-077",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Chữ Kanji 「安」 mang nghĩa nào sau đây?",
+    "options": [
+      "rẻ; an",
+      "ngày, mặt trời",
+      "một",
+      "hai"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "安 (アン · やす) = rẻ; an."
+  },
+  {
+    "id": "mk-k5-078",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Chữ Kanji 「新」 mang nghĩa nào sau đây?",
+    "options": [
+      "mới",
+      "ngày, mặt trời",
+      "một",
+      "hai"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "新 (シン · あたら) = mới."
+  },
+  {
+    "id": "mk-k5-079",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Chữ Kanji 「古」 mang nghĩa nào sau đây?",
+    "options": [
+      "cũ, cổ",
+      "ngày, mặt trời",
+      "một",
+      "hai"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "古 (コ · ふる) = cũ, cổ."
+  },
+  {
+    "id": "mk-k5-080",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Chữ Kanji 「長」 mang nghĩa nào sau đây?",
+    "options": [
+      "dài, dài (thời gian)",
+      "ngày, mặt trời",
+      "một",
+      "hai"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "長 (チョウ · なが) = dài, dài (thời gian)."
+  },
+  {
+    "id": "mk-k5-081",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Chữ Kanji 「少」 mang nghĩa nào sau đây?",
+    "options": [
+      "ít",
+      "ngày, mặt trời",
+      "một",
+      "hai"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "少 (ショウ · すこ) = ít."
+  },
+  {
+    "id": "mk-k5-082",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Chữ Kanji 「多」 mang nghĩa nào sau đây?",
+    "options": [
+      "nhiều",
+      "ngày, mặt trời",
+      "một",
+      "hai"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "多 (タ · おお) = nhiều."
+  },
+  {
+    "id": "mk-k5-083",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Chữ Kanji 「早」 mang nghĩa nào sau đây?",
+    "options": [
+      "sớm, sớm muộn",
+      "ngày, mặt trời",
+      "một",
+      "hai"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "早 (ソウ · はや) = sớm, sớm muộn."
+  },
+  {
+    "id": "mk-k5-084",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Chữ Kanji 「白」 mang nghĩa nào sau đây?",
+    "options": [
+      "trắng",
+      "ngày, mặt trời",
+      "một",
+      "hai"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "白 (ハク · しろ) = trắng."
+  },
+  {
+    "id": "mk-k5-085",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Chữ Kanji 「元」 mang nghĩa nào sau đây?",
+    "options": [
+      "nguồn; khỏe",
+      "ngày, mặt trời",
+      "một",
+      "hai"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "元 (ゲン · もと) = nguồn; khỏe."
+  },
+  {
+    "id": "mk-k5-086",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Chữ Kanji 「会」 mang nghĩa nào sau đây?",
+    "options": [
+      "gặp; hội",
+      "ngày, mặt trời",
+      "một",
+      "hai"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "会 (カイ · あ) = gặp; hội."
+  },
+  {
+    "id": "mk-k5-087",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Chữ Kanji 「社」 mang nghĩa nào sau đây?",
+    "options": [
+      "công ty, đền",
+      "ngày, mặt trời",
+      "một",
+      "hai"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "社 (シャ) = công ty, đền."
+  },
+  {
+    "id": "mk-k5-088",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Chữ Kanji 「国」 mang nghĩa nào sau đây?",
+    "options": [
+      "nước, quốc gia",
+      "ngày, mặt trời",
+      "một",
+      "hai"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "国 (コク · くに) = nước, quốc gia."
+  },
+  {
+    "id": "mk-k5-089",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Chữ Kanji 「間」 mang nghĩa nào sau đây?",
+    "options": [
+      "khoảng; giữa; phòng",
+      "ngày, mặt trời",
+      "một",
+      "hai"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "間 (カン · ケン) = khoảng; giữa; phòng."
+  },
+  {
+    "id": "mk-k5-090",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Chữ Kanji 「何」 mang nghĩa nào sau đây?",
+    "options": [
+      "cái gì; bao nhiêu",
+      "ngày, mặt trời",
+      "một",
+      "hai"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "何 (ナン · なに) = cái gì; bao nhiêu."
+  },
+  {
+    "id": "mk-k5-091",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Chữ Kanji 「私」 mang nghĩa nào sau đây?",
+    "options": [
+      "tôi",
+      "ngày, mặt trời",
+      "một",
+      "hai"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "私 (シ · わたし) = tôi."
+  },
+  {
+    "id": "mk-k5-092",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Chữ Kanji 「犬」 mang nghĩa nào sau đây?",
+    "options": [
+      "chó",
+      "ngày, mặt trời",
+      "một",
+      "hai"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "犬 (ケン · いぬ) = chó."
+  },
+  {
+    "id": "mk-k5-093",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Chữ Kanji 「魚」 mang nghĩa nào sau đây?",
+    "options": [
+      "cá",
+      "ngày, mặt trời",
+      "một",
+      "hai"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "魚 (ギョ · さかな) = cá."
+  },
+  {
+    "id": "mk-k5-094",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Chữ Kanji 「米」 mang nghĩa nào sau đây?",
+    "options": [
+      "gạo",
+      "ngày, mặt trời",
+      "một",
+      "hai"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "米 (マイ · こめ) = gạo."
+  },
+  {
+    "id": "mk-k5-095",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Chữ Kanji 「駅」 mang nghĩa nào sau đây?",
+    "options": [
+      "nhà ga",
+      "ngày, mặt trời",
+      "một",
+      "hai"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "駅 (エキ) = nhà ga."
+  },
+  {
+    "id": "mk-k5-096",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Chữ Kanji 「右」 mang nghĩa nào sau đây?",
+    "options": [
+      "phải",
+      "ngày, mặt trời",
+      "một",
+      "hai"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "右 (ウ · みぎ) = phải."
+  },
+  {
+    "id": "mk-k5-097",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Chữ Kanji 「左」 mang nghĩa nào sau đây?",
+    "options": [
+      "trái",
+      "ngày, mặt trời",
+      "một",
+      "hai"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "左 (サ · ひだり) = trái."
+  },
+  {
+    "id": "mk-k5-098",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Chữ Kanji 「店」 mang nghĩa nào sau đây?",
+    "options": [
+      "cửa hàng",
+      "ngày, mặt trời",
+      "một",
+      "hai"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "店 (テン · みせ) = cửa hàng."
+  },
+  {
+    "id": "mk-k5-099",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Chữ Kanji 「図」 mang nghĩa nào sau đây?",
+    "options": [
+      "hình, sơ đồ",
+      "ngày, mặt trời",
+      "một",
+      "hai"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "図 (ズ) = hình, sơ đồ."
+  },
+  {
+    "id": "mk-k5-100",
+    "section": "vocab_kanji",
+    "sectionLabel": "Từ vựng & Kanji",
+    "prompt": "Chữ Kanji 「銀」 mang nghĩa nào sau đây?",
+    "options": [
+      "bạc; ngân hàng",
+      "ngày, mặt trời",
+      "một",
+      "hai"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "銀 (ギン) = bạc; ngân hàng."
+  },
+  {
+    "id": "mg-0",
+    "section": "grammar",
+    "sectionLabel": "Ngữ pháp",
+    "prompt": "私（　　）ベトナム人です。",
+    "options": [
+      "は",
+      "を",
+      "に",
+      "で"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "Trợ từ は đánh dấu chủ đề của câu ('Tôi là người Việt Nam')."
+  },
+  {
+    "id": "mg-1",
+    "section": "grammar",
+    "sectionLabel": "Ngữ pháp",
+    "prompt": "毎日、図書館（　　）日本語を勉強します。",
+    "options": [
+      "で",
+      "に",
+      "を",
+      "へ"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "Trợ từ で chỉ địa điểm diễn ra hành động ('học ở thư viện')."
+  },
+  {
+    "id": "mg-2",
+    "section": "grammar",
+    "sectionLabel": "Ngữ pháp",
+    "prompt": "きのう、友達（　　）映画を見ました。",
+    "options": [
+      "と",
+      "が",
+      "へ",
+      "を"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "Trợ từ と đi với danh từ chỉ người mang nghĩa 'cùng với' ('xem phim cùng bạn')."
+  },
+  {
+    "id": "mg-3",
+    "section": "grammar",
+    "sectionLabel": "Ngữ pháp",
+    "prompt": "朝、コーヒー（　　）飲みます。",
+    "options": [
+      "を",
+      "が",
+      "で",
+      "に"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "Trợ từ を đánh dấu tân ngữ trực tiếp của ngoại động từ 飲みます."
+  },
+  {
+    "id": "mg-4",
+    "section": "grammar",
+    "sectionLabel": "Ngữ pháp",
+    "prompt": "すみません、駅は（　　）ですか。",
+    "options": [
+      "どこ",
+      "どれ",
+      "だれ",
+      "いつ"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "どこ dùng để hỏi địa điểm ('Nhà ga ở đâu vậy ạ?')."
+  },
+  {
+    "id": "mg-5",
+    "section": "grammar",
+    "sectionLabel": "Ngữ pháp",
+    "prompt": "明日、大阪（　　）行きます。",
+    "options": [
+      "へ",
+      "を",
+      "で",
+      "と"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "Trợ từ へ (hoặc に) chỉ hướng/điểm đến với động từ di chuyển 行きます."
+  },
+  {
+    "id": "mc-kaku-te",
+    "section": "grammar",
+    "sectionLabel": "Ngữ pháp",
+    "prompt": "Chia động từ 「書く（かく）」 sang Thể て:",
+    "options": [
+      "書いて",
+      "読んで",
+      "飲んで",
+      "話して"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "書く → 書いて (かいて). Nhóm 1: đuôi く → いて."
+  },
+  {
+    "id": "mc-kaku-nai",
+    "section": "grammar",
+    "sectionLabel": "Ngữ pháp",
+    "prompt": "Chia động từ 「書く（かく）」 sang Thể ない:",
+    "options": [
+      "書かない",
+      "読まない",
+      "飲まない",
+      "話さない"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "書く → 書かない (かかない). Nhóm 1: đổi đuôi hàng う (く) → hàng あ (か) + ない."
+  },
+  {
+    "id": "mc-yomu-te",
+    "section": "grammar",
+    "sectionLabel": "Ngữ pháp",
+    "prompt": "Chia động từ 「読む（よむ）」 sang Thể て:",
+    "options": [
+      "読んで",
+      "書いて",
+      "飲んで",
+      "話して"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "読む → 読んで (よんで). Nhóm 1: đuôi む → んで."
+  },
+  {
+    "id": "mc-yomu-nai",
+    "section": "grammar",
+    "sectionLabel": "Ngữ pháp",
+    "prompt": "Chia động từ 「読む（よむ）」 sang Thể ない:",
+    "options": [
+      "読まない",
+      "書かない",
+      "飲まない",
+      "話さない"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "読む → 読まない (よまない). Nhóm 1: đổi đuôi hàng う (む) → hàng あ (ま) + ない."
+  },
+  {
+    "id": "mc-nomu-te",
+    "section": "grammar",
+    "sectionLabel": "Ngữ pháp",
+    "prompt": "Chia động từ 「飲む（のむ）」 sang Thể て:",
+    "options": [
+      "飲んで",
+      "書いて",
+      "読んで",
+      "話して"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "飲む → 飲んで (のんで). Nhóm 1: đuôi む → んで."
+  },
+  {
+    "id": "mc-nomu-nai",
+    "section": "grammar",
+    "sectionLabel": "Ngữ pháp",
+    "prompt": "Chia động từ 「飲む（のむ）」 sang Thể ない:",
+    "options": [
+      "飲まない",
+      "書かない",
+      "読まない",
+      "話さない"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "飲む → 飲まない (のまない). Nhóm 1: đổi đuôi hàng う (む) → hàng あ (ま) + ない."
+  },
+  {
+    "id": "mc-hanasu-te",
+    "section": "grammar",
+    "sectionLabel": "Ngữ pháp",
+    "prompt": "Chia động từ 「話す（はなす）」 sang Thể て:",
+    "options": [
+      "話して",
+      "書いて",
+      "読んで",
+      "飲んで"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "話す → 話して (はなして). Nhóm 1: đuôi す → して."
+  },
+  {
+    "id": "mc-hanasu-nai",
+    "section": "grammar",
+    "sectionLabel": "Ngữ pháp",
+    "prompt": "Chia động từ 「話す（はなす）」 sang Thể ない:",
+    "options": [
+      "話さない",
+      "書かない",
+      "読まない",
+      "飲まない"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "話す → 話さない (はなさない). Nhóm 1: đổi đuôi hàng う (す) → hàng あ (さ) + ない."
+  },
+  {
+    "id": "mc-matsu-te",
+    "section": "grammar",
+    "sectionLabel": "Ngữ pháp",
+    "prompt": "Chia động từ 「待つ（まつ）」 sang Thể て:",
+    "options": [
+      "待って",
+      "書いて",
+      "読んで",
+      "飲んで"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "待つ → 待って (まって). Nhóm 1: đuôi つ → って."
+  },
+  {
+    "id": "mc-matsu-nai",
+    "section": "grammar",
+    "sectionLabel": "Ngữ pháp",
+    "prompt": "Chia động từ 「待つ（まつ）」 sang Thể ない:",
+    "options": [
+      "待たない",
+      "書かない",
+      "読まない",
+      "飲まない"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "待つ → 待たない (またない). Nhóm 1: đổi đuôi hàng う (つ) → hàng あ (た) + ない."
+  },
+  {
+    "id": "mc-kau-te",
+    "section": "grammar",
+    "sectionLabel": "Ngữ pháp",
+    "prompt": "Chia động từ 「買う（かう）」 sang Thể て:",
+    "options": [
+      "買って",
+      "書いて",
+      "読んで",
+      "飲んで"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "買う → 買って (かって). Nhóm 1: đuôi う → って."
+  },
+  {
+    "id": "mc-kau-nai",
+    "section": "grammar",
+    "sectionLabel": "Ngữ pháp",
+    "prompt": "Chia động từ 「買う（かう）」 sang Thể ない:",
+    "options": [
+      "買わない",
+      "書かない",
+      "読まない",
+      "飲まない"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "買う → 買わない (かわない). Nhóm 1: đuôi う đổi thành わ (không phải あ) + ない."
+  },
+  {
+    "id": "mc-iku-te",
+    "section": "grammar",
+    "sectionLabel": "Ngữ pháp",
+    "prompt": "Chia động từ 「行く（いく）」 sang Thể て:",
+    "options": [
+      "行って",
+      "書いて",
+      "読んで",
+      "飲んで"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "行く → 行って (いって). Ngoại lệ của 行く: 行って."
+  },
+  {
+    "id": "mc-iku-nai",
+    "section": "grammar",
+    "sectionLabel": "Ngữ pháp",
+    "prompt": "Chia động từ 「行く（いく）」 sang Thể ない:",
+    "options": [
+      "行かない",
+      "書かない",
+      "読まない",
+      "飲まない"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "行く → 行かない (いかない). Nhóm 1: đổi đuôi hàng う (く) → hàng あ (か) + ない."
+  },
+  {
+    "id": "mc-kaeru-te",
+    "section": "grammar",
+    "sectionLabel": "Ngữ pháp",
+    "prompt": "Chia động từ 「帰る（かえる）」 sang Thể て:",
+    "options": [
+      "帰って",
+      "書いて",
+      "読んで",
+      "飲んで"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "帰る → 帰って (かえって). Nhóm 1: đuôi る → って."
+  },
+  {
+    "id": "mc-kaeru-nai",
+    "section": "grammar",
+    "sectionLabel": "Ngữ pháp",
+    "prompt": "Chia động từ 「帰る（かえる）」 sang Thể ない:",
+    "options": [
+      "帰らない",
+      "書かない",
+      "読まない",
+      "飲まない"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "帰る → 帰らない (かえらない). Nhóm 1: đổi đuôi hàng う (る) → hàng あ (ら) + ない."
+  },
+  {
+    "id": "mc-oyogu-te",
+    "section": "grammar",
+    "sectionLabel": "Ngữ pháp",
+    "prompt": "Chia động từ 「泳ぐ（およぐ）」 sang Thể て:",
+    "options": [
+      "泳いで",
+      "書いて",
+      "読んで",
+      "飲んで"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "泳ぐ → 泳いで (およいで). Nhóm 1: đuôi ぐ → いで."
+  },
+  {
+    "id": "mc-oyogu-nai",
+    "section": "grammar",
+    "sectionLabel": "Ngữ pháp",
+    "prompt": "Chia động từ 「泳ぐ（およぐ）」 sang Thể ない:",
+    "options": [
+      "泳がない",
+      "書かない",
+      "読まない",
+      "飲まない"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "泳ぐ → 泳がない (およがない). Nhóm 1: đổi đuôi hàng う (ぐ) → hàng あ (が) + ない."
+  },
+  {
+    "id": "mc-asobu-te",
+    "section": "grammar",
+    "sectionLabel": "Ngữ pháp",
+    "prompt": "Chia động từ 「遊ぶ（あそぶ）」 sang Thể て:",
+    "options": [
+      "遊んで",
+      "書いて",
+      "読んで",
+      "飲んで"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "遊ぶ → 遊んで (あそんで). Nhóm 1: đuôi ぶ → んで."
+  },
+  {
+    "id": "mc-asobu-nai",
+    "section": "grammar",
+    "sectionLabel": "Ngữ pháp",
+    "prompt": "Chia động từ 「遊ぶ（あそぶ）」 sang Thể ない:",
+    "options": [
+      "遊ばない",
+      "書かない",
+      "読まない",
+      "飲まない"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "遊ぶ → 遊ばない (あそばない). Nhóm 1: đổi đuôi hàng う (ぶ) → hàng あ (ば) + ない."
+  },
+  {
+    "id": "mc-shinu-te",
+    "section": "grammar",
+    "sectionLabel": "Ngữ pháp",
+    "prompt": "Chia động từ 「死ぬ（しぬ）」 sang Thể て:",
+    "options": [
+      "死んで",
+      "書いて",
+      "読んで",
+      "飲んで"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "死ぬ → 死んで (しんで). Nhóm 1: đuôi ぬ → んで."
+  },
+  {
+    "id": "mc-shinu-nai",
+    "section": "grammar",
+    "sectionLabel": "Ngữ pháp",
+    "prompt": "Chia động từ 「死ぬ（しぬ）」 sang Thể ない:",
+    "options": [
+      "死なない",
+      "書かない",
+      "読まない",
+      "飲まない"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "死ぬ → 死なない (しなない). Nhóm 1: đổi đuôi hàng う (ぬ) → hàng あ (な) + ない."
+  },
+  {
+    "id": "mc-tsukuru-te",
+    "section": "grammar",
+    "sectionLabel": "Ngữ pháp",
+    "prompt": "Chia động từ 「作る（つくる）」 sang Thể て:",
+    "options": [
+      "作って",
+      "書いて",
+      "読んで",
+      "飲んで"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "作る → 作って (つくって). Nhóm 1: đuôi る → って."
+  },
+  {
+    "id": "mc-tsukuru-nai",
+    "section": "grammar",
+    "sectionLabel": "Ngữ pháp",
+    "prompt": "Chia động từ 「作る（つくる）」 sang Thể ない:",
+    "options": [
+      "作らない",
+      "書かない",
+      "読まない",
+      "飲まない"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "作る → 作らない (つくらない). Nhóm 1: đổi đuôi hàng う (る) → hàng あ (ら) + ない."
+  },
+  {
+    "id": "mc-au-te",
+    "section": "grammar",
+    "sectionLabel": "Ngữ pháp",
+    "prompt": "Chia động từ 「会う（あう）」 sang Thể て:",
+    "options": [
+      "会って",
+      "書いて",
+      "読んで",
+      "飲んで"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "会う → 会って (あって). Nhóm 1: đuôi う → って."
+  },
+  {
+    "id": "mc-au-nai",
+    "section": "grammar",
+    "sectionLabel": "Ngữ pháp",
+    "prompt": "Chia động từ 「会う（あう）」 sang Thể ない:",
+    "options": [
+      "会わない",
+      "書かない",
+      "読まない",
+      "飲まない"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "会う → 会わない (あわない). Nhóm 1: đuôi う đổi thành わ (không phải あ) + ない."
+  },
+  {
+    "id": "mc-kiku-te",
+    "section": "grammar",
+    "sectionLabel": "Ngữ pháp",
+    "prompt": "Chia động từ 「聞く（きく）」 sang Thể て:",
+    "options": [
+      "聞いて",
+      "書いて",
+      "読んで",
+      "飲んで"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "聞く → 聞いて (きいて). Nhóm 1: đuôi く → いて."
+  },
+  {
+    "id": "mc-kiku-nai",
+    "section": "grammar",
+    "sectionLabel": "Ngữ pháp",
+    "prompt": "Chia động từ 「聞く（きく）」 sang Thể ない:",
+    "options": [
+      "聞かない",
+      "書かない",
+      "読まない",
+      "飲まない"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "聞く → 聞かない (きかない). Nhóm 1: đổi đuôi hàng う (く) → hàng あ (か) + ない."
+  },
+  {
+    "id": "mc-taberu-te",
+    "section": "grammar",
+    "sectionLabel": "Ngữ pháp",
+    "prompt": "Chia động từ 「食べる（たべる）」 sang Thể て:",
+    "options": [
+      "食べて",
+      "書いて",
+      "読んで",
+      "飲んで"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "食べる → 食べて (たべて). Nhóm 2 (Ichidan): bỏ る + て."
+  },
+  {
+    "id": "mc-taberu-nai",
+    "section": "grammar",
+    "sectionLabel": "Ngữ pháp",
+    "prompt": "Chia động từ 「食べる（たべる）」 sang Thể ない:",
+    "options": [
+      "食べない",
+      "書かない",
+      "読まない",
+      "飲まない"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "食べる → 食べない (たべない). Nhóm 2 (Ichidan): bỏ る + ない."
+  },
+  {
+    "id": "mc-miru-te",
+    "section": "grammar",
+    "sectionLabel": "Ngữ pháp",
+    "prompt": "Chia động từ 「見る（みる）」 sang Thể て:",
+    "options": [
+      "見て",
+      "書いて",
+      "読んで",
+      "飲んで"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "見る → 見て (みて). Nhóm 2 (Ichidan): bỏ る + て."
+  },
+  {
+    "id": "mc-miru-nai",
+    "section": "grammar",
+    "sectionLabel": "Ngữ pháp",
+    "prompt": "Chia động từ 「見る（みる）」 sang Thể ない:",
+    "options": [
+      "見ない",
+      "書かない",
+      "読まない",
+      "飲まない"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "見る → 見ない (みない). Nhóm 2 (Ichidan): bỏ る + ない."
+  },
+  {
+    "id": "mc-okiru-te",
+    "section": "grammar",
+    "sectionLabel": "Ngữ pháp",
+    "prompt": "Chia động từ 「起きる（おきる）」 sang Thể て:",
+    "options": [
+      "起きて",
+      "書いて",
+      "読んで",
+      "飲んで"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "起きる → 起きて (おきて). Nhóm 2 (Ichidan): bỏ る + て."
+  },
+  {
+    "id": "mc-okiru-nai",
+    "section": "grammar",
+    "sectionLabel": "Ngữ pháp",
+    "prompt": "Chia động từ 「起きる（おきる）」 sang Thể ない:",
+    "options": [
+      "起きない",
+      "書かない",
+      "読まない",
+      "飲まない"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "起きる → 起きない (おきない). Nhóm 2 (Ichidan): bỏ る + ない."
+  },
+  {
+    "id": "mc-neru-te",
+    "section": "grammar",
+    "sectionLabel": "Ngữ pháp",
+    "prompt": "Chia động từ 「寝る（ねる）」 sang Thể て:",
+    "options": [
+      "寝て",
+      "書いて",
+      "読んで",
+      "飲んで"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "寝る → 寝て (ねて). Nhóm 2 (Ichidan): bỏ る + て."
+  },
+  {
+    "id": "mc-neru-nai",
+    "section": "grammar",
+    "sectionLabel": "Ngữ pháp",
+    "prompt": "Chia động từ 「寝る（ねる）」 sang Thể ない:",
+    "options": [
+      "寝ない",
+      "書かない",
+      "読まない",
+      "飲まない"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "寝る → 寝ない (ねない). Nhóm 2 (Ichidan): bỏ る + ない."
+  },
+  {
+    "id": "mc-oshieru-te",
+    "section": "grammar",
+    "sectionLabel": "Ngữ pháp",
+    "prompt": "Chia động từ 「教える（おしえる）」 sang Thể て:",
+    "options": [
+      "教えて",
+      "書いて",
+      "読んで",
+      "飲んで"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "教える → 教えて (おしえて). Nhóm 2 (Ichidan): bỏ る + て."
+  },
+  {
+    "id": "mc-oshieru-nai",
+    "section": "grammar",
+    "sectionLabel": "Ngữ pháp",
+    "prompt": "Chia động từ 「教える（おしえる）」 sang Thể ない:",
+    "options": [
+      "教えない",
+      "書かない",
+      "読まない",
+      "飲まない"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "教える → 教えない (おしえない). Nhóm 2 (Ichidan): bỏ る + ない."
+  },
+  {
+    "id": "mc-akeru-te",
+    "section": "grammar",
+    "sectionLabel": "Ngữ pháp",
+    "prompt": "Chia động từ 「開ける（あける）」 sang Thể て:",
+    "options": [
+      "開けて",
+      "書いて",
+      "読んで",
+      "飲んで"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "開ける → 開けて (あけて). Nhóm 2 (Ichidan): bỏ る + て."
+  },
+  {
+    "id": "mc-akeru-nai",
+    "section": "grammar",
+    "sectionLabel": "Ngữ pháp",
+    "prompt": "Chia động từ 「開ける（あける）」 sang Thể ない:",
+    "options": [
+      "開けない",
+      "書かない",
+      "読まない",
+      "飲まない"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "開ける → 開けない (あけない). Nhóm 2 (Ichidan): bỏ る + ない."
+  },
+  {
+    "id": "mc-oboeru-te",
+    "section": "grammar",
+    "sectionLabel": "Ngữ pháp",
+    "prompt": "Chia động từ 「覚える（おぼえる）」 sang Thể て:",
+    "options": [
+      "覚えて",
+      "書いて",
+      "読んで",
+      "飲んで"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "覚える → 覚えて (おぼえて). Nhóm 2 (Ichidan): bỏ る + て."
+  },
+  {
+    "id": "mc-oboeru-nai",
+    "section": "grammar",
+    "sectionLabel": "Ngữ pháp",
+    "prompt": "Chia động từ 「覚える（おぼえる）」 sang Thể ない:",
+    "options": [
+      "覚えない",
+      "書かない",
+      "読まない",
+      "飲まない"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "覚える → 覚えない (おぼえない). Nhóm 2 (Ichidan): bỏ る + ない."
+  },
+  {
+    "id": "mr-0",
+    "section": "reading",
+    "sectionLabel": "Đọc hiểu",
+    "prompt": "マイさんは毎朝何時に起きますか。",
+    "options": [
+      "六時に起きます",
+      "五時に起きます",
+      "七時に起きます",
+      "九時に起きます"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "Trong đoạn văn: 「マイさんは毎朝六時に起きます。」 (Mai thức dậy lúc 6 giờ).",
+    "passage": "マイさんは毎朝六時に起きます。 それから、朝ご飯を食べて、電車で学校へ行きます。 学校は九時に始まります。"
+  },
+  {
+    "id": "mr-1",
+    "section": "reading",
+    "sectionLabel": "Đọc hiểu",
+    "prompt": "マイさんは何で学校へ行きますか。",
+    "options": [
+      "電車で行きます",
+      "バスで行きます",
+      "自転車で行きます",
+      "歩いて行きます"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "Trong đoạn văn: 「電車で学校へ行きます。」 (Mai đi học bằng tàu điện).",
+    "passage": "マイさんは毎朝六時に起きます。 それから、朝ご飯を食べて、電車で学校へ行きます。 学校は九時に始まります。"
+  },
+  {
+    "id": "mr-2",
+    "section": "reading",
+    "sectionLabel": "Đọc hiểu",
+    "prompt": "お父さんの仕事は何ですか。",
+    "options": [
+      "医者です",
+      "会社員です",
+      "先生です",
+      "学生です"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "Trong đoạn văn: 「父は医者です。」 (Bố là bác sĩ).",
+    "passage": "私の家族は四人です。 父は医者です。病院で働いています。 母は会社員です。 妹は小学生です。"
+  },
+  {
+    "id": "mr-3",
+    "section": "reading",
+    "sectionLabel": "Đọc hiểu",
+    "prompt": "「私」の家族は何人ですか。",
+    "options": [
+      "四人です",
+      "三人です",
+      "五人です",
+      "六人です"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "Trong đoạn văn: 「私の家族は四人です。」 (Gia đình có 4 người).",
+    "passage": "私の家族は四人です。 父は医者です。病院で働いています。 母は会社員です。 妹は小学生です。"
+  }
+]

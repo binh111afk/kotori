@@ -4,17 +4,15 @@ import { redirect } from "next/navigation";
 import { getAuthUser } from "@/lib/supabase/server";
 import { loadStats } from "@/lib/study/stats-loader";
 import { levelProgress } from "@/lib/study/level";
-import { evaluateBadges } from "@/lib/study/badges";
-import { GoalRing, StreakFlame } from "@/components/study/progress-widgets";
+import { StreakFlame } from "@/components/study/progress-widgets";
+import { AchievementGallery } from "@/components/study/achievement-gallery";
 import { FadeIn } from "@/components/motion/fade-in";
 import { AnimatedBar, AnimatedChartBars } from "@/components/motion/primitives";
 import {
   Books,
   Brain,
-  Medal,
   Sparkle,
   Target,
-  Trophy,
 } from "@phosphor-icons/react/dist/ssr";
 
 export const metadata: Metadata = { title: "Thống kê" };
@@ -35,7 +33,6 @@ async function StatsContent() {
   if (!loaded) return null;
   const { stats, profile, week } = loaded;
   const lp = levelProgress(stats.xp);
-  const allBadges = evaluateBadges(stats);
   const accuracy =
     stats.totalQuestions > 0 ? Math.round((stats.totalCorrect / stats.totalQuestions) * 100) : null;
   const maxXp = Math.max(...week.map((w) => w.xp), 10);
@@ -46,7 +43,6 @@ async function StatsContent() {
       <div className="grid gap-5 lg:grid-cols-12">
         <Card className="flex flex-col justify-between gap-6 lg:col-span-5">
           <div className="flex items-center gap-4">
-            <GoalRing todayXp={loaded.todayXp} goal={profile.daily_goal_xp} size={96} />
             <div className="min-w-0 flex-1">
               <p className="text-xs font-medium text-muted">Cấp độ &amp; XP</p>
               <p className="mt-0.5 font-display text-xl font-bold tabular-nums">
@@ -128,38 +124,7 @@ async function StatsContent() {
         </Card>
       </FadeIn>
 
-      {/* Huy hiệu */}
-      <FadeIn>
-        <h2 className="mb-4 flex items-center gap-2 text-lg font-bold tracking-tight">
-          <Medal size={20} weight="duotone" className="text-butter" /> Huy hiệu thành tích
-        </h2>
-        <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
-          {allBadges.map((b) => (
-            <div
-              key={b.id}
-              className={`rounded-2xl border p-5 shadow-soft transition-colors ${
-                b.earned
-                  ? "border-butter/40 bg-butter-soft/55"
-                  : "border-border bg-surface opacity-80"
-              }`}
-            >
-              <div className="flex items-center justify-between gap-2">
-                <p className="font-bold text-foreground">{b.name}</p>
-                {b.earned && <Trophy size={18} weight="duotone" className="shrink-0 text-butter" />}
-              </div>
-              <p className="mt-1 text-xs leading-relaxed text-muted">{b.description}</p>
-              <AnimatedBar
-                percent={Math.min(100, Math.round((b.current / b.target) * 100))}
-                className="mt-3.5 h-1.5"
-                barClassName={b.earned ? "bg-butter-vivid" : "bg-primary"}
-              />
-              <p className="mt-1.5 text-[11px] font-semibold text-muted tabular-nums">
-                {Math.min(b.current, b.target)} / {b.target}
-              </p>
-            </div>
-          ))}
-        </div>
-      </FadeIn>
+      <AchievementGallery snapshot={loaded.achievements} />
     </div>
   );
 }

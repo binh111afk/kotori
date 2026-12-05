@@ -77,13 +77,11 @@ export function KanjiLibrary({ items, userId }: { items: KanjiItem[]; userId: st
         />
       </div>
 
-      <AnimatePresence mode="wait" initial={false}>
         <motion.div
           key={mode}
-          initial={reduce ? false : { opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={reduce ? undefined : { opacity: 0, y: -8 }}
-          transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+          initial={reduce ? false : { opacity: 0.4 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.12, ease: "easeOut" }}
         >
           {mode === "luyen" ? (
             <ExerciseRunner
@@ -120,7 +118,6 @@ export function KanjiLibrary({ items, userId }: { items: KanjiItem[]; userId: st
             </>
           )}
         </motion.div>
-      </AnimatePresence>
 
       <ModalPortal>
         <AnimatePresence>

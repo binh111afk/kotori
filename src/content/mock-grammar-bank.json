@@ -1,0 +1,68 @@
+[
+  {
+    "prompt": "私（　　）ベトナム人です。",
+    "options": [
+      "は",
+      "を",
+      "に",
+      "で"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "Trợ từ は đánh dấu chủ đề của câu ('Tôi là người Việt Nam')."
+  },
+  {
+    "prompt": "毎日、図書館（　　）日本語を勉強します。",
+    "options": [
+      "に",
+      "で",
+      "を",
+      "へ"
+    ],
+    "answerIndex": 1,
+    "explanationVi": "Trợ từ で chỉ địa điểm diễn ra hành động ('học ở thư viện')."
+  },
+  {
+    "prompt": "きのう、友達（　　）映画を見ました。",
+    "options": [
+      "と",
+      "が",
+      "へ",
+      "を"
+    ],
+    "answerIndex": 0,
+    "explanationVi": "Trợ từ と đi với danh từ chỉ người mang nghĩa 'cùng với' ('xem phim cùng bạn')."
+  },
+  {
+    "prompt": "朝、コーヒー（　　）飲みます。",
+    "options": [
+      "が",
+      "で",
+      "を",
+      "に"
+    ],
+    "answerIndex": 2,
+    "explanationVi": "Trợ từ を đánh dấu tân ngữ trực tiếp của ngoại động từ 飲みます."
+  },
+  {
+    "prompt": "すみません、駅は（　　）ですか。",
+    "options": [
+      "どれ",
+      "だれ",
+      "どこ",
+      "いつ"
+    ],
+    "answerIndex": 2,
+    "explanationVi": "どこ dùng để hỏi địa điểm ('Nhà ga ở đâu vậy ạ?')."
+  },
+  {
+    "prompt": "明日、大阪（　　）行きます。",
+    "options": [
+      "を",
+      "へ",
+      "で",
+      "と"
+    ],
+    "answerIndex": 1,
+    "explanationVi": "Trợ từ へ (hoặc に) chỉ hướng/điểm đến với động từ di chuyển 行きます."
+  }
+]

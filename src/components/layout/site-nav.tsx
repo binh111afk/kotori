@@ -68,8 +68,9 @@ export function DesktopNav() {
               prefetch={true}
               onNavigate={(event) => {
                 event.preventDefault();
-                if (pathname !== item.href) {
-                  startTransition(() => { setPendingHref(item.href); router.push(item.href); });
+                if (pathname !== item.href || window.location.search) {
+                  setPendingHref(item.href);
+                  startTransition(() => router.push(item.href));
                 }
               }}
               aria-current={isRouteActive(pathname, item.match) ? "page" : undefined}
@@ -127,8 +128,9 @@ export function MobileBottomNav() {
               prefetch={true}
               onNavigate={(event) => {
                 event.preventDefault();
-                if (pathname !== item.href) {
-                  startTransition(() => { setPendingHref(item.href); router.push(item.href); });
+                if (pathname !== item.href || window.location.search) {
+                  setPendingHref(item.href);
+                  startTransition(() => router.push(item.href));
                 }
               }}
               aria-current={isRouteActive(pathname, item.match) ? "page" : undefined}

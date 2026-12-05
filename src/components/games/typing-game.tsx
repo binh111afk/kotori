@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight } from "@phosphor-icons/react";
-import { recordStudyEvent, type StudyEventResult } from "@/app/actions/study";
+import { recordStudyEvent, type StudyEventResult } from "@/lib/study/record-event";
 import { recordWrongAnswers } from "@/lib/study/record-wrong";
 import { shuffle } from "@/lib/games/random";
 import { GameFinish, GameStat } from "@/components/games/game-finish";
@@ -193,7 +193,7 @@ export function TypingGame({
   }
 
   return (
-    <div className="mx-auto w-full max-w-lg px-4 py-6">
+    <div className="kotori-game-container py-6">
       <div className="mb-3 flex items-center justify-between rounded-3xl border border-border bg-surface px-5 py-3 shadow-soft">
         <GameStat label="Điểm" value={score} tone="butter" />
         <GameStat label="Combo" value={`×${1 + Math.min(4, combo)}`} tone="mint" />
@@ -207,7 +207,7 @@ export function TypingGame({
         </div>
       </div>
 
-      <div className="relative h-80 overflow-hidden rounded-3xl border border-border bg-surface-2">
+      <div className="relative h-80 overflow-hidden rounded-3xl border border-border bg-surface-2 lg:h-[clamp(20rem,48vh,30rem)]">
         {reduce && (
           <p className="absolute inset-x-0 top-2 z-10 text-center text-[11px] text-muted">
             Chế độ giảm chuyển động: từ đứng yên tại chỗ cho tới khi rơi xong.

@@ -1,6 +1,7 @@
 "use server";
 
 import { z } from "zod";
+import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 
 export interface StudyEventResult {
@@ -14,6 +15,8 @@ export interface StudyEventResult {
   freezeUsed: boolean;
   goalReached: boolean;
   todayXp: number;
+  achievements?: string[];
+  achievementUserId?: string;
 }
 
 const empty: StudyEventResult = {
@@ -54,31 +57,13 @@ export async function recordStudyEvent(
   if (!user) return empty;
 
   const { kind, itemType, correct, total } = parsed.data;
-  const { data, error } = await supabase.rpc("record_study_event", {
+  const { data, error } = await supabase.rpc("record_study_with_achievements", {
     p_kind: kind,
     p_item_type: itemType ?? null,
     p_correct: correct,
     p_total: total,
   });
   if (error || !data) return empty;
-  return data as StudyEventResult;
-}
-
-const goalSchema = z.union([z.literal(10), z.literal(20), z.literal(30), z.literal(50)]);
-
-export async function updateDailyGoalAction(goal: number): Promise<{ ok: boolean }> {
-  const parsed = goalSchema.safeParse(goal);
-  if (!parsed.success) return { ok: false };
-
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  if (!user) return { ok: false };
-
-  const { error } = await supabase
-    .from("profiles")
-    .update({ daily_goal_xp: parsed.data })
-    .eq("id", user.id);
-  return { ok: !error };
+  revalidatePath("/hoc");
+  return data as unknown as StudyEventResult;
 }
